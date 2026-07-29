@@ -1,205 +1,299 @@
 # Tab Bar — iOS 27 컴포넌트 스펙
 
+> **Source of truth**
+> Measured from Apple's official iOS 27 UI Kit (Figma community file 1651309003795292092, kit 27.0.2) on 2026-07-29.
+> File key `1he05dQDLN4F7TH3bAB3uk` · page `Tab Bars` = node `507:24689` · 파일명 `iOS and iPadOS 27 (Community)`.
+> 아래 수치는 REST `/v1/files/{key}/nodes` 응답의 `absoluteBoundingBox` · auto-layout 속성 · `fills` · `style` 실측값이다.
+> 킷에 없거나 REST로 확인 불가한 항목은 **[측정 불가]** 로 표기한다.
+
 > **References**
 > - Tokens: `../tokens/colors.json`, `../tokens/spacing.json`, `../tokens/animations.json`
 > - Inventory: `../../figma-ios27-pages.md`
 > - Parent: `../PLAN.md`
-> - Figma (최후 수단): `get_screenshot(fileKey="pDmGXdYu2k8xlf1SQoU9PW", nodeId="3:70967")`
 
 ---
 
 ## 1. Overview
 
-iOS 27 Tab Bar는 앱의 최상위 탐색 영역을 담당하는 컴포넌트다. iOS 27에서 가장 크게 달라진 점은 **Liquid Glass 소재의 탭 인디케이터**다 — 선택된 탭 아래에서 물방울처럼 움직이는 반투명 유리질 배경이 생기며, 탭 간 이동 시 이 인디케이터가 탄성 있게 morph된다.
+iOS 27 Tab Bar는 앱 최상위 섹션 간 이동을 담당한다. 킷 설명문 원문: *"A tab bar lets people navigate between top-level sections of your app."*
+
+iOS 27 킷에서 탭바는 화면 전체를 덮는 바가 아니라 **safe area 위에 떠 있는 Liquid Glass 캡슐**이다. 캡슐 바깥은 완전히 투명하고, 콘텐츠는 그 아래로 흐른다.
 
 | 항목 | 값 |
 |------|-----|
-| **Figma Node (iPhone)** | `3:70967` — COMPONENT_SET, 16 variants |
-| **Figma Node (iPad)** | `2524:7957` — COMPONENT, single assembly |
-| **내부 버튼 (Text)** | `5735:65307` — _Tab Bar Button - iPhone - Text (4 variants) |
-| **내부 버튼 (Search)** | `5735:65306` — _Tab Bar Button - iPhone - Search (4 variants) |
+| **Tab Bar - iPhone** | `3:70967` — COMPONENT_SET, **24 variants** |
+| **Tab Bar - iPad** | `2524:7957` — COMPONENT (단일), `Buttons` SLOT 보유 |
+| **_Tab Bar Button - iPhone** | `5735:65307` — 4 variants (Mode × Selected) |
+| **_Tab Bar Button - iPhone - Search** | `5735:65306` — 4 variants (Mode × Is Selected) |
+| **_Tab Bar Button - iPad - Text** | `5735:64660` — 4 variants |
+| **_Tab Bar Button - iPad - Symbol** | `5735:64661` — 4 variants |
 | **섹션 그룹** | `507:24689` — Tab Bars |
 
----
+### 1.1 27.0.x 변경 사항 (킷 변경 로그 대조 결과)
 
-## 2. Dimensions
-
-### iPhone Tab Bar
-
-| 속성 | 값 | 비고 |
-|------|-----|------|
-| 너비 | 기기 화면 너비 (100%) | Safe area 포함 |
-| 높이 (일반) | **49pt** | Liquid Glass indicator 없음 |
-| 높이 (인디케이터 포함) | **83pt** | Liquid Glass indicator 활성화 시 (+34pt) |
-| Padding Bottom | Safe Area bottom (`34pt` — iPhone 16 Pro) | 기기별 safeArea.bottom 참조 |
-| 탭 버튼 최소 너비 | 64pt | `spacing.components.tabBar.itemMinWidth` |
-
-### iPad Tab Bar
-
-| 속성 | 값 | 비고 |
-|------|-----|------|
-| 너비 | 기기 화면 너비 (100%) | — |
-| 높이 | 49pt | iPad는 인디케이터 형태 다름 |
-| Padding Horizontal | 20pt | `spacing.contentMargin.ipad.horizontal` |
+| 변경 로그 | 킷 실측 확인 |
+|---|---|
+| Implemented slots for customizing how many tabs are shown | 부분 확인. **iPad 만 SLOT** (`Buttons` = `2524:7960`). iPhone 은 `Tabs` VARIANT (2/3/4/5) 로 개수를 고른다 — 페이지 전체에서 SLOT 노드는 iPad 것 하나뿐 |
+| Renamed "Separate Search" to "Prominent Tab" | 확인. `Separate Search` 불리언은 사라졌고 `Type` VARIANT 가 `Default` / `Search Role` / `Prominent Tab` 3값을 갖는다 |
+| Refactored component to use fewer variants and better match the new API | 확인. 축이 `Minimized` × `Tabs` × `Type` 3개 = 24 variants |
+| Adjusted appearance of tinted selected tab | 확인. 선택 탭은 단색 tint 가 아니라 `FFFFFF @50%` 라이트닝 레이어 + `Tint (Plus D/L)` 블렌드 레이어의 2단 합성 (§4.2) |
+| Added diamond symbol to minimized tab bar | 확인. 최소화 탭바는 단일 40pt 원형 글래스 캡슐 안에 **채워진 마름모(diamond.fill)** 심볼 하나만 표시 — 렌더 이미지로 육안 확인 |
+| (27.0.2) Fixed unlinked Light / Dark variable bindings (5th tab, backgrounds) | 확인 불가 — 수정 전 상태와 비교할 이력이 없다. 현재 `Tabs=5` 변형과 BG 인스턴스의 fills 는 모두 `boundVariables` 로 연결돼 있다 |
 
 ---
 
-## 3. Variants 표
+## 2. Variants
 
-### Tab Bar - iPhone (COMPONENT_SET `3:70967`) — 16 variants
+### 2.1 Tab Bar - iPhone (`3:70967`) — 24 variants
 
-**Axes:**
-- `Separate Search`: True / False
-- `Minimized`: True / False
-- `Tabs`: 2 / 3 / 4 / 5
+**componentPropertyDefinitions (실측):**
 
-| Separate Search | Minimized | Tabs | 설명 |
-|----------------|-----------|------|------|
-| False | False | 2 | 기본 2탭, 전체 높이 |
-| False | False | 3 | 기본 3탭, 전체 높이 |
-| False | False | 4 | 기본 4탭, 전체 높이 |
-| False | False | 5 | 기본 5탭, 전체 높이 |
-| False | True | 2 | 2탭, Minimized (스크롤 시 탭바 축소) |
-| False | True | 3 | 3탭, Minimized |
-| False | True | 4 | 4탭, Minimized |
-| False | True | 5 | 5탭, Minimized |
-| True | False | 2 | Search 탭 별도 분리, 2탭 |
-| True | False | 3 | Search 탭 별도 분리, 3탭 |
-| True | False | 4 | Search 탭 별도 분리, 4탭 |
-| True | False | 5 | Search 탭 별도 분리, 5탭 |
-| True | True | 2 | Search 분리 + Minimized, 2탭 |
-| True | True | 3 | Search 분리 + Minimized, 3탭 |
-| True | True | 4 | Search 분리 + Minimized, 4탭 |
-| True | True | 5 | Search 분리 + Minimized, 5탭 |
+| 프로퍼티 | 타입 | 기본값 | 값 |
+|---|---|---|---|
+| `Minimized` | VARIANT | `False` | `False`, `True` |
+| `Tabs` | VARIANT | `2` | `2`, `3`, `4`, `5` |
+| `Type` | VARIANT | `Default` | `Default`, `Search Role`, `Prominent Tab` |
 
-### _Tab Bar Button - iPhone - Text (`5735:65307`) — 4 variants
+> ⚠️ `Separate Search` 라는 프로퍼티는 **iOS 27 킷에 존재하지 않는다.** 이전 문서가 쓰던 `Separate Search: True/False` × `Minimized` × `Tabs` 16-variant 표는 iOS 26 킷 구조다.
 
-| Variant | 설명 |
-|---------|------|
-| Mode=Light, Selected=True | Light mode, 선택된 탭 (인디케이터 표시) |
-| Mode=Light, Selected=False | Light mode, 비선택 탭 |
-| Mode=Dark, Selected=True | Dark mode, 선택된 탭 |
-| Mode=Dark, Selected=False | Dark mode, 비선택 탭 |
+**Type 축 의미 (구조 실측 기준):**
 
-### _Tab Bar Button - iPhone - Search (`5735:65306`) — 4 variants
+| Type | 구조 |
+|---|---|
+| `Default` | 탭 전부가 하나의 글래스 캡슐(`Tab Bar Buttons`) 안에 들어간다 |
+| `Search Role` | 캡슐이 둘로 쪼개진다 — 주 탭 그룹 캡슐 + 트레일링 단독 캡슐. 트레일링 캡슐 심볼 = 돋보기 (`U+1002AB`) |
+| `Prominent Tab` | 기하 구조는 `Search Role` 과 동일. **다른 점은 트레일링 캡슐의 심볼뿐** (`U+100093`) — 검색이 아닌 앱 정의 강조 탭 |
 
-| Variant | 설명 |
-|---------|------|
-| Mode=Light, Selected=True | Light mode, 선택된 Search 탭 |
-| Mode=Light, Selected=False | Light mode, 비선택 Search 탭 |
-| Mode=Dark, Selected=True | Dark mode, 선택된 Search 탭 |
-| Mode=Dark, Selected=False | Dark mode, 비선택 Search 탭 |
+즉 iOS 27 에서 검색은 "탭바로 재통합"된 것이 아니다. 검색은 **주 탭 그룹에서 분리된 별도 캡슐**로 남아 있고, 그 분리 캡슐 슬롯을 검색이 아닌 임의의 강조 탭으로도 쓸 수 있게 일반화된 것이 `Prominent Tab` 이다.
+
+`Search Role` / `Prominent Tab` 에서 `Tabs` 값은 **트레일링 캡슐을 포함한 총 탭 수**다. `Tabs=5` 면 주 그룹 4 + 트레일링 1.
+
+### 2.2 _Tab Bar Button - iPhone (`5735:65307`)
+
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Symbol#5735:9` | TEXT | SF Symbols 글리프 (기본 `U+1007C9`) |
+| `Label#5735:10` | TEXT | `Label` |
+| `Mode` | VARIANT | `Light`, `Dark` |
+| `Selected` | VARIANT | `True`, `False` |
+
+### 2.3 _Tab Bar Button - iPhone - Search (`5735:65306`)
+
+프로퍼티는 위와 같되 레이블이 없고, 선택 축 이름이 `Is Selected` 다 (`Selected` 아님 — 인스턴스 오버라이드 시 주의).
+
+### 2.4 Tab Bar - iPad (`2524:7957`)
+
+COMPONENT_SET 이 아니라 **단일 COMPONENT**. 내부 구성: `BG` → `Sidebar` 버튼 → `Buttons` **SLOT** → `Search` 버튼.
 
 ---
 
-## 4. 색상 토큰 매핑
+## 3. Dimensions (실측)
 
-| UI 요소 | 토큰 경로 | Light | Dark |
-|---------|----------|-------|------|
-| **선택된 탭 레이블/심볼** | `labels.primary` | `#000000` (alpha 1) | `#ffffff` (alpha 1) |
-| **비선택 탭 레이블/심볼** | `miscellaneous.tabUnselected` | `#999999` | `#7e7e7e` |
-| **탭바 선택 표시** | `miscellaneous.tabBarSelection` | — | `#ffffff` |
-| **Liquid Glass 인디케이터 배경** | `fills.quaternary` | `rgba(116,116,128,0.08)` | `rgba(118,118,128,0.18)` |
-| **Liquid Glass backdrop-filter** | spacing.liquidGlass.frost.small | blur(7px) | blur(7px) |
-| **탭바 배경** | `backgrounds.primary` + blur | `#ffffff` (+ blur) | `#000000` (+ blur) |
-| **구분선** | `separators.nonOpaque` | `rgba(0,0,0,0.12)` | `rgba(255,255,255,0.17)` |
+측정 기준 아트보드 폭 402pt (iPhone 16 Pro).
+
+### 3.1 iPhone — 프레임 · 패딩
+
+| Minimized | 프레임 | padding top | 컨트롤 높이 | padding bottom |
+|---|---|---|---|---|
+| `False` | 402 × **95** | 16 | **54** | 25 |
+| `True` | 402 × **88** | 16 | **40** | 32 |
+
+> 프레임 높이 95 / 88 은 홈 인디케이터 여백까지 포함한 값이다. 유효 컨트롤 높이는 54pt(기본) / 40pt(최소화).
+
+### 3.2 iPhone — 좌우 패딩 · 탭 폭
+
+`Type=Default`:
+
+| Tabs | padding L/R | 그룹 폭 | 탭 폭 | 탭 간격 |
+|---|---|---|---|---|
+| 2 | 111 | 180 | 92.0 | **-8** (겹침) |
+| 3 | 68 | 266 | 92.7 | -8 |
+| 4 | 25 | 352 | 93.0 | -8 |
+| 5 | 25 | 352 | 76.0 | -8 |
+
+`Type=Search Role` / `Prominent Tab` (`Minimized=False`):
+
+| Tabs | padding L/R | 주 그룹 폭 | 주 그룹 탭 수 / 폭 | 그룹↔트레일링 간격 | 트레일링 캡슐 |
+|---|---|---|---|---|---|
+| 2 | 25 | 120 | 1 / 116.0 | 16 | 54 × 54 |
+| 3 | 25 | 236 | 2 / 120.0 | 16 | 54 × 54 |
+| 4 | 25 | 282 | 3 / 98.0 | 16 | 54 × 54 |
+| 5 | 25 | 282 | 4 / 75.5 | 16 | 54 × 54 |
+
+`Minimized=True`: `Type` 과 무관하게 padding L/R 32, 컨트롤 40pt. 기본형은 캡슐 하나, 분리형은 리딩 캡슐 40 + 트레일링 캡슐 40 을 `SPACE_BETWEEN` 으로 양끝 배치.
+
+### 3.3 글래스 배경(BG) 오버사이즈
+
+`BG` 인스턴스는 콘텐츠보다 **각 변 4pt씩 크다.**
+
+| 컨트롤 | 콘텐츠 | BG |
+|---|---|---|
+| 탭 그룹 (Tabs=2, Default) | 180 × 54 | **188 × 62** |
+| 탭 그룹 (Tabs=5, Default) | 352 × 54 | **360 × 62** |
+| 트레일링 캡슐 | 54 × 54 | **62 × 62** |
+| 최소화 캡슐 | 40 × 40 | **48 × 48** |
+
+CSS로 옮길 때는 캡슐에 `padding: 4px` 를 주거나 배경 레이어를 `inset: -4px` 로 확장한다.
+
+### 3.4 탭 버튼 내부
+
+| 항목 | 값 |
+|---|---|
+| 탭 버튼 padding | L/R 8, top 6, bottom 7 |
+| 심볼↔레이블 간격 | 1 (선택) / 0.5 (비선택) |
+| 심볼 박스 높이 | 28 |
+| 레이블 높이 | 12 |
+| 선택 pill (`Selection`) | 콘텐츠보다 4pt 넓음 (예: 72 → **76**), `cornerRadius: 100` |
+
+### 3.5 iPad
+
+| 항목 | 값 |
+|---|---|
+| Tab Bar - iPad 프레임 | 491 × **44** |
+| 내부 padding | 4 (상하좌우 균일) |
+| Sidebar 버튼 / Search 버튼 | 54 × 36, padding L/R 16 · T/B 8 |
+| `Buttons` SLOT | 375 × 36 |
+| 탭 (텍스트형) | 74~76 × **36**, padding L/R 18 · T/B 8, 선택 시 `cornerRadius: 100` |
 
 ---
 
-## 5. 타이포그래피 매핑
+## 4. 색상 실측
 
-| 요소 | 스타일 | fontSize | weight | letterSpacing |
-|------|--------|----------|--------|---------------|
-| 탭 레이블 (일반) | `caption2` | 11pt | Regular | 0.06 |
-| 탭 레이블 (선택됨) | `caption2` Emphasized | 11pt | Semibold | 0.06 |
-| Search 탭 레이블 | `caption2` | 11pt | Regular | 0.06 |
+### 4.1 비선택 탭
 
-> Dynamic Type: caption2는 xSmall~Large 범위에서 11pt 고정. xxLarge부터 12pt로 증가.
+| Mode | 심볼 · 레이블 fill | 노드 blend mode |
+|---|---|---|
+| Light | `#1A1A1A` | `LINEAR_BURN` |
+| Dark | `#F5F5F5` | `LINEAR_DODGE` |
 
----
+> 이전 문서의 `#999999` / `#7E7E7E` (`miscellaneous.tabUnselected`) 는 킷과 맞지 않는다. 킷은 거의 불투명한 흑/백 색을 깔고 **블렌드 모드로** 배경과 섞어 회색으로 보이게 만든다. 단색 알파 회색으로 치환하면 글래스 위에서 대비가 달라진다.
 
-## 6. 상태 전환
+### 4.2 선택 탭 (tinted) — 3층 합성
 
-### 탭 버튼 상태
-
-| 상태 | 레이블 색상 | 심볼 색상 | 인디케이터 |
-|------|------------|----------|-----------|
-| **Default (비선택)** | `tabUnselected` (#999999 / #7e7e7e) | 동일 | 없음 |
-| **Selected (선택됨)** | `labels.primary` | 동일 | Liquid Glass pill 표시 |
-| **Highlighted (누름)** | `labels.secondary` (opacity 0.6/0.7) | 동일 | 인디케이터 scale 0.95 |
-| **Minimized** | `labels.tertiary` | 동일 | 인디케이터 축소 |
-
-### 탭 전환 시퀀스
+`Selected=True` 탭은 단색 tint 를 칠하지 않는다. 아래 순서로 쌓인다.
 
 ```
-탭 A 선택 → 탭 B 탭 시
-1. 탭 B 레이블: tabUnselected → labels.primary (fade, 0.2s)
-2. Liquid Glass 인디케이터: 탭 A 위치 → 탭 B 위치 morph
-   - 이동 방향으로 40% 지점에서 pill이 늘어남 (stretch)
-   - 100% 지점에서 목표 크기로 snapping
-   duration: 0.45s, easing: snappy spring
-3. 탭 A 레이블: labels.primary → tabUnselected (fade, 0.2s)
+1) Selection pill      cornerRadius 100
+   Light  fill #EDEDED, blend LINEAR_BURN
+   Dark   fill #121212, blend LINEAR_DODGE
+2) 심볼 + 레이블        심볼 #FF0000, 레이블 #FFFFFF (base — 그대로 보이지 않는다)
+3) FFFFFF @50%         Light: 흰색 50% 오버레이 / Dark: '000000 @ 50%' 검정 50%
+4) Tint (Plus D/L)     fill #0088FF
+   Light  노드 blend LINEAR_BURN
+   Dark   노드 blend LINEAR_DODGE (fill blend 는 LINEAR_BURN)
 ```
+
+3·4번이 변경 로그의 *"Adjusted appearance of tinted selected tab to better preserve color contrast"* 에 해당한다. 밝기를 먼저 50% 끌어올린 뒤 tint 를 곱하므로, 짙은 tint 에서도 심볼 형태가 뭉개지지 않는다.
+
+웹 근사:
+
+```css
+.tab.selected .tab-content {
+  color: #fff;                     /* base */
+  mix-blend-mode: normal;
+}
+.tab.selected .tab-tint {          /* 오버레이 레이어 */
+  background: #0088ff;
+  mix-blend-mode: multiply;        /* LINEAR_BURN 근사 */
+}
+.tab.selected .tab-lighten {
+  background: rgba(255,255,255,0.5);
+}
+```
+
+### 4.3 검색 / 트레일링 캡슐
+
+| 상태 | Light | Dark |
+|---|---|---|
+| `Is Selected=False` | `#1A1A1A` (blend LINEAR_BURN) | `#F5F5F5` (blend LINEAR_DODGE) |
+| `Is Selected=True` | pill `#EDEDED` + 심볼 `#0088FF` | pill `#121212` + 심볼 `#0091FF` |
+
+### 4.4 iPad 탭 (텍스트형)
+
+| 상태 | Light | Dark |
+|---|---|---|
+| 비선택 | `#1A1A1A` | `#8A8A8A` |
+| 선택 | pill `#EDEDED` + 레이블 `#0088FF` (Bold) | pill `#121212` + 레이블 `#FFFFFF`, tint `#0091FF` |
+
+### 4.5 글래스 배경 (`Liquid Glass - Regular - Small`, `5584:32505`)
+
+탭바 `BG` 는 공용 글래스 컴포넌트를 인스턴스로 쓴다. 축은 `Mode` × `Active` × `Prominent`.
+
+| 상태 | 구성 |
+|---|---|
+| `Active=True` | `Fill + Shadow` + `Glass Effect` 두 레이어 (Light 는 4겹 fill: `#000000 @25%`, `#FFFFFF @25%`, `#444444 @60% LINEAR_DODGE` 등) |
+| `Active=False` | 자식 레이어 없음. 단일 fill `rgba(116,116,128,0.08)` + `cornerRadius 100` + spread 0.5 `LINEAR_BURN` 드롭섀도 |
+
+탭바 킷 인스턴스는 모두 `Active=True, Prominent=False` 로 배치돼 있다.
 
 ---
 
-## 7. 애니메이션 스펙
+## 5. 타이포그래피 실측
 
-### Liquid Glass 탭 인디케이터 이동
+| 요소 | PostScript | size / lineHeight | letterSpacing |
+|---|---|---|---|
+| 탭 심볼 (iPhone) | `SFPro-Semibold` | **18 / 28** | 0 |
+| 탭 레이블 (iPhone, 선택) | `SFPro-Semibold` | **10 / 12** | **-0.1** |
+| 탭 레이블 (iPhone, 비선택) | `SFPro-Semibold` | **10 / 12** | 0 |
+| 검색 캡슐 심볼 | `SFPro-Semibold` | 17 / 28 | 0 |
+| 탭 레이블 (iPad, 비선택) | `SFPro-Medium` | 15 / 20 | -0.23 |
+| 탭 레이블 (iPad, 선택) | `SFPro-Bold` | 15 / 20 | -0.23 |
+| iPad Sidebar / Search 심볼 | `SFPro-Medium` | 15 / 20 | 0 |
 
-`animations.json → liquidGlass.tabIndicator` 참조
+> 이전 문서의 "caption2 11pt Regular" 은 킷과 다르다. 킷 탭 레이블은 **10pt Semibold** 이고, 선택 여부로 굵기가 바뀌지 않는다 — 바뀌는 것은 letterSpacing(0 → -0.1)과 색 합성뿐이다.
 
-| 파라미터 | 값 |
+Dynamic Type 스케일링 규칙은 킷에 담겨 있지 않다 — **[측정 불가]**.
+
+---
+
+## 6. 상태
+
+| 상태 | 킷 표현 |
+|---|---|
+| Default (비선택) | `Selection` pill 없음, 심볼·레이블 `#1A1A1A` / `#F5F5F5` + 블렌드 |
+| Selected | `Selection` pill (radius 100, 콘텐츠 +4pt) + 50% 라이트닝 + tint 합성 |
+| Minimized | 탭바가 단일 40pt 캡슐로 접히고, 선택 탭 심볼 자리에 **diamond.fill** 이 들어간다. 레이블 노드는 `visible: false` |
+| Highlighted (누름) | 킷에 변형 없음 — **[측정 불가]** |
+| Disabled | 킷에 변형 없음 — **[측정 불가]** |
+
+### 6.1 Minimized 구조 상세
+
+```
+Minimized=True, Type=Default
+└ Tab Bar Buttons  (338 × 40, 프레임 폭 채움)
+  ├ BG   48 × 48   Liquid Glass Regular Small, Active=True
+  └ Tab  40 × 40   Selection(비표시) + Symbol(diamond.fill, tint blue) + Label(비표시)
+```
+
+`Type=Search Role` / `Prominent Tab` 의 최소화형은 리딩 diamond 캡슐 40pt + 트레일링 캡슐 40pt 를 `SPACE_BETWEEN`(간격 16 기준, 실제로는 양끝 정렬)으로 배치한다.
+
+---
+
+## 7. 애니메이션
+
+킷은 정적 컴포넌트만 담고 있어 duration·spring 계수는 Figma 에서 나오지 않는다 — **[측정 불가]**. 아래 값은 `../tokens/animations.json` 의 프로젝트 토큰이며 킷 실측이 아니다.
+
+| 파라미터 | 값 (프로젝트 토큰) |
 |----------|-----|
-| **Duration** | 0.45s |
-| **Spring preset** | snappy (response: 0.3, dampingRatio: 0.8) |
-| **CSS approximation** | `cubic-bezier(0.34, 1.56, 0.64, 1.0)` |
-| **Animated properties** | `width`, `height`, `border-radius`, `transform`, `backdrop-filter` |
-| **Corner radius** | 9999px (pill, 항상 유지) |
-| **Blur** | `blur(7px)` — `spacing.liquidGlass.frost.small` |
+| Duration | 0.45s |
+| Spring preset | snappy (response 0.3, dampingRatio 0.8) |
+| CSS 근사 | `cubic-bezier(0.34, 1.56, 0.64, 1.0)` |
+| Corner radius | 100 (pill, 킷 실측) |
 
-### Fluid Keyframes (CSS)
+킷에서 확인 가능한 기하 사실은 다음 둘뿐이다.
 
-```css
-@keyframes liquid-tab-move {
-  0%   { width: 64px; border-radius: 9999px; }
-  40%  { width: 80px; border-radius: 9999px; }   /* 이동 방향으로 stretch */
-  100% { width: 64px; border-radius: 9999px; }   /* 목표 위치에서 snap */
-}
-```
-
-### 전체 CSS 트랜지션
+- 선택 pill 은 항상 `cornerRadius: 100` 이며 탭 콘텐츠보다 4pt 넓다 → 이동 애니메이션은 pill 의 x·width 보간으로 표현한다.
+- 최소화 전이는 컨트롤 높이 54 → 40, 좌우 패딩 25 → 32, 프레임 95 → 88 의 동시 변화다.
 
 ```css
-/* animations.json → frameworkMappings.css.tabIndicatorTransition */
 .tab-indicator {
+  border-radius: 100px;
   transition:
-    width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1.0),
     transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1.0),
-    border-radius 0.45s cubic-bezier(0.34, 1.56, 0.64, 1.0);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  border-radius: 9999px;
+    width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1.0);
 }
-```
-
-### 탭 레이블 페이드
-
-```css
-.tab-label {
-  transition: color 0.2s ease-out, opacity 0.2s ease-out;
-}
-```
-
-### Minimized 애니메이션
-
-스크롤 시 탭바가 아래로 숨겨지는 애니메이션:
-```css
-.tab-bar {
-  transition: transform 0.3s cubic-bezier(0.0, 0, 0.6, 1.0); /* appleEaseOut */
-}
-.tab-bar.minimized {
-  transform: translateY(calc(100% + var(--safe-area-inset-bottom)));
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator { transition: none; }
 }
 ```
 
@@ -209,13 +303,12 @@ iOS 27 Tab Bar는 앱의 최상위 탐색 영역을 담당하는 컴포넌트다
 
 | 항목 | 요구사항 |
 |------|---------|
-| **최소 터치 타겟** | 44×44pt (`spacing.components.touchTarget.minimum`) |
-| **탭 버튼 ARIA role** | `tab` (웹) / `UITabBarItem` (iOS Native) |
-| **선택 상태 전달** | `aria-selected="true/false"` / `accessibilityTraits: .selected` |
-| **레이블 색상 대비** | 선택: `labels.primary` — WCAG AA 4.5:1 충족. 비선택: `tabUnselected` (#999) — 대비 2.85:1 (informational, not critical) |
-| **Dynamic Type** | caption2 스타일 지원, 시스템 텍스트 크기 변경 반영 |
-| **VoiceOver** | 탭 이름 + "탭, 총 N개 중 M번째" 읽어줌 |
-| **감소된 모션** | `prefers-reduced-motion: reduce` 시 morph 애니메이션 disable, 즉시 전환 |
+| 최소 터치 타겟 | 탭 버튼 높이 54pt, 최소화 캡슐 40 × 40 — 최소화 상태는 44pt 미만이므로 히트 영역을 별도로 44pt 이상 확장할 것 |
+| ARIA role | `tablist` / `tab` (웹), `UITabBarItem` (iOS) |
+| 선택 상태 | `aria-selected` / `accessibilityTraits: .selected` |
+| 대비 | 비선택 탭은 블렌드 합성 결과라 배경에 따라 대비가 달라진다. 글래스 뒤 콘텐츠가 밝을 때 기준으로 실측 검증 필요 |
+| Minimized diamond | 심볼만 남으므로 `accessibilityLabel` 에 현재 탭 이름을 반드시 제공 |
+| 감소된 모션 | pill morph · 최소화 전이 비활성화 |
 
 ---
 
@@ -225,224 +318,136 @@ iOS 27 Tab Bar는 앱의 최상위 탐색 영역을 담당하는 컴포넌트다
 
 ```svelte
 <script lang="ts">
-  import { spring } from 'svelte/motion';
+  type TabBarType = 'default' | 'search-role' | 'prominent-tab';
 
+  let { tabs = [], type = 'default' as TabBarType, minimized = false } = $props();
   let selectedIndex = $state(0);
 
-  // Liquid Glass indicator position
-  const indicatorX = spring(0, {
-    stiffness: 0.2,  // snappy spring 근사
-    damping: 0.8
-  });
-
-  function selectTab(index: number) {
-    selectedIndex = index;
-    indicatorX.set(index * TAB_WIDTH);
-  }
+  // Type 이 default 가 아니면 마지막 탭이 트레일링 캡슐로 빠진다
+  const mainTabs = $derived(type === 'default' ? tabs : tabs.slice(0, -1));
+  const trailingTab = $derived(type === 'default' ? null : tabs.at(-1));
 </script>
 
-<nav class="tab-bar" role="tablist">
-  <!-- Liquid Glass indicator -->
-  <div
-    class="tab-indicator"
-    style="transform: translateX({$indicatorX}px);"
-  ></div>
+<nav class="tab-bar" class:minimized role="tablist">
+  <div class="capsule">
+    {#each mainTabs as tab, i}
+      <button
+        role="tab"
+        aria-selected={selectedIndex === i}
+        class="tab" class:selected={selectedIndex === i}
+        onclick={() => (selectedIndex = i)}
+      >
+        <span class="tab-symbol">{tab.symbol}</span>
+        <span class="tab-label">{tab.label}</span>
+      </button>
+    {/each}
+  </div>
 
-  {#each tabs as tab, i}
-    <button
-      role="tab"
-      aria-selected={selectedIndex === i}
-      onclick={() => selectTab(i)}
-      class="tab-button"
-      class:selected={selectedIndex === i}
-    >
-      <span class="tab-symbol">{tab.symbol}</span>
-      <span class="tab-label">{tab.label}</span>
-    </button>
-  {/each}
+  {#if trailingTab}
+    <div class="capsule capsule--trailing">
+      <button role="tab" class="tab tab--symbol-only" aria-label={trailingTab.label}>
+        {trailingTab.symbol}
+      </button>
+    </div>
+  {/if}
 </nav>
 
 <style>
+  /* 실측: 프레임 95pt = 16 top + 54 control + 25 bottom */
   .tab-bar {
-    position: relative;
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
     display: flex;
-    height: 49px;
-    background: rgba(255, 255, 255, 0.85);
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 25px 25px;
+    pointer-events: none;
+  }
+
+  .capsule {
+    display: flex;
+    align-items: center;
+    /* BG 가 콘텐츠보다 각 변 4pt 크다 */
+    padding: 4px;
+    border-radius: 100px;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-top: 0.5px solid rgba(0, 0, 0, 0.12);
+    pointer-events: auto;
   }
 
-  .tab-indicator {
-    position: absolute;
-    height: 32px;
-    width: 64px;
-    border-radius: 9999px;
-    background: rgba(116, 116, 128, 0.08);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-    transition:
-      width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1.0),
-      border-radius 0.45s cubic-bezier(0.34, 1.56, 0.64, 1.0);
-    /* transform은 svelte spring이 처리 */
-  }
-
-  .tab-button {
-    flex: 1;
+  .tab {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    min-width: 64px;
-    min-height: 44px; /* 접근성: 최소 터치 타겟 */
-    color: #999999; /* tabUnselected light */
-    font-size: 11px;
-    font-family: -apple-system, system-ui, sans-serif;
-    letter-spacing: 0.06px;
+    gap: 1px;
+    height: 54px;              /* 실측 */
+    padding: 6px 8px 7px;      /* 실측 */
+    margin-inline: -4px;       /* itemSpacing -8 의 절반씩 */
+    color: #1a1a1a;            /* 실측: 비선택 */
+    mix-blend-mode: multiply;  /* LINEAR_BURN 근사 */
   }
 
-  .tab-button.selected {
-    color: #000000; /* labels.primary light */
-    font-weight: 600;
+  .tab-symbol { font-size: 18px; line-height: 28px; font-weight: 600; }
+  .tab-label  { font-size: 10px; line-height: 12px; font-weight: 600; }
+
+  .tab.selected {
+    mix-blend-mode: normal;
+    color: #0088ff;            /* Tint (Plus D) */
+    letter-spacing: -0.1px;
+  }
+  .tab.selected::before {      /* Selection pill: 콘텐츠 +4pt */
+    content: '';
+    position: absolute;
+    inset: 0 -2px;
+    border-radius: 100px;
+    background: #ededed;
+    mix-blend-mode: multiply;
   }
 
-  .tab-label {
-    transition: color 0.2s ease-out;
-  }
+  /* 최소화: 컨트롤 40pt, 좌우 패딩 32pt */
+  .tab-bar.minimized { padding: 16px 32px 32px; }
+  .tab-bar.minimized .tab { height: 40px; }
+  .tab-bar.minimized .tab-label { display: none; }
 
   @media (prefers-color-scheme: dark) {
-    .tab-bar { background: rgba(0, 0, 0, 0.85); border-top-color: rgba(255, 255, 255, 0.17); }
-    .tab-button { color: #7e7e7e; }
-    .tab-button.selected { color: #ffffff; }
-    .tab-indicator { background: rgba(118, 118, 128, 0.18); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .tab-indicator { transition: none; }
-    .tab-label { transition: none; }
+    .tab { color: #f5f5f5; mix-blend-mode: screen; }        /* LINEAR_DODGE 근사 */
+    .tab.selected::before { background: #121212; mix-blend-mode: screen; }
+    .tab.selected { color: #0091ff; }
   }
 </style>
-```
-
-### Flutter
-
-```dart
-// animations.json → frameworkMappings.flutter 참조
-// SpringDescription(mass: 1, stiffness: 220, damping: 20) — snappy spring
-
-class LiquidGlassTabBar extends StatefulWidget {
-  final List<TabItem> tabs;
-  final int selectedIndex;
-  final ValueChanged<int> onTabSelected;
-  const LiquidGlassTabBar({required this.tabs, required this.selectedIndex, required this.onTabSelected});
-
-  @override
-  State<LiquidGlassTabBar> createState() => _LiquidGlassTabBarState();
-}
-
-class _LiquidGlassTabBarState extends State<LiquidGlassTabBar>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _indicatorX;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(vsync: this);
-  }
-
-  void _selectTab(int index) {
-    widget.onTabSelected(index);
-    // Spring animation with snappy preset
-    _controller.animateTo(
-      index / (widget.tabs.length - 1),
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.elasticOut, // snappy spring 근사
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 49,
-      child: Stack(
-        children: [
-          // Liquid Glass indicator
-          AnimatedBuilder(
-            animation: _controller,
-            builder: (context, _) => Positioned(
-              left: _indicatorX.value,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(9999),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7), // frost small
-                  child: Container(
-                    width: 64, height: 32,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.withOpacity(0.08),
-                      borderRadius: BorderRadius.circular(9999),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          // Tab buttons
-          Row(
-            children: widget.tabs.asMap().entries.map((entry) {
-              final isSelected = entry.key == widget.selectedIndex;
-              return Expanded(
-                child: GestureDetector(
-                  onTap: () => _selectTab(entry.key),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(entry.value.icon,
-                        color: isSelected ? Colors.black : const Color(0xFF999999)),
-                      Text(entry.value.label,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                          color: isSelected ? Colors.black : const Color(0xFF999999),
-                          letterSpacing: 0.06,
-                        )),
-                    ],
-                  ),
-                ),
-              );
-            }).toList(),
-          ),
-        ],
-      ),
-    );
-  }
-}
 ```
 
 ### SwiftUI (참고용)
 
 ```swift
-// iOS 27 Native: TabView with .tabViewStyle(.sidebarAdaptable)
+// iOS 27 Native
 TabView(selection: $selectedTab) {
   ForEach(tabs) { tab in
-    tab.view
-      .tabItem {
-        Label(tab.title, systemImage: tab.icon)
-      }
-      .tag(tab.id)
+    tab.view.tabItem { Label(tab.title, systemImage: tab.icon) }.tag(tab.id)
   }
+
+  // Search Role — 킷의 트레일링 캡슐에 해당
+  Tab(role: .search) { SearchView() }
 }
-// Liquid Glass indicator는 시스템이 자동으로 처리
-// UITabBarAppearance로 외관 커스터마이징 가능
+// Liquid Glass 배경 · 선택 pill · 최소화 전이는 시스템이 처리
 ```
 
 ---
 
-## iPad Tab Bar 보강
+## 10. 킷과 어긋나 정정한 서술
 
-### Tab Bar - iPad (`2524:7957`)
-- iPhone과 달리 좌측 수직 배치 (iPad sidebar-style)
-- 또는 상단 toolbar에 통합
-- iPad에서의 Liquid Glass morphing indicator 동작 차이
-- `_Tab Bar Button - iPad - Text` (4 variants), `_Tab Bar Button - iPad - Symbol` (4 variants)
-- 탭 최대 개수: 제한 없음 (스크롤 가능)
+| 기존 서술 | 킷 실측 | 근거 |
+|---|---|---|
+| `Separate Search: True/False` 축, 16 variants | `Type: Default / Search Role / Prominent Tab` 축, **24 variants** | `3:70967` `componentPropertyDefinitions` |
+| "iOS 27에서 검색이 탭바로 재통합됐다" | 검색은 **분리 캡슐로 유지**. 그 슬롯을 임의 강조 탭에도 쓸 수 있게 일반화된 것이 `Prominent Tab` | `Search Role` / `Prominent Tab` 두 변형의 구조가 동일하고 심볼만 다름 |
+| 높이 49pt / 인디케이터 포함 83pt | 프레임 **95pt**(컨트롤 54) / 최소화 **88pt**(컨트롤 40) | 전 24 변형 `absoluteBoundingBox` |
+| 탭 최소 너비 64pt | `Tabs` 값에 따라 76.0 / 92.0 / 92.7 / 93.0 / 98.0 / 116.0 / 120.0 — 고정 최소값 없음 | 변형별 실측 |
+| 탭 레이블 caption2 11pt Regular / 선택 시 Semibold | **10 / 12, SFPro-Semibold 고정**. 선택 시 letterSpacing 만 0 → -0.1 | `style.fontPostScriptName`, `fontSize` |
+| 비선택 색 `#999999` / `#7E7E7E` | `#1A1A1A` (LINEAR_BURN) / `#F5F5F5` (LINEAR_DODGE) | `fills` + `blendMode` |
+| Liquid Glass 인디케이터 배경 `rgba(116,116,128,0.08)` + `blur(7px)` | 선택 pill 은 `#EDEDED` LINEAR_BURN / `#121212` LINEAR_DODGE. `rgba(116,116,128,0.08)` 은 글래스의 **Active=False** (비활성 창) 폴백 값 | `_Tab Bar Button` 및 `5584:32505` |
+| 탭바 배경 `#ffffff` + blur, 상단 구분선 존재 | 전폭 배경도 구분선도 없다. 캡슐만 떠 있고 바깥은 투명 | 24 변형 모두 루트 fill 없음, 구분선 노드 없음 |
+| iPad Tab Bar = 좌측 수직 배치 | iPad Tab Bar 는 **수평 44pt 캡슐**, Sidebar 버튼 + `Buttons` SLOT + Search 버튼 구성. 상단 툴바(`Toolbar - Top - iPad`, `Tab Bar=True`)에 삽입된다 | `2524:7957`, `5561:41165` |
+| `_Tab Bar Button - iPhone - Text` 라는 이름 | 실제 이름은 `_Tab Bar Button - iPhone` (Text 접미사 없음) | `5735:65307` |
+| Search 버튼의 선택 축 이름 `Selected` | 실제로는 `Is Selected` | `5735:65306` |

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # The token pipeline is plain Node with no dependencies, so it runs
+      # without an install step.
+      - name: Build tokens
+        run: node packages/tokens/build.js
+
+      - name: Validate generated output
+        run: node scripts/validate.mjs
+
+      # Guards the defect that shipped in the iOS 26 line: the generator emitted
+      # an at-rule inside a selector list, so browsers discarded the dark-mode
+      # block entirely and dark mode silently never applied.
+      - name: Assert dark mode blocks are separate rules
+        run: |
+          if grep -Pzo ',\s*\n\s*@media' packages/tokens/dist/css/*.css; then
+            echo "::error::at-rule found inside a selector list — the rule will be discarded by browsers"
+            exit 1
+          fi
+          echo "dark-mode blocks are well formed"

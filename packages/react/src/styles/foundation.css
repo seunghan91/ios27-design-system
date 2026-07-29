@@ -9,3 +9,6 @@
 @import './typography.css';
 @import './materials.css';
 @import './animations.css';
+
+/* iOS 27 layer (generated — see scripts/sync-glass-layer.mjs) */
+@import './ios27.css';

@@ -1,10 +1,15 @@
 {
   "_reference": {
-    "source": "Figma iOS & iPadOS 26 Community Kit (pDmGXdYu2k8xlf1SQoU9PW)",
-    "extracted": "2026-03-27",
+    "source": "MEASURED from Apple's official iOS 27 UI Kit (Figma community file 1651309003795292092, kit 27.0.2) via Figma REST API on 2026-07-29",
+    "kitVersion": "27.0.2",
+    "measured": "2026-07-29",
+    "figmaFileKey": "1he05dQDLN4F7TH3bAB3uk",
+    "figmaPage": "Text Styles and Dynamic Type (node 0:2194)",
+    "supersedes": "Figma iOS & iPadOS 26 Community Kit (pDmGXdYu2k8xlf1SQoU9PW), extracted 2026-03-27",
     "plan": "../PLAN.md",
     "inventory": "../../figma-ios27-pages.md",
-    "note": "Figma MCP is last resort. Use this file as primary reference."
+    "note": "fontSize / lineHeight / letterSpacing / weight below are read from the kit's own TEXT layers and shared text styles. Apple's kit file, fonts, and artwork are not redistributed — only the numbers are recorded.",
+    "_notMeasured": "looseLineHeight is NOT present anywhere on the kit's typography page; those values are carried over unchanged from the iOS 26 extraction and remain unverified against the iOS 27 kit."
   },
   "fontFamily": "SF Pro",
   "fallback": "-apple-system, system-ui, sans-serif",
@@ -67,7 +72,8 @@
       "emphasized": "Semibold",
       "italic": "Regular Italic",
       "emphasizedItalic": "Semibold Italic",
-      "looseLineHeight": 23
+      "looseLineHeight": 23,
+      "_kitDefect": "In kit 27.0.2 the shared style 'Callout/Emphasized' (6:55735) resolves to SFPro-SemiboldItalic — the same face as 'Callout/Emphasized Italic' — in all four label-color specimen groups. Every sibling style (Body, Subheadline, Footnote, Caption 1, Caption 2) pairs Emphasized with the upright Semibold face, so this is an authoring slip in the kit, not an Apple spec change. 'Semibold' is kept here."
     },
     "subheadline": {
       "fontSize": 15,
@@ -92,9 +98,10 @@
       "lineHeight": 16,
       "letterSpacing": 0,
       "regular": "Regular",
-      "emphasized": "Medium",
+      "emphasized": "Semibold",
       "italic": "Regular Italic",
-      "emphasizedItalic": "Medium Italic"
+      "emphasizedItalic": "Semibold Italic",
+      "_measuredChange": "Was Medium / Medium Italic (iOS 26 extraction). Kit 27.0.2 ships 'Caption1/Emphasized' as SFPro-Semibold and 'Caption1/Emphasized Italic' as SFPro-SemiboldItalic, consistent across all four label-color specimen groups."
     },
     "caption2": {
       "fontSize": 11,
@@ -107,12 +114,13 @@
     }
   },
   "dynamicType": {
+    "_source": "MEASURED point sizes, read one specimen layer at a time from the kit's 'Dynamic Type' and 'Dynamic Type – Accessibility Sizes' sections (kit 27.0.2). The kit also carries a line height for every cell; only point sizes are recorded here to keep this map's existing shape.",
     "xSmall": {
       "caption2": 11,
       "caption1": 11,
       "footnote": 12,
-      "subheadline": 14,
-      "callout": 14,
+      "subheadline": 12,
+      "callout": 13,
       "body": 14,
       "headline": 14,
       "title3": 17,
@@ -124,8 +132,8 @@
       "caption2": 11,
       "caption1": 11,
       "footnote": 12,
-      "subheadline": 14,
-      "callout": 15,
+      "subheadline": 13,
+      "callout": 14,
       "body": 15,
       "headline": 15,
       "title3": 18,
@@ -160,11 +168,11 @@
       "largeTitle": 34
     },
     "xLarge": {
-      "caption2": 11,
-      "caption1": 13,
-      "footnote": 14,
-      "subheadline": 16,
-      "callout": 17,
+      "caption2": 13,
+      "caption1": 14,
+      "footnote": 15,
+      "subheadline": 17,
+      "callout": 18,
       "body": 19,
       "headline": 19,
       "title3": 22,
@@ -173,11 +181,11 @@
       "largeTitle": 36
     },
     "xxLarge": {
-      "caption2": 12,
-      "caption1": 14,
-      "footnote": 15,
-      "subheadline": 17,
-      "callout": 19,
+      "caption2": 15,
+      "caption1": 16,
+      "footnote": 17,
+      "subheadline": 19,
+      "callout": 20,
       "body": 21,
       "headline": 21,
       "title3": 24,
@@ -186,11 +194,11 @@
       "largeTitle": 38
     },
     "xxxLarge": {
-      "caption2": 13,
-      "caption1": 15,
-      "footnote": 16,
-      "subheadline": 18,
-      "callout": 20,
+      "caption2": 17,
+      "caption1": 18,
+      "footnote": 19,
+      "subheadline": 21,
+      "callout": 22,
       "body": 23,
       "headline": 23,
       "title3": 26,
@@ -198,7 +206,8 @@
       "title1": 34,
       "largeTitle": 40
     },
-    "_dynamicTypeNote": "ax1..ax5 are the five accessibility content-size categories (accessibilityMedium/Large/ExtraLarge/ExtraExtraLarge/ExtraExtraExtraLarge). The listed values cover the body-range styles (caption2..body/headline), where Apple's Dynamic Type points table is well-established. The four title styles (title3/title2/title1/largeTitle) are intentionally OMITTED at AX sizes: UIFontMetrics keeps scaling them with per-style behavior Apple does not publish as a flat table, and freezing them at their xxxLarge values would invert the hierarchy (body would exceed title at AX sizes). Resolve title sizes at runtime via UIFont.preferredFont(forTextStyle:) under each .accessibility* trait.",
+    "_dynamicTypeNote": "ax1..ax5 are the five accessibility content-size categories (accessibilityMedium/Large/ExtraLarge/ExtraExtraLarge/ExtraExtraExtraLarge). The iOS 26 extraction omitted the four title styles here because no published flat table covered them; kit 27.0.2 draws all eleven styles at every AX size, so the title rows below are now measured rather than omitted. Two of those measured cells are self-inconsistent inside the kit — see _axTitleAnomalies. Where exactness matters on Apple platforms, still resolve at runtime via UIFont.preferredFont(forTextStyle:) under the relevant .accessibility* trait.",
+    "_axTitleAnomalies": "Two AX title cells are recorded exactly as the kit draws them even though the kit contradicts itself: (1) ax4.title3 = 43 is byte-identical to ax3.title3 = 43 and falls BELOW ax4.body = 47, inverting the hierarchy; the surrounding steps (31, 37, 43, ?, 55) advance by 6, which would put the intended value at 49. (2) ax2.title2 = 43 is identical to ax2.title1 = 43, while ax3..ax5 title2 advances 44, 50, 56 by 6, which would put the intended value near 38. Both read as duplicated layers in the kit. No corrected number is substituted here — resolve these two cells at runtime rather than trusting them.",
     "ax1": {
       "caption2": 20,
       "caption1": 22,
@@ -206,7 +215,11 @@
       "subheadline": 25,
       "callout": 26,
       "body": 28,
-      "headline": 28
+      "headline": 28,
+      "title3": 31,
+      "title2": 34,
+      "title1": 38,
+      "largeTitle": 44
     },
     "ax2": {
       "caption2": 24,
@@ -215,7 +228,11 @@
       "subheadline": 30,
       "callout": 32,
       "body": 33,
-      "headline": 33
+      "headline": 33,
+      "title3": 37,
+      "title2": 43,
+      "title1": 43,
+      "largeTitle": 48
     },
     "ax3": {
       "caption2": 29,
@@ -224,7 +241,11 @@
       "subheadline": 36,
       "callout": 38,
       "body": 40,
-      "headline": 40
+      "headline": 40,
+      "title3": 43,
+      "title2": 44,
+      "title1": 48,
+      "largeTitle": 52
     },
     "ax4": {
       "caption2": 34,
@@ -233,7 +254,11 @@
       "subheadline": 42,
       "callout": 44,
       "body": 47,
-      "headline": 47
+      "headline": 47,
+      "title3": 43,
+      "title2": 50,
+      "title1": 53,
+      "largeTitle": 56
     },
     "ax5": {
       "caption2": 40,
@@ -242,7 +267,11 @@
       "subheadline": 49,
       "callout": 51,
       "body": 53,
-      "headline": 53
+      "headline": 53,
+      "title3": 55,
+      "title2": 56,
+      "title1": 58,
+      "largeTitle": 60
     }
   },
   "weights": {
@@ -256,5 +285,6 @@
     "heavy": 800,
     "black": 900
   },
+  "_measuredWeights": "The scale above is the nominal CSS ladder and is unchanged. For reference, the weight axis the kit itself reports on its specimen layers is Regular 400, Semibold 590, Bold 700 — SF Pro is a variable font and its Semibold sits at 590, not the round 600 the ladder uses. 600 stays here because it is what the CSS build emits and what non-variable fallbacks snap to anyway.",
   "_opticalSize": "SF Pro is an optical font: it uses the Text optical size below 20pt and the Display optical size at 20pt and above (title3 and up). The system swaps automatically; on web, the single 'SF Pro' family with font-optical-sizing:auto handles both. The 20pt crossover is approximate, not an Apple-published hard constant."
 }

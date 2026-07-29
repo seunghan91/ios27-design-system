@@ -1,232 +1,350 @@
 # Toolbar — iOS 27 컴포넌트 스펙
 
+> **Source of truth**
+> Measured from Apple's official iOS 27 UI Kit (Figma community file 1651309003795292092, kit 27.0.2) on 2026-07-29.
+> File key `1he05dQDLN4F7TH3bAB3uk` · page `Toolbars` = node `507:25993` · 파일명 `iOS and iPadOS 27 (Community)`.
+> 수치는 REST `/v1/files/{key}/nodes` 응답의 `absoluteBoundingBox` · auto-layout 속성 · `fills` · `style` 실측값이다.
+> 킷에 없거나 REST로 확인 불가한 항목은 **[측정 불가]** 로 표기한다.
+
 > **References**
 > - Tokens: `../tokens/colors.json`, `../tokens/spacing.json`, `../tokens/animations.json`
 > - Inventory: `../../figma-ios27-pages.md`
 > - Parent: `../PLAN.md`
-> - Figma (최후 수단): `get_screenshot(fileKey="pDmGXdYu2k8xlf1SQoU9PW", nodeId="1:54472")`
 
 ---
 
 ## 1. Overview
 
-iOS 27 Toolbar(Navigation Bar / Bottom Toolbar)는 화면 상단 또는 하단에 위치하는 탐색 및 액션 컨트롤 영역이다. iOS 27에서는 **Liquid Glass 소재**가 toolbar 배경에 적용되어 반투명 frosted-glass 효과를 기본으로 제공한다. Large Title 스타일과 Inline 스타일 두 가지 주요 높이 모드가 있다.
+킷 설명문 원문: *"A toolbar provides convenient access to frequently used commands, controls, navigation, and search."*
+
+iOS 27 킷의 툴바는 전폭 바가 아니다. 툴바 컴포넌트 자체는 투명한 레이아웃 컨테이너이고, **글래스는 개별 버튼·검색 필드·페이지 컨트롤 단위의 캡슐**에만 붙는다. 모든 캡슐은 공용 컴포넌트 `Liquid Glass - Regular - Small` (`5584:32505`) 을 `BG` 인스턴스로 참조한다.
 
 | 항목 | 값 |
 |------|-----|
-| **Figma Node (Top iPhone)** | `1:54472` — COMPONENT_SET, 5 variants |
-| **Figma Node (Bottom iPhone)** | `4:55732` — COMPONENT_SET, 6 variants |
-| **Figma Node (Top iPad)** | `5561:41165` — COMPONENT_SET, 8 variants |
-| **Figma Node (Top Sheet)** | `5726:33474` — COMPONENT_SET, 5 variants |
+| **Toolbar - Top - iPhone** | `1:54472` — COMPONENT_SET, **5 variants** |
+| **Toolbar - Bottom - iPhone** | `4:55732` — COMPONENT_SET, **6 variants** |
+| **Toolbar - Top - iPad** | `5561:41165` — COMPONENT_SET, **8 variants** |
+| **Toolbar - Bottom - iPad** | `8515:13163` — **COMPONENT (단일)**, 500 × 58 |
+| **Toolbar - Top - Sheet** | `5726:33474` — COMPONENT_SET, 5 variants (**Sheets 페이지 소속**, Toolbars 페이지 아님) |
 | **섹션 그룹** | `507:25993` — Toolbars |
 
-### 내부 컴포넌트 (Private)
+### 1.1 내부 컴포넌트 (실측 variant 수)
 
-| 컴포넌트 | Figma Node | Variants |
-|---------|-----------|----------|
-| _Button - Back | `5431:813` | 4 (Mode × Label) |
-| _Button - Text | `5429:6984` | 8 (Mode × Style) |
-| _Button - Symbol | `5426:2003` | 8 (Mode × Style) |
-| _Buttons - Top | `5720:29596` | 10 |
-| _Buttons - Top - Sheets | `5720:27703` | 4 |
-| _Button - Bottom | `5720:47981` | 9 |
-| _Search - Top | `5720:33677` | 6 (Mode × State) |
-| _Search - Bottom | `5720:33170` | 6 (Mode × State) |
-| _Search Accessory | `5573:24624` | 2 (Mode) |
-| _Segmented Control Button | `5573:24524` | 4 |
-| _Title - Large Title | `5827:57551` | 2 (Mode) |
-| _Title - Body | `5827:57554` | 2 (Mode) |
+| 컴포넌트 | Node | Variants | 축 |
+|---|---|---|---|
+| `_Back Bar Button Item` | `5431:813` | 4 | `Mode` × `State` (Default/Disabled) + `Show Title` bool |
+| `_Button - Text` | `5429:6984` | 8 | `Mode` × `State` (Default/Tinted/Selected/Disabled) |
+| `_Button - Text - Prominent` | `10479:19510` | 4 | `Mode` × `State` (Default/Disabled) |
+| `_Button - Symbol` | `5426:2003` | 8 | `Mode` × `State` |
+| `_Button - Symbol - Prominent` | `10479:19527` | 4 | `Mode` × `State` |
+| `_Buttons - Top` | `5720:29596` | **6** | `Type` (Symbol-Prominent/Symbol/Button Group/Text/Text-Prominent/Back) + `Buttons` SLOT |
+| `_Button - Bottom` | `5720:47981` | **5** | `Type` (Back 없음) + `Buttons` SLOT |
+| `_Search - Top` | `5720:33677` | 6 | `Mode` × `State` (Placeholder/Value/Typing) |
+| `_Search - Bottom` | `5720:33170` | 6 | 동일 |
+| `_Search Accessory` | `5573:24624` | 2 | `Show Filters` |
+| `_Segmented Control Button` | `5573:24524` | 4 | `Mode` × `Selected` |
+| `_Toolbar page control` | `5704:38375` | **35** | `Dots` (2~8+) × `Selection` (1~8) |
+| `_Page Dots` | `5811:30646` | 4 | `Mode` × `Selected` |
+| `_Title - Large Title` / `- Body` / `- Subheadline` | `5827:57551` / `57554` / `57557` | 2 each | `Mode` |
+| `_Subtitle - Caption` / `- Subheadline` | `5827:57563` / `57560` | 2 each | `Mode` |
 
----
+### 1.2 27.0.x 변경 사항 (변경 로그 대조)
 
-## 2. Dimensions
+변경 로그 항목은 하나뿐이다: *"Added active / inactive (window state) appearance property."*
 
-### Top Toolbar — iPhone
+**확인.** 다만 프로퍼티는 툴바 컴포넌트 세트가 아니라 **툴바가 참조하는 공용 글래스 컴포넌트**에 있다.
 
-| 속성 | Standard (Inline) | Large Title |
-|------|-------------------|-------------|
-| 높이 | **44pt** | **96pt** |
-| Padding Horizontal | **16pt** | **16pt** |
-| 타이틀 위치 | 수직 중앙 | 하단 (32pt에서 시작) |
-| 버튼 최소 너비 | 44pt | 44pt |
-| Blur (Liquid Glass) | blur(12px) — medium | blur(12px) — medium |
+- `Liquid Glass - Regular - Small` (`5584:32505`) 의 축이 `Mode` × **`Active`** × `Prominent` 로 확장됐다.
+- Toolbars 페이지 안에서 이 `Active` 프로퍼티를 갖는 `BG` 인스턴스는 **81개** — 상·하단 툴바 버튼, 검색 필드, 버튼 그룹, 페이지 컨트롤, iPad 상단 툴바 내장 탭바 전부.
+- 킷 배치 상태는 전부 `Active=True`. `Active=False` 로 바꾸면 창 비활성 외관이 된다.
+- `Toolbar - Top - iPhone` / `- iPad` / `- Bottom - iPhone` 의 `componentPropertyDefinitions` 자체에는 `Active` 가 **없다.** 창 상태는 툴바 인스턴스가 아니라 그 안의 `BG` 인스턴스에서 전환한다.
 
-### Bottom Toolbar — iPhone
+`Active` 두 상태의 실측 차이:
 
-| 속성 | 값 |
-|------|-----|
-| 높이 | **44pt** |
-| Padding Horizontal | **16pt** |
-| Padding Bottom | Safe Area bottom (34pt on iPhone 16 Pro) |
-| 버튼 최소 너비 | 44pt |
+| | `Active=True` | `Active=False` |
+|---|---|---|
+| 자식 레이어 | `Fill + Shadow` + `Glass Effect` | **없음** |
+| 노드 fill | (레이어에 분산) | `rgba(116,116,128,0.08)` 단색 |
+| `cornerRadius` | 1000 (레이어) | 100 |
+| effects | 레이어별 | `DROP_SHADOW` `#EBEBEB`, blend `LINEAR_BURN`, radius 0, spread 0.5 |
 
-### Top Toolbar — iPad
+즉 **비활성 창에서는 글래스의 스페큘러·섀도 레이어가 통째로 빠지고, 평평한 quaternary fill 캡슐 + 헤어라인 링만 남는다.**
 
-| 속성 | 값 |
-|------|-----|
-| Standard 높이 | **50pt** (iPad는 약간 더 큼) |
-| Large Title 높이 | **96pt** |
-| Padding Horizontal | **20pt** (`spacing.contentMargin.ipad.horizontal`) |
+`Prominent=True` 는 별개 축이다. `White Backing`(불투명도 0.94) + `Tint`(blend `LINEAR_BURN`, `#0088FF`) 레이어가 추가된다.
 
 ---
 
-## 3. Variants 표
+## 2. Variants
 
-### Toolbar - Top - iPhone (`1:54472`) — 5 variants
+### 2.1 Toolbar - Top - iPhone (`1:54472`) — 5 variants
 
-| Variant | Child ID | 높이 | 설명 |
-|---------|---------|------|------|
-| Style=Large Title | child 1 | 96pt | 대형 타이틀 네비게이션 바. 스크롤 시 Inline으로 축소. |
-| Style=Large Title + Search | child 2 | 96pt | 대형 타이틀 + 검색바 통합 |
-| Style=Inline | child 3 | 44pt | 압축된 인라인 타이틀. 뒤로가기 버튼 포함. |
-| Style=Inline + Search | child 4 | 44pt | 인라인 타이틀 + 검색 아이콘 |
-| Style=Search Only | child 5 | 44pt | 검색바만 표시 |
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Show Subtitle#5561:8` | BOOLEAN | 기본 `true` |
+| `Leading#10464:71` | **SLOT** | |
+| `Trailing#10464:77` | **SLOT** | |
+| `Style` | VARIANT | `Default`, `Inline Large`, `Large Title`, `Title 2 Line`, `Title 2 Line Left` |
 
-### Toolbar - Bottom - iPhone (`4:55732`) — 6 variants
+| Style | 프레임 | 구성 |
+|---|---|---|
+| `Default` | 402 × **54** | Leading SLOT · Spacer 8 · Trailing SLOT · 중앙 Title (Semibold 17) |
+| `Inline Large` | 402 × **54** | Large Title 텍스트(Bold 34) + Trailing 버튼, itemSpacing 5 |
+| `Large Title` | 402 × **125** | Controls 44 + 여백 10 + Title/Subtitle 61 + 하단 10 |
+| `Title 2 Line` | 402 × **54** | Leading/Trailing SLOT + 중앙 2줄 타이틀(15/12) |
+| `Title 2 Line Left` | 402 × **54** | 2줄 타이틀 좌측 정렬 |
 
-| Variant | Child ID | 설명 |
-|---------|---------|------|
-| Style=Default | child 1 | 아이콘 버튼 그룹. 기본 bottom toolbar. |
-| Style=Tab Bar | child 2 | 탭바와 통합된 bottom toolbar |
-| Style=Segmented | child 3 | Segmented Control 포함 |
-| Style=Page Control | child 4 | 페이지 인디케이터 (점) 포함 |
-| Style=Text Buttons | child 5 | 텍스트 액션 버튼들 |
-| Style=Icon Buttons | child 6 | 아이콘 액션 버튼들 |
+공통: padding L/R **16**, padding bottom **10**, 컨트롤 행 **44**.
 
-### Toolbar - Top - iPad (`5561:41165`) — 8 variants
+> 기존 문서의 `Style=Large Title + Search / Inline / Inline + Search / Search Only` 5종은 킷에 없다.
 
-| Variant | Child ID | 설명 |
-|---------|---------|------|
-| Style=Large Title | child 1 | iPad 대형 타이틀 |
-| Style=Large Title + Search | child 2 | iPad 대형 타이틀 + 검색 |
-| Style=Inline | child 3 | iPad 인라인 타이틀 |
-| Style=Inline + Search | child 4 | iPad 인라인 + 검색 |
-| Style=Sidebar | child 5 | 사이드바 툴바 스타일 |
-| Style=Sidebar + Search | child 6 | 사이드바 + 검색 |
-| Style=Browser | child 7 | 브라우저 스타일 (URL 바 형태) |
-| Style=Browser + Search | child 8 | 브라우저 + 검색 통합 |
+### 2.2 Toolbar - Bottom - iPhone (`4:55732`) — 6 variants
 
-### Toolbar - Top - Sheet (`5726:33474`) — 5 variants
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Buttons Leading#10464:54` | **SLOT** | |
+| `Buttons Trailing#10464:61` | **SLOT** | |
+| `Type` | VARIANT | `Buttons`, `Buttons + Page Dots`, `Search`, `Search with Focus`, `Search + Trailing Item`, `Search + Leading Item` |
 
-| Variant | Child ID | 설명 |
-|---------|---------|------|
-| Style=Title Only | child 1 | 시트 타이틀만 |
-| Style=Title + Subtitle | child 2 | 타이틀 + 서브타이틀 |
-| Style=Title + Actions | child 3 | 타이틀 + 액션 버튼 |
-| Style=Grabber + Title | child 4 | 그래버 핸들 + 타이틀 |
-| Style=Grabber Only | child 5 | 그래버 핸들만 |
+**전 변형 프레임 402 × 84.** padding L/R **28**, top **4**, bottom **32**, 컨트롤 높이 **48**.
+
+| Type | 구성 |
+|---|---|
+| `Buttons` | Leading SLOT + Trailing SLOT (각 48pt 캡슐, 그룹 내 간격 12) |
+| `Buttons + Page Dots` | 리딩 48 + 페이지 컨트롤 캡슐 88 × 48 + 트레일링 48 |
+| `Search` | 검색 필드 **346 × 48** 단독 |
+| `Search with Focus` | 검색 286 + 간격 12 + 버튼 48 |
+| `Search + Trailing Item` | 검색 286 + 12 + 버튼 48 |
+| `Search + Leading Item` | 버튼 48 + 12 + 검색 286 |
+
+> 기존 문서의 `Style=Default / Tab Bar / Segmented / Page Control / Text Buttons / Icon Buttons` 는 킷에 없다.
+
+### 2.3 Toolbar - Top - iPad (`5561:41165`) — 8 variants
+
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Show Subtitle#5561:8` | BOOLEAN | 기본 `true` |
+| `Show Search#5573:19` | BOOLEAN | 기본 `false` |
+| `Leading#10464:83` / `Trailing#10464:92` | **SLOT** | |
+| `Style` | VARIANT | `Title 2 Line`, `Title 2 Line Left`, `Compact Large`, `Large Title` |
+| `Tab Bar` | VARIANT | `True`, `False` |
+
+8 = **Style 4 × Tab Bar 2**. 기존 문서의 "버튼 구성 × 검색바 포함 여부" 8종은 킷과 다르다.
+
+| Style | `Tab Bar=False` | `Tab Bar=True` |
+|---|---|---|
+| `Compact Large` | 820 × **54** | 820 × **54** |
+| `Large Title` | 820 × **131** | 820 × **131** |
+| `Title 2 Line Left` | 820 × **54** | 820 × **98** |
+| `Title 2 Line` | 820 × **54** | 820 × **103** |
+
+공통: padding L/R **10**, padding bottom **10**, Controls 행 **44**, Leading/Trailing SLOT 내부 간격 **12**.
+
+`Tab Bar=True` 는 `Tab Bar - iPad` (`2524:7957`, 491 × 44) 인스턴스를 툴바 안에 삽입한다. iPad 탭바가 별도 하단 바가 아니라 **상단 툴바에 들어가는** 구조라는 뜻이다.
+
+### 2.4 Toolbar - Bottom - iPad (`8515:13163`) — 단일 COMPONENT
+
+| 항목 | 값 |
+|---|---|
+| 프레임 | 500 × **58** |
+| padding | L/R **10**, top **4**, bottom **10** |
+| SLOT | `Buttons Leading` · `Buttons Center` · `Buttons Trailing` (각 44pt, 내부 간격 12) |
+
+COMPONENT_SET 이 아니라 변형 없는 단일 컴포넌트다.
+
+### 2.5 Toolbar - Top - Sheet (`5726:33474`)
+
+`Style` = `Default`, `Compact Large`, `Large Title`, `Title 2 Line`, `Title 2 Line Left` (5) + `Mode` = `Light` 만 + `Show Subtitle` bool.
+
+> 기존 문서의 `Title Only / Title + Subtitle / Title + Actions / Grabber + Title / Grabber Only` 는 킷에 없다. 또한 이 컴포넌트는 **Toolbars 페이지에 없다** — Sheets 페이지 소속이므로 `507:25993` 조회로는 나오지 않는다.
 
 ---
 
-## 4. 색상 토큰 매핑
+## 3. Dimensions (실측)
 
-| UI 요소 | 토큰 경로 | Light | Dark |
-|---------|----------|-------|------|
-| **타이틀 텍스트** | `labels.primary` | `#000000` | `#ffffff` |
-| **네비게이션 버튼 (Back, Text)** | `accents.blue` | `#0088ff` | `#0091ff` |
-| **Destructive 버튼** | `accents.red` | `#ff383c` | `#ff4245` |
-| **Disabled 버튼** | `labels.tertiary` | `rgba(60,60,67,0.3)` | `rgba(235,235,245,0.3)` |
-| **Symbol 버튼 (Default)** | `labels.primary` | `#000000` | `#ffffff` |
-| **Toolbar 배경 (Liquid Glass)** | `backgrounds.primary` + blur | `rgba(255,255,255,0.85)` | `rgba(0,0,0,0.85)` |
-| **구분선 (Hairline)** | `separators.nonOpaque` | `rgba(0,0,0,0.12)` | `rgba(255,255,255,0.17)` |
-| **Segmented Control 선택 Fill** | `miscellaneous.segmentedControlSelectedFill` | `#ffffff` (alpha 1) | `rgba(255,255,255,0.27)` |
+기준 아트보드: iPhone 402pt, iPad 820pt.
+
+### 3.1 높이 요약
+
+| 컴포넌트 | 프레임 높이 | 컨트롤 높이 | padding H | padding bottom |
+|---|---|---|---|---|
+| Top - iPhone (Large Title 외) | **54** | 44 | 16 | 10 |
+| Top - iPhone (`Large Title`) | **125** | 44 (+ 타이틀 61) | 16 | 10 |
+| Bottom - iPhone (전 변형) | **84** | **48** | **28** | **32** |
+| Top - iPad (`Compact Large` / `Title 2 Line*` @ TabBar=False) | **54** | 44 | 10 | 10 |
+| Top - iPad (`Large Title`) | **131** | 44 (+ 타이틀 67) | 10 | 10 |
+| Top - iPad (`Title 2 Line Left` @ TabBar=True) | **98** | 44 | 10 | 10 |
+| Top - iPad (`Title 2 Line` @ TabBar=True) | **103** | 44 | 10 | 10 |
+| Bottom - iPad | **58** | 44 | 10 | 10 |
+
+> 기존 문서의 44 / 96 / 50 / 52 / 56pt 값은 어느 것도 킷과 맞지 않는다.
+
+### 3.2 버튼 캡슐
+
+| 항목 | Top (iPhone·iPad) | Bottom (iPhone) | Bottom (iPad) |
+|---|---|---|---|
+| 캡슐 크기 | 44 × 44 | **48 × 48** | 44 × 44 |
+| `cornerRadius` | **296** | 296 | 296 |
+| 캡슐 내부 padding L/R | 4 (심볼) / 2 (텍스트) | **6** | 4 |
+| 심볼 슬롯 | 36 × 36 | 36 × 36 | 36 × 36 |
+| 그룹 내 버튼 간격 | 12 | 12 | 12 |
+| 캡슐 내 아이템 간격 | 20 (심볼) / 12 (텍스트) | 18 | 20 |
+| 텍스트 버튼 내부 padding L/R | 8 | 8 | 8 |
+| 텍스트 버튼 폭 (`Label` 기본) | 57 × 36 | 69 × 48 | — |
+| 버튼 그룹 (2개 묶음) | 160 × 44, padding L/R 6 | 164 × 48 | — |
+
+### 3.3 검색 필드
+
+| 항목 | Top | Bottom (iPhone) |
+|---|---|---|
+| 높이 | **44** | **48** |
+| `cornerRadius` | 296 | 296 |
+| padding | L 11 / R 10 | L 11 / R 10 |
+| 아이템 간격 | 4 | 4 |
+| 폭 (단독) | 190 (컴포넌트 기본) / 180 (iPad 툴바 내) | **346** |
+| 폭 (버튼 1개 동반) | — | **286** (+ 간격 12 + 버튼 48) |
+| 구성 | 돋보기 · 텍스트 · 클리어(`U+1002B0`) | 동일 |
+
+`_Search Accessory` (`5573:24624`) 는 820 × 44, `Show Filters=True` 일 때 세그먼티드 컨트롤이 붙는다.
+
+### 3.4 페이지 컨트롤
+
+| 항목 | 값 |
+|---|---|
+| 캡슐 (Dots=3) | **88 × 48**, `cornerRadius` 50 |
+| padding | L/R 24, T/B 20 |
+| 도트 | **8 × 8**, 간격 8 |
+| 캡슐 폭 (Dots 2~8+) | 72 / 88 / 104 / 120 / 136 / 152 / 168 |
+
+→ 도트 1개당 폭 **+16**.
+
+### 3.5 세그먼티드 컨트롤 버튼
+
+| 항목 | 값 |
+|---|---|
+| 크기 | 126 × 36 |
+| 선택 인디케이터 (`Selection`) | **134 × 36** (버튼보다 8pt 넓음), blend `LINEAR_BURN`, fill `#767680 @12%` |
 
 ---
 
-## 5. 타이포그래피 매핑
+## 4. 타이포그래피 (실측)
 
-| 요소 | 스타일 | fontSize | weight | letterSpacing |
-|------|--------|----------|--------|---------------|
-| **Large Title** | `largeTitle` Regular | **34pt** | Regular (400) | 0.4 |
-| **Large Title (Emphasized)** | `largeTitle` Bold | 34pt | Bold (700) | 0.4 |
-| **Inline Title** | `headline` Semibold | **17pt** | Semibold (600) | -0.43 |
-| **Back Button Label** | `body` Regular | 17pt | Regular (400) | -0.43 |
-| **Text Button** | `body` Regular | 17pt | Regular (400) | -0.43 |
-| **Bold Text Button** | `body` Semibold | 17pt | Semibold (600) | -0.43 |
-| **Subtitle (Sheet)** | `subheadline` Regular | 15pt | Regular (400) | -0.23 |
+| 요소 | PostScript | size / lineHeight | letterSpacing |
+|---|---|---|---|
+| Large Title (`_Title - Large Title`) | **`SFPro-Bold`** | **34 / 41** | 0.4 |
+| Inline Title (`Style=Default`) | `SFPro-Semibold` | 17 / 22 | -0.43 |
+| 2줄 타이틀 — Title | `SFPro-Semibold` | **15 / 20** | -0.23 |
+| 2줄 타이틀 — Subtitle | `SFPro-Medium` | **12 / 16** | 0 |
+| Large Title Subtitle | `SFPro-Medium` | 15 / 20 | -0.23 |
+| 툴바 버튼 (텍스트·심볼) | **`SFPro-Medium`** | **17 / 20.29** | 0 |
+| 검색 필드 텍스트 | `SFPro-Medium` | 17 / 20.29 | 0 |
+| 세그먼티드 레이블 | `SFPro-Medium` | 15 / 20 | 0 |
+| iPad 탭 레이블 (툴바 내장 탭바) | `SFPro-Medium` | 15 / 20 | -0.23 |
 
-> Dynamic Type 지원 필수. 시스템 설정에 따라 모든 텍스트 크기 자동 조정.
+> 두 가지 정정.
+> 1. **Large Title 은 Regular 가 아니라 Bold 다.** 킷에는 `SFPro-Bold` 하나만 있고 "Regular 34pt / Emphasized Bold" 구분이 없다.
+> 2. **버튼 텍스트는 Body 17 Regular 가 아니라 `SFPro-Medium` 17 / 20.29 다.**
+
+Dynamic Type 스케일 규칙은 킷에 없다 — **[측정 불가]**.
+
+---
+
+## 5. 색상 (실측 · Light 모드 해석값)
+
+### 5.1 `_Button - Text` / `_Button - Symbol` (`State` 4종)
+
+| State | fill | 노드 blend | 배경 |
+|---|---|---|---|
+| `Default` | `#1A1A1A` | `LINEAR_BURN` | 없음 |
+| `Tinted` | **`#0088FF`** | `LINEAR_BURN` | 없음 |
+| `Selected` | 텍스트 `#FFFFFF` | `PASS_THROUGH` | **컴포넌트 fill `#0088FF`** |
+| `Disabled` | `#BFBFBF` | `LINEAR_BURN` | 없음 |
+
+### 5.2 Prominent 버튼
+
+| State | fill | 노드 blend |
+|---|---|---|
+| `Default` | `#F5F5F5` | `LINEAR_DODGE` (fill blend `LINEAR_BURN`) |
+| `Disabled` | `#404040` | `LINEAR_DODGE` |
+
+배경은 `Liquid Glass - Regular - Small` 의 `Prominent=True`: `White Backing` opacity 0.94 + `Tint` `#0088FF` blend `LINEAR_BURN`.
+
+### 5.3 세그먼티드 컨트롤
+
+| 상태 | 레이블 | 인디케이터 |
+|---|---|---|
+| `Selected=False` | `#727272` | — |
+| `Selected=True` | `#1A1A1A` | `#767680 @12%`, blend `LINEAR_BURN` |
+
+### 5.4 글래스 배경 `Liquid Glass - Regular - Small` (`5584:32505`)
+
+| 변형 | 레이어 |
+|---|---|
+| `Light, Active=True, Prominent=False` | `Fill + Shadow` — 4겹 fill (`#000000 @25%`, `#FFFFFF @25%`, `#444444 @60% LINEAR_DODGE`, …) + `Glass Effect` (`#000000 @0.4%`) |
+| `Dark, Active=True, Prominent=False` | `Fill + Shadow` — `#999999 @17%`, blend `LUMINOSITY` + `Glass Effect` |
+| `*, Active=True, Prominent=True` | `Fill + Shadow` + `White Backing` (opacity 0.94) + `Tint` (`#0088FF`, `LINEAR_BURN`) + `Glass Effect` |
+| `*, Active=False, *` | **자식 없음.** fill `rgba(116,116,128,0.08)`, `cornerRadius 100`, `DROP_SHADOW` `#EBEBEB` `LINEAR_BURN` spread 0.5 |
+
+> 기존 문서의 "toolbar 배경 `rgba(255,255,255,0.85)` + `blur(12px)` + 하단 하이라인 구분선" 은 킷에 없다. 툴바 컨테이너에는 fill 도 stroke 도 없고, 글래스는 개별 캡슐에만 붙는다.
+
+Dark 모드 텍스트 색은 대부분 변수 바인딩이라 REST 해석값으로는 Light 값만 나온다 — Dark 정확값은 **[측정 불가]** (§5.1~5.3 은 Light 기준).
 
 ---
 
 ## 6. 상태 전환
 
-### _Button - Text 스타일 상태
+### 6.1 버튼 상태
 
-| 상태 | 텍스트 색상 | 아이콘 색상 | 불투명도 |
-|------|------------|-----------|---------|
-| **Default** | `accents.blue` | — | 1.0 |
-| **Bold** | `accents.blue` Bold weight | — | 1.0 |
-| **Destructive** | `accents.red` | — | 1.0 |
-| **Disabled** | `labels.tertiary` | — | 1.0 (색상으로 disabled 표현) |
-| **Highlighted (누름)** | `accents.blue` | — | 0.4 (opacity 감소) |
+`_Button - Text` / `_Button - Symbol` 이 정의하는 상태는 **Default / Tinted / Selected / Disabled** 4종이다. Prominent 계열은 Default / Disabled 2종.
 
-### _Button - Symbol 스타일 상태
+> 기존 문서의 `Bold`, `Destructive`, `Highlighted(opacity 0.4)` 는 킷에 없다 — **[측정 불가]**. 특히 destructive(빨강) 변형은 툴바 버튼 컴포넌트에 존재하지 않는다.
 
-| 상태 | 심볼 색상 | 불투명도 |
-|------|---------|---------|
-| **Default** | `labels.primary` | 1.0 |
-| **Bold** | `labels.primary` Bold weight | 1.0 |
-| **Destructive** | `accents.red` | 1.0 |
-| **Disabled** | `labels.tertiary` | 1.0 |
-| **Highlighted** | `labels.primary` | 0.4 |
-
-### Large Title → Inline 전환 (스크롤 축소)
+### 6.2 창 활성 / 비활성
 
 ```
-스크롤 시작 (>0pt):
-  Large Title: opacity 1 → 0 (duration: 0.2s)
-  Inline Title: opacity 0 → 1 (duration: 0.2s)
-  Toolbar 높이: 96pt → 44pt (duration: 0.3s, appleEaseOut)
+Active=True  →  Active=False
+  Fill + Shadow 레이어 제거
+  Glass Effect 레이어 제거
+  단색 fill rgba(116,116,128,0.08) + spread 0.5 헤어라인 링만 남음
 ```
+
+웹 근사:
+
+```css
+.toolbar-capsule {
+  border-radius: 100px;
+  backdrop-filter: blur(12px) saturate(180%);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+/* 창 비활성 */
+.window-inactive .toolbar-capsule {
+  backdrop-filter: none;
+  background: rgba(116, 116, 128, 0.08);
+  box-shadow: 0 0 0 0.5px rgba(235, 235, 235, 1);
+}
+```
+
+### 6.3 Large Title 축소
+
+킷은 `Large Title` (125pt) 과 `Default` (54pt) 를 각각 별개 변형으로만 담는다. 두 상태 사이의 전이 곡선·duration 은 킷에 없다 — **[측정 불가]**.
+확인 가능한 기하 사실: iPhone 기준 **125 → 54**, iPad 기준 **131 → 54**.
 
 ---
 
-## 7. 애니메이션 스펙
+## 7. 애니메이션
 
-### Large Title 축소 (Scroll Collapse)
+킷은 정적 컴포넌트만 담고 있어 모든 시간·이징 값은 **[측정 불가]**. 아래는 `../tokens/animations.json` 의 프로젝트 토큰이며 Apple 킷 실측이 아니다.
 
-| 파라미터 | 값 |
+| 파라미터 | 값 (프로젝트 토큰) |
 |----------|-----|
-| **Duration** | 0.3s |
-| **Easing** | `appleEaseOut` — `cubic-bezier(0.0, 0, 0.6, 1.0)` |
-| **Height** | 96pt → 44pt |
-| **Large Title opacity** | 1 → 0 (0.2s, easeOut) |
-| **Inline Title opacity** | 0 → 1 (0.2s, easeOut, delay 0.05s) |
-
-### Toolbar Appear (화면 진입 시)
+| Large Title 축소 duration | 0.3s |
+| Easing | `appleEaseOut` — `cubic-bezier(0.0, 0, 0.6, 1.0)` |
+| 버튼 tap 피드백 | opacity 0.1s |
 
 ```css
-/* animations.json → transitions.push 참고 */
-.toolbar {
-  animation: toolbarAppear 0.35s cubic-bezier(0.0, 0, 0.6, 1.0);
-}
-@keyframes toolbarAppear {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-```
-
-### Liquid Glass 배경
-
-```css
-.toolbar-bg {
-  backdrop-filter: blur(12px); /* frost medium */
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.85); /* light mode */
-  /* dark mode: rgba(0, 0, 0, 0.85) */
-  transition: opacity 0.2s ease-out;
-}
-```
-
-### 버튼 Tap 피드백
-
-```css
-.toolbar-button {
-  transition: opacity 0.1s ease-in-out;
-}
-.toolbar-button:active {
-  opacity: 0.4;
+.toolbar { transition: height 0.3s cubic-bezier(0.0, 0, 0.6, 1.0); }
+@media (prefers-reduced-motion: reduce) {
+  .toolbar { transition: none; }
 }
 ```
 
@@ -236,13 +354,13 @@ iOS 27 Toolbar(Navigation Bar / Bottom Toolbar)는 화면 상단 또는 하단�
 
 | 항목 | 요구사항 |
 |------|---------|
-| **최소 터치 타겟** | 44×44pt — `spacing.components.touchTarget.minimum` |
-| **Back 버튼** | ARIA label="뒤로" / `accessibilityLabel: "Back"` |
-| **타이틀 ARIA** | `role="heading"` level=1 (Large Title), level=2 (Inline) |
-| **대비** | 타이틀 `labels.primary` → 대비 충족. 버튼 `accents.blue` (#0088ff on white) → 대비 3.5:1 (Large Text 기준 충족) |
-| **VoiceOver 순서** | 왼쪽 버튼 → 타이틀 → 오른쪽 버튼 순으로 포커스 이동 |
-| **감소된 모션** | Scroll collapse 애니메이션 즉시 전환 |
-| **키보드 내비게이션** | Tab 키로 버튼 순서 탐색 지원 |
+| 최소 터치 타겟 | 상단 44 × 44, 하단 iPhone **48 × 48** — 모두 충족 |
+| Back 버튼 | `_Back Bar Button Item` 은 `Show Title=false` 가 기본(심볼 단독) → `accessibilityLabel` 필수 |
+| Disabled 표현 | 색(`#BFBFBF`)만으로 구분한다. `aria-disabled` / `isEnabled=false` 를 반드시 병행 |
+| Selected 버튼 | tint 배경 + 흰 글자 — `aria-pressed` 로 상태를 노출 |
+| 대비 | `Tinted` `#0088FF` on 글래스 → 배경 의존. 실측 검증 필요 |
+| VoiceOver 순서 | Leading SLOT → Title → Trailing SLOT |
+| 페이지 컨트롤 | 도트 8 × 8 은 터치 타겟 미달 — 캡슐(88 × 48) 전체를 스와이프 타겟으로 둔다 |
 
 ---
 
@@ -252,316 +370,132 @@ iOS 27 Toolbar(Navigation Bar / Bottom Toolbar)는 화면 상단 또는 하단�
 
 ```svelte
 <script lang="ts">
-  interface ToolbarProps {
-    title: string;
-    style: 'large-title' | 'inline' | 'search-only';
-    backButton?: { label: string; onClick: () => void };
-    trailingButtons?: Array<{ icon: string; label: string; onClick: () => void }>;
-  }
-
-  let {
-    title,
-    style = 'inline',
-    backButton,
-    trailingButtons = []
-  }: ToolbarProps = $props();
-
-  let scrollY = $state(0);
-  let isCollapsed = $derived(style === 'large-title' && scrollY > 44);
+  type TopStyle = 'default' | 'inline-large' | 'large-title' | 'title-2-line' | 'title-2-line-left';
+  let { title, subtitle = '', style = 'default' as TopStyle } = $props();
 </script>
 
-<header
-  class="toolbar"
-  class:large-title={style === 'large-title'}
-  class:collapsed={isCollapsed}
-  role="banner"
->
-  <div class="toolbar-bg"></div>
-
-  <div class="toolbar-content">
-    <!-- Leading: Back Button -->
-    {#if backButton}
-      <button
-        class="toolbar-button back-button"
-        onclick={backButton.onClick}
-        aria-label={backButton.label}
-      >
-        <span class="back-chevron">‹</span>
-        <span class="back-label">{backButton.label}</span>
-      </button>
-    {/if}
-
-    <!-- Title -->
-    <div class="toolbar-title-container">
-      {#if style === 'large-title'}
-        <h1
-          class="large-title"
-          class:hidden={isCollapsed}
-          aria-hidden={isCollapsed}
-        >{title}</h1>
-        <h2
-          class="inline-title"
-          class:visible={isCollapsed}
-          aria-hidden={!isCollapsed}
-        >{title}</h2>
-      {:else}
-        <h1 class="inline-title visible">{title}</h1>
-      {/if}
-    </div>
-
-    <!-- Trailing Buttons -->
-    <div class="toolbar-trailing">
-      {#each trailingButtons as btn}
-        <button
-          class="toolbar-button symbol-button"
-          onclick={btn.onClick}
-          aria-label={btn.label}
-        >
-          {btn.icon}
-        </button>
-      {/each}
-    </div>
+<header class="toolbar toolbar--top" data-style={style} role="banner">
+  <div class="controls">
+    <div class="slot slot--leading"><slot name="leading" /></div>
+    <div class="spacer"></div>
+    <div class="slot slot--trailing"><slot name="trailing" /></div>
+    {#if style === 'default'}<h1 class="title-inline">{title}</h1>{/if}
   </div>
 
-  <!-- Large Title (아래쪽 별도 영역) -->
-  {#if style === 'large-title' && !isCollapsed}
-    <div class="large-title-area">
-      <h1 class="large-title-text">{title}</h1>
+  {#if style === 'large-title'}
+    <div class="title-block">
+      <h1 class="title-large">{title}</h1>
+      {#if subtitle}<p class="subtitle">{subtitle}</p>{/if}
     </div>
   {/if}
 </header>
 
 <style>
-  .toolbar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: 100%;
-    height: 44px;
-    transition: height 0.3s cubic-bezier(0.0, 0, 0.6, 1.0);
-  }
-
-  .toolbar.large-title:not(.collapsed) {
-    height: 96px;
-  }
-
-  .toolbar-bg {
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 0.5px solid rgba(0, 0, 0, 0.12);
-  }
-
-  .toolbar-content {
-    position: relative;
+  /* 실측: Default 54pt = 컨트롤 44 + 하단 10 */
+  .toolbar--top {
     display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 16px;
-    gap: 8px;
+    flex-direction: column;
+    padding: 0 16px 10px;
+    background: none;          /* 컨테이너에 fill 없음 */
+    border: none;              /* 구분선 없음 */
+  }
+  .controls { display: flex; align-items: center; height: 44px; }
+  .spacer { width: 8px; flex: 1; }
+  .slot { display: flex; gap: 10px; }
+
+  .title-inline {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    font-family: 'SF Pro', -apple-system, system-ui, sans-serif;
+    font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.43px;
   }
 
-  .back-button {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: #0088ff; /* accents.blue light */
-    font-size: 17px;
-    min-width: 44px;
-    min-height: 44px;
+  /* Large Title: 125pt = 44 + 10 + 61 + 10 */
+  .toolbar--top[data-style='large-title'] { gap: 10px; }
+  .title-large { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.4px; }
+  .subtitle    { font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: -0.23px; }
+
+  /* 버튼 캡슐 — 글래스는 여기에만 */
+  :global(.toolbar-button) {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0 4px;
+    border: none; border-radius: 100px;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    background: rgba(255, 255, 255, 0.25);
+    color: #1a1a1a;
+    font-family: 'SF Pro', -apple-system, system-ui, sans-serif;
+    font-size: 17px; line-height: 20.29px; font-weight: 500;
   }
-
-  .inline-title {
-    flex: 1;
-    text-align: center;
-    font-size: 17px;
-    font-weight: 600; /* Semibold */
-    letter-spacing: -0.43px;
-    color: #000000; /* labels.primary */
-    opacity: 0;
-    transition: opacity 0.2s ease-out;
-  }
-
-  .inline-title.visible { opacity: 1; }
-
-  .large-title-area {
-    padding: 0 16px 8px;
-  }
-
-  .large-title-text {
-    font-size: 34px;
-    font-weight: 400;
-    letter-spacing: 0.4px;
-    color: #000000;
-    transition: opacity 0.2s ease-out;
-  }
-
-  .symbol-button {
-    min-width: 44px;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #000000; /* labels.primary */
-    transition: opacity 0.1s ease-in-out;
-  }
-
-  .symbol-button:active { opacity: 0.4; }
-
-  @media (prefers-color-scheme: dark) {
-    .toolbar-bg {
-      background: rgba(0, 0, 0, 0.85);
-      border-bottom-color: rgba(255, 255, 255, 0.17);
-    }
-    .back-button { color: #0091ff; }
-    .inline-title, .large-title-text, .symbol-button { color: #ffffff; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .toolbar, .inline-title, .large-title-text {
-      transition: none;
-    }
-  }
+  :global(.toolbar-button[data-state='tinted'])   { color: #0088ff; }
+  :global(.toolbar-button[data-state='selected']) { background: #0088ff; color: #fff; backdrop-filter: none; }
+  :global(.toolbar-button[data-state='disabled']) { color: #bfbfbf; }
 </style>
 ```
 
-### Flutter
-
-```dart
-// iOS 27 스타일 AppBar
-class LiquidGlassAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
-  final bool isLargeTitle;
-  final VoidCallback? onBack;
-  final String? backLabel;
-  final List<Widget>? actions;
-
-  const LiquidGlassAppBar({
-    required this.title,
-    this.isLargeTitle = false,
-    this.onBack,
-    this.backLabel,
-    this.actions,
-  });
-
-  @override
-  Size get preferredSize => Size.fromHeight(isLargeTitle ? 96 : 44);
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12), // frost medium
-        child: Container(
-          height: preferredSize.height,
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.85),
-            border: const Border(
-              bottom: BorderSide(
-                color: Color(0x1F000000), // separators.nonOpaque light
-                width: 0.5,
-              ),
-            ),
-          ),
-          child: Column(
-            children: [
-              // Standard 44pt 영역
-              SizedBox(
-                height: 44,
-                child: Row(
-                  children: [
-                    const SizedBox(width: 16),
-                    if (onBack != null)
-                      GestureDetector(
-                        onTap: onBack,
-                        child: Row(children: [
-                          const Icon(CupertinoIcons.chevron_back,
-                            color: Color(0xFF0088FF), size: 20), // accents.blue
-                          if (backLabel != null)
-                            Text(backLabel!,
-                              style: const TextStyle(
-                                color: Color(0xFF0088FF),
-                                fontSize: 17, fontWeight: FontWeight.w400)),
-                        ]),
-                      ),
-                    const Spacer(),
-                    if (!isLargeTitle)
-                      Text(title,
-                        style: const TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w600,
-                          letterSpacing: -0.43, color: Colors.black)),
-                    const Spacer(),
-                    ...?actions,
-                    const SizedBox(width: 16),
-                  ],
-                ),
-              ),
-              // Large Title 영역 (96pt 모드에서만)
-              if (isLargeTitle)
-                Padding(
-                  padding: const EdgeInsets.only(left: 16, bottom: 8),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(title,
-                      style: const TextStyle(
-                        fontSize: 34, fontWeight: FontWeight.w400,
-                        letterSpacing: 0.4, color: Colors.black)),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+```css
+/* 하단 툴바 — 실측: 84pt = 4 + 48 + 32, padding H 28 */
+.toolbar--bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 28px 32px;
+  background: none;
 }
+.toolbar--bottom .toolbar-button { width: 48px; height: 48px; padding: 0 6px; }
+.toolbar--bottom .search-field {
+  flex: 1;
+  height: 48px;
+  padding: 0 10px 0 11px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* 페이지 컨트롤: 88 × 48 (도트 3개), 도트당 +16 */
+.page-control {
+  height: 48px;
+  padding: 20px 24px;
+  border-radius: 50px;
+  display: flex;
+  gap: 8px;
+}
+.page-control .dot { width: 8px; height: 8px; border-radius: 50%; }
 ```
 
 ### SwiftUI (참고용)
 
 ```swift
-// iOS 27 NavigationStack with Large Title
 NavigationStack {
   ContentView()
     .navigationTitle("Title")
-    .navigationBarTitleDisplayMode(.large) // or .inline
+    .navigationSubtitle("Subtitle")          // 킷의 2줄 타이틀 / Large Title Subtitle
     .toolbar {
-      ToolbarItem(placement: .navigationBarLeading) {
-        Button("Back") { dismiss() }
-      }
-      ToolbarItem(placement: .navigationBarTrailing) {
-        Button(action: { }) {
-          Image(systemName: "plus")
-        }
-      }
+      ToolbarItem(placement: .topBarLeading)  { Button("Back") { dismiss() } }
+      ToolbarItem(placement: .topBarTrailing) { Button { } label: { Image(systemName: "plus") } }
+      ToolbarItem(placement: .bottomBar)      { Button { } label: { Image(systemName: "square.and.arrow.up") } }
     }
 }
-// iOS 27: Liquid Glass 배경은 시스템이 자동 적용
-// UINavigationBarAppearance로 커스터마이징 가능
+// Liquid Glass 캡슐 · 창 활성/비활성 외관은 시스템이 처리
 ```
 
 ---
 
-## 추가 Variants (보강)
+## 10. 킷과 어긋나 정정한 서술
 
-### Toolbar - Bottom - iPhone (`4:55732`, 6 variants)
-- 위치: 화면 하단, Tab Bar 위 (Tab Bar 없을 때는 safe area 바로 위)
-- 높이: 44pt + safe area bottom inset
-- 용도: 편집 툴바 (Safari 앞/뒤, Mail 작성 등)
-- 버튼 배치: 좌/우 끝 + 중앙 균등 분배
-- Variants: 버튼 1~5개
-- Liquid Glass 배경
-
-### Toolbar - Top - iPad (`5561:41165`, 8 variants)
-- 높이: 52pt (iPad는 iPhone보다 약간 큼)
-- 8 variants: 버튼 구성 × 검색바 포함 여부
-- Large Title: iPad는 Sidebar와 함께 쓰이므로 toolbar에 title 없는 경우 많음
-
-### Toolbar - Top - Sheet (`5726:33474`, 5 variants)
-- Sheet 내부에서 사용하는 Toolbar
-- 높이: 56pt (Grabber 포함 시 상단 20pt + 44pt = 64pt 공간)
-- Cancel/Done 버튼 배치: Cancel 좌, Done 우
-- Title: 중앙 정렬
-- 5 variants: title만 / title+Cancel / title+Done / title+Cancel+Done / title+Back
+| 기존 서술 | 킷 실측 | 근거 |
+|---|---|---|
+| Top - iPhone Style = Large Title / Large Title+Search / Inline / Inline+Search / Search Only | `Default` / `Inline Large` / `Large Title` / `Title 2 Line` / `Title 2 Line Left` | `1:54472` `componentPropertyDefinitions` |
+| Top - iPhone 높이 44pt / Large Title 96pt | **54pt** / Large Title **125pt** | 5개 변형 `absoluteBoundingBox` |
+| Bottom - iPhone Style = Default / Tab Bar / Segmented / Page Control / Text Buttons / Icon Buttons | `Type` = `Buttons` / `Buttons + Page Dots` / `Search` / `Search with Focus` / `Search + Trailing Item` / `Search + Leading Item` | `4:55732` |
+| Bottom - iPhone 높이 44pt, padding H 16 | **84pt** (컨트롤 **48**), padding H **28**, bottom **32** | 6개 변형 실측 |
+| Top - iPad 8종 = 버튼 구성 × 검색바 포함 여부, 높이 50/52pt | 8 = `Style` 4 × `Tab Bar` 2. 높이 **54 / 98 / 103 / 131** | `5561:41165` |
+| Bottom - iPad 언급 없음 | `8515:13163` 단일 COMPONENT, **500 × 58**, 3개 SLOT | 페이지 자식 목록 |
+| Top - Sheet 5종 = Title Only / Grabber … | `Style` = `Default` / `Compact Large` / `Large Title` / `Title 2 Line` / `Title 2 Line Left`. **Toolbars 페이지 소속 아님** (Sheets) | `5726:33474` |
+| Large Title = 34pt Regular (Emphasized 시 Bold) | **`SFPro-Bold` 단일**, 34 / 41, ls 0.4 | `5827:57551` |
+| 버튼 텍스트 = Body 17 Regular | **`SFPro-Medium` 17 / 20.29** | `5429:6984` `style` |
+| 버튼 상태 = Default / Bold / Destructive / Disabled / Highlighted | **Default / Tinted / Selected / Disabled** (Prominent 는 Default / Disabled) | `5429:6984`, `5426:2003`, `10479:19510` |
+| Destructive 버튼 `#ff383c` | 툴바 버튼 컴포넌트에 destructive 변형 없음 | 위와 동일 |
+| Toolbar 배경 `rgba(255,255,255,0.85)` + `blur(12px)` + 하단 구분선 | 툴바 컨테이너는 fill·stroke 없음. 글래스는 **버튼/검색/페이지컨트롤 캡슐에만** | 전 변형 루트 노드 `fills: []` |
+| `_Buttons - Top` 10 variants / `_Button - Bottom` 9 variants | **6 / 5** | `5720:29596`, `5720:47981` |
+| 변경 로그 "active / inactive 프로퍼티" 위치 미상 | 툴바 세트가 아니라 공용 `Liquid Glass - Regular - Small` (`5584:32505`) 의 `Active` 축. Toolbars 페이지 내 `BG` 인스턴스 81곳이 이를 참조 | 인스턴스 `componentProperties` 스캔 |

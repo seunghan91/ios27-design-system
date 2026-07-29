@@ -187,9 +187,16 @@
   --safe-area-top: 59px;
   --safe-area-bottom: 34px;
   --content-inset: 16px;
-  --list-row-height: 44px;
-  --toolbar-height: 44px;
-  --tabbar-height: 49px;
+  /* Chrome heights measured from Apple's iOS 27 UI Kit 27.0.2 (2026-07-29). */
+  --list-row-height: 52px;        /* was 44 */
+  --list-row-height-tall: 68px;   /* was 58 */
+  --toolbar-height: 54px;         /* was 44 — top toolbar */
+  --toolbar-height-bottom: 84px;
+  --navbar-height: 54px;
+  --navbar-height-large: 125px;
+  --tabbar-height: 54px;          /* control row; was 49 */
+  --tabbar-height-total: 95px;
+  --tabbar-height-minimized: 88px;
   --separator-height: 0.5px;
 }
 

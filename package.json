@@ -3,12 +3,14 @@
   "private": true,
   "description": "iOS 27 / iPadOS 27 design system — tokens, components, templates, sections, pages",
   "scripts": {
-    "build": "turbo run build",
+    "build": "turbo run build --filter=@ios27_design_system/tokens && node scripts/sync-glass-layer.mjs && turbo run build",
     "build:tokens": "turbo run build --filter=@ios27_design_system/tokens",
     "lint": "turbo run lint",
     "clean": "turbo run clean",
     "changeset": "changeset",
-    "release": "turbo run build && changeset publish"
+    "release": "pnpm run build && changeset publish",
+    "sync:glass": "node scripts/sync-glass-layer.mjs",
+    "validate": "node scripts/validate.mjs"
   },
   "devDependencies": {
     "turbo": "^2.5.0",

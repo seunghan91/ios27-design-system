@@ -46,7 +46,7 @@ Full detail in [docs/whats-new-in-ios27.md](./docs/whats-new-in-ios27.md).
 | **Brighter specular** | The lit rim reads as light on an edge, not a sheen | `--ios27-glass-specular-*` |
 | **Uniform toolbar** | One uniform bar when content scrolls under the top edge | `.ios27-toolbar-uniform` |
 | **Sidebars** | Edge to edge, colored icons return | `.ios27-sidebar` |
-| **Tab bar search** | Search folds back in with the other tabs | Component specs |
+| **Prominent Tab** | Search stays a separate capsule; the slot is generalized so any tab can take it | Component specs |
 | **Layered app icons** | Multiple glass layers baked into artwork; gyroscopic shimmer removed | `tokens/src/icons.json`, `.ios27-app-icon` |
 
 ### The transparency slider, in practice
@@ -293,7 +293,11 @@ symbols, templates, or kit files.
 > |---|---|
 > | Liquid Glass regular / clear, scroll edge effects, uniform toolbar | **Measured** |
 > | App icon canvas, grid, safe areas, squircle curvature, layer slots | **Measured** |
-> | Colors, typography, spacing, component specs | Still iOS 26 values |
+> | Spacing, radii, component metrics | **Measured** — 31 values changed, 74 keys added |
+> | Typography | **Measured** — Dynamic Type corrected, AX title sizes added |
+> | Colors | **Measured — identical to iOS 26.** `fills` unverified: the kit's Fills grid is bound to label variables |
+> | Tab bar, sidebar, toolbar specs | **Measured** |
+> | Remaining component specs and page recipes | Still iOS 26 |
 >
 > Figma's `GLASS` effect does not expose its blur radius through the REST API, so
 > `backdropBlur` remains a web approximation; everything else in `materials.json`

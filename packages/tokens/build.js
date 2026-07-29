@@ -204,6 +204,11 @@ function generateMaterialsCSS(mat) {
     css += `  --ios27-sidebar-rgb: ${rgbTriple(sb.light.bg)};\n`;
     css += `  --ios27-sidebar-alpha: ${alphaOf(sb.light.bg)};\n`;
   }
+  for (const [name, vals] of pub(mat.backgroundMaterials)) {
+    css += `  --ios27-material-${name}-rgb: ${rgbTriple(vals.light)};\n`;
+    css += `  --ios27-material-${name}-alpha: ${alphaOf(vals.light)};\n`;
+    if (vals.lightOverlay) css += `  --ios27-material-${name}-overlay: ${rgba(vals.lightOverlay)};\n`;
+  }
   if (se?.hard) {
     css += `  --ios27-scroll-hard-rgb: ${rgbTriple(se.hard.light.bg)};\n`;
     css += `  --ios27-scroll-hard-alpha: ${alphaOf(se.hard.light.bg)};\n`;
@@ -234,6 +239,11 @@ function generateMaterialsCSS(mat) {
   if (sb) {
     dark += `  --ios27-sidebar-rgb: ${rgbTriple(sb.dark.bg)};\n`;
     dark += `  --ios27-sidebar-alpha: ${alphaOf(sb.dark.bg)};\n`;
+  }
+  for (const [name, vals] of pub(mat.backgroundMaterials)) {
+    dark += `  --ios27-material-${name}-rgb: ${rgbTriple(vals.dark)};\n`;
+    dark += `  --ios27-material-${name}-alpha: ${alphaOf(vals.dark)};\n`;
+    if (vals.lightOverlay) dark += `  --ios27-material-${name}-overlay: transparent;\n`;
   }
   if (se?.hard) {
     dark += `  --ios27-scroll-hard-rgb: ${rgbTriple(se.hard.dark.bg)};\n`;
@@ -291,11 +301,18 @@ function generateMaterialsCSS(mat) {
   }
 
   // ── Background materials ──
+  // Light materials are white-based and dark materials are black-based, so the
+  // colour has to move with the mode. Emitting only the light value renders a
+  // bright panel on a dark page.
   for (const [name, vals] of pub(mat.backgroundMaterials)) {
     css += `.ios27-material-${name} {\n`;
     css += `  backdrop-filter: blur(calc(${vals.blurRadius}px * ${BSCALE}));\n`;
     css += `  -webkit-backdrop-filter: blur(calc(${vals.blurRadius}px * ${BSCALE}));\n`;
-    css += `  background: rgba(255, 255, 255, calc(${vals.bgOpacity} * ${OSCALE}));\n}\n\n`;
+    css += `  background-color: rgba(var(--ios27-material-${name}-rgb), calc(var(--ios27-material-${name}-alpha) * ${OSCALE}));\n`;
+    if (vals.lightOverlay) {
+      css += `  background-image: linear-gradient(var(--ios27-material-${name}-overlay), var(--ios27-material-${name}-overlay));\n`;
+    }
+    css += `}\n\n`;
   }
 
   // ── Scroll edge effects ──

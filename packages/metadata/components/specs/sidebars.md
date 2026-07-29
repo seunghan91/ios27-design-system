@@ -1,891 +1,508 @@
 # iOS 27 Sidebar — Component Spec
 
+> **Source of truth**
+> Measured from Apple's official iOS 27 UI Kit (Figma community file 1651309003795292092, kit 27.0.2) on 2026-07-29.
+> File key `1he05dQDLN4F7TH3bAB3uk` · page `Sidebars` = node `507:26013` · 파일명 `iOS and iPadOS 27 (Community)`.
+> 수치는 REST `/v1/files/{key}/nodes` 응답의 `absoluteBoundingBox` · auto-layout 속성 · `fills` · `style` 실측값이다.
+> 킷에 없거나 REST로 확인 불가한 항목은 **[측정 불가]** 로 표기한다.
+
 > **References**
 > - Tokens: `../tokens/colors.json`, `../tokens/spacing.json`, `../tokens/typography.json`, `../tokens/animations.json`
 > - Inventory: `../../figma-ios27-pages.md`
 > - Parent: `../PLAN.md`
-> - Figma (최후 수단): `get_screenshot(fileKey="pDmGXdYu2k8xlf1SQoU9PW", nodeId="507:26013")`
 
 ---
 
 ## 1. 개요
 
-iOS 27 Sidebar는 iPad에서 마스터 내비게이션을 담당하는 영역이다. `UISplitViewController`의 sidebar column에 해당하며, 앱의 최상위 내비게이션 구조를 표시한다.
+킷 설명문 원문: *"A sidebar appears on the leading side of a view and lets people navigate between sections in your app or game."*
 
-- **Regular width (iPad)**: 항상 표시, 메인 콘텐츠를 옆으로 밀어냄
-- **Compact width (iPhone / iPad Slide Over)**: 기본 숨김, 스와이프 또는 버튼으로 오버레이 표시
+iOS 27 킷의 사이드바는 **자기 배경을 갖지 않는 투명한 320pt 컬럼**이다. 배경 소재는 별도 컴포넌트(`BG`, `10472:45236`)로 분리돼 사이드바 뒤에 전면(edge-to-edge)으로 깔린다. 이 분리가 변경 로그의 *"Extended sidebars to go edge to edge"* + *"Updated background material for sidebars"* 에 대응한다.
 
----
+### 1.1 페이지 구성 (`507:26013`)
 
-## 2. 구성 요소
+| 노드 | 타입 | 수 | 비고 |
+|---|---|---|---|
+| `Sidebar` `10464:33764` | COMPONENT_SET | 2 | 최상위 조립 컴포넌트 |
+| `BG` `10472:45236` | COMPONENT_SET | 2 | 배경 소재 (창 활성 상태 축) |
+| `Sidebar Row` `131:70029` | COMPONENT_SET | **12** | State 4 × Indent Level 3 |
+| `Section Header` `131:66427` | COMPONENT | 1 | |
+| `Sidebar Search Field` `5840:30516` | COMPONENT | 1 | |
+| `_Sidebar - Leading` `147:62237` | COMPONENT_SET | 16 | |
+| `_Sidebar - Trailing` `5643:28168` | COMPONENT_SET | 24 | |
+| `_Sidebar - Edit Button` `5659:15001` | COMPONENT_SET | 6 | |
+| `_Search Field` `5840:30471` | COMPONENT_SET | 6 | |
+| `_Section Header` `5840:30052` | COMPONENT_SET | 2 | |
+| `_Selection BG` `5840:25291` | COMPONENT_SET | 2 | 선택 행 배경 |
+| `_Trailing - Disclosure` `5643:20203` | COMPONENT_SET | 2 | |
 
-```
-┌────────────────────────────────┐
-│  [앱 이름 / 툴바 영역]          │  ← Toolbar (44pt)
-│  ┌──────────────────────────┐ │
-│  │ 🔍 검색창                 │ │  ← Search Field (36pt)
-│  └──────────────────────────┘ │
-│                                │
-│  SECTION HEADER                │  ← Section Header (28pt)
-│  ─────────────────────────────│
-│  ○ 항목 1                      │  ← Sidebar Row (44pt)
-│  ● 항목 2 (선택됨)              │  ← Sidebar Row - Selected
-│    ├─ 하위 항목 A   ←들여쓰기→  │  ← Sidebar Row - Child
-│    └─ 하위 항목 B              │
-│                                │
-│  SECTION HEADER 2              │
-│  ─────────────────────────────│
-│  ○ 항목 3              (3) ●  │  ← Sidebar Row - Badge
-│  ○ 항목 4                      │
-│                                │
-│  [편집 버튼]                    │  ← Edit Button (하단)
-└────────────────────────────────┘
-```
+### 1.2 27.0.x 변경 사항 (변경 로그 대조)
 
----
-
-## 3. Variants
-
-### 3.1 Sidebar Row (12 variants)
-
-| Variant | 설명 |
+| 변경 로그 | 킷 실측 확인 |
 |---|---|
-| `Default` | 기본 미선택 상태 |
-| `Selected` | 선택됨, Liquid Glass 배경 |
-| `Selected + Focus` | 선택 + 키보드 포커스 |
-| `Badge` | 우측에 숫자 배지 표시 |
-| `Badge + Selected` | 배지 있는 선택 상태 |
-| `Disclosure` | 하위 항목 있음, 셰브론 표시 |
-| `Disclosure Expanded` | 하위 항목 펼쳐진 상태 |
-| `Child Default` | 하위 항목 기본 |
-| `Child Selected` | 하위 항목 선택됨 |
-| `Editing` | 편집 모드, 순서변경 핸들 |
-| `Editing + Delete` | 편집 모드, 삭제 버튼 |
-| `Drag Active` | 드래그 중 (elevated shadow) |
+| Extended sidebars to go edge to edge | 확인. `Sidebar` 컴포넌트 자체는 `fills: []` — 배경이 없다. 소재는 별도 `BG` 컴포넌트가 담당하고, 행/헤더는 좌우 10pt 인셋만 갖는다 |
+| Updated background material for sidebars | 확인. `BG` = 컨테이너 `BACKGROUND_BLUR 80` + `Luminosity` 사각형(blend `LUMINOSITY`, 자체 `BACKGROUND_BLUR 120`) + `Saturation` 사각형(blend `SATURATION`, opacity 0.85) 3층 구조 (§5.1) |
+| Changed sidebar buttons to Liquid Glass style and adjusted spacing | 확인. 사이드바 툴바 버튼이 `BG` + 심볼 구조의 44pt 글래스 캡슐(`cornerRadius 296`)이 됐고, 버튼 간 간격 12 · 리딩↔트레일링 그룹 간격 2 |
+| Updated selected state appearance for sidebar | 확인. 선택 행 배경이 `_Selection BG` — **행 전체 폭 pill (`cornerRadius 100`)** 이며 블렌드 모드 기반 (§5.2) |
+| Tinted sidebar symbols | 확인. 리딩 심볼이 `Default` · `Selected` **양쪽 모두** tint (`#0088FF` / `#0091FF`) |
 
-### 3.2 Leading / Trailing Decorators
+---
 
-| 타입 | Variants | 설명 |
+## 2. Variants
+
+### 2.1 Sidebar (`10464:33764`) — 2 variants
+
+| 프로퍼티 | 타입 | 값 |
 |---|---|---|
-| `_Sidebar - Leading` | 16 | 아이콘, SF Symbol, 색상 원형 |
-| `_Sidebar - Trailing` | 24 | 배지, 셰브론, 카운트, 별표 |
-| `_Sidebar - Edit Button` | 6 | 편집 진입/완료 버튼 상태들 |
+| `Sidebar Items#10464:53` | **SLOT** | 행·헤더·검색 필드를 사용자가 채운다 |
+| `Floating Window` | VARIANT | `True`, `False` |
 
----
+`Floating Window` 는 iPadOS 창 모드 대응이다. 실측 차이는 상단 패딩과 툴바 리딩 인셋 둘뿐이다.
 
-## 4. 치수
+| | `False` | `True` |
+|---|---|---|
+| padding top | **32** | **10** |
+| 툴바 `Leading` padding-left | 0 | **11** |
 
-### 4.1 너비 (iPad 기기별)
+나머지(좌우 10, 하단 10, 폭 320)는 동일.
 
-| 기기 | Sidebar 너비 |
+### 2.2 Sidebar Row (`131:70029`) — 12 variants
+
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Show Image#5643:52` | BOOLEAN | 기본 `true` |
+| `Show Trailing#5659:7` | BOOLEAN | 기본 `true` |
+| `State` | VARIANT | `Default`, `Selected`, `Disabled`, `Disclosable` |
+| `Indent Level` | VARIANT | `0`, `1`, `2` |
+
+> 이전 문서의 12개 변형 이름(`Selected + Focus`, `Badge`, `Editing`, `Drag Active` 등)은 킷에 없다. 12 = **State 4 × Indent 3** 이다. 배지·체크·토글 등은 행의 변형이 아니라 `_Sidebar - Trailing` 의 `Type` 축이 담당한다.
+
+### 2.3 _Sidebar - Leading (`147:62237`) — 16 variants
+
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Symbol#147:59` | TEXT | SF Symbols 글리프 |
+| `Title#5660:0` / `Subtitle#5660:7` | TEXT | |
+| `Show Subtitle#5660:14` | BOOLEAN | 기본 `false` |
+| `Show Edit Button#5660:33` | BOOLEAN | 기본 `false` |
+| `Mode` | VARIANT | `Light`, `Dark` |
+| `State` | VARIANT | `Default`, `Selected` |
+| `Image` | VARIANT | `Symbol`, `Bitmap`, `Collection`, `Hidden` |
+
+### 2.4 _Sidebar - Trailing (`5643:28168`) — 24 variants
+
+| 프로퍼티 | 타입 | 값 |
+|---|---|---|
+| `Detail#5643:84` | TEXT | `Detail` |
+| `Symbol#5643:85` | TEXT | |
+| `Show Detail#5726:0` | BOOLEAN | 기본 `true` |
+| `Mode` | VARIANT | `Light`, `Dark` |
+| `State` | VARIANT | `Default`, `Selected` |
+| `Type` | VARIANT | `Detail`, `Checkmark`, `Info`, `Disclosure`, `Symbol`, `Toggle` |
+
+Type 별 폭 (Light / Default 기준, 높이는 모두 44): Detail 52 · Checkmark 82 · Info 82 · Disclosure 70 · Symbol 86 · Toggle 64. `Selected` 는 각각 +2pt (Disclosure 만 +6).
+
+### 2.5 나머지
+
+| 컴포넌트 | 축 |
 |---|---|
-| iPad Pro 13" | 320pt |
-| iPad Pro 11" / iPad Air | 280pt |
-| iPad mini | 260pt |
-| iPhone (Compact) | 전체 너비 (overlay) |
+| `_Sidebar - Edit Button` | `Mode` × `Type` (`Delete`, `Selectable`, `Selected`) — 21 × 21 |
+| `_Search Field` | `Mode` × `State` (`Placeholder`, `Typing`, `Value`) |
+| `_Section Header` | `Mode` + `Show Disclosure`(bool) + `Show Detail`(bool) |
+| `_Selection BG` | `Mode` |
+| `_Trailing - Disclosure` | `Open` (`True`/`False`) — 18 × 18 |
+| `BG` | `Active` (`True`/`False`) |
 
-### 4.2 개별 요소 높이
+---
 
-| 요소 | 높이 |
+## 3. 치수 (실측)
+
+### 3.1 컬럼
+
+| 항목 | 값 |
 |---|---|
-| Toolbar 영역 | 44pt (+ Safe Area top) |
-| Search Field | 36pt |
-| Section Header | 28pt |
-| Sidebar Row | 44pt |
-| Child Row (들여쓰기) | 44pt |
-| Edit Button 영역 | 44pt (+ Safe Area bottom) |
+| 킷 사이드바 폭 | **320** |
+| 좌우 padding | **10** |
+| 콘텐츠 컬럼 폭 | **300** |
+| padding top | 32 (`Floating Window=False`) / 10 (`True`) |
+| padding bottom | 10 |
+| 킷 아트보드 높이 | 802 (예시 높이, 규격 아님) |
 
-### 4.3 들여쓰기 (Hierarchy)
+> 이전 문서의 기기별 폭 표(320 / 280 / 260)는 킷 근거가 없다. 킷은 320 하나만 정의한다. `UISplitViewController` 의 min/max/preferred 컬럼 폭은 API 영역이며 킷 밖이다 — **[측정 불가]**.
+
+### 3.2 블록 높이
+
+| 블록 | 높이 | 구성 |
+|---|---|---|
+| Sidebar Toolbar | **54** | 컨트롤 44 + 하단 여백 10 |
+| Sidebar Search Field | **64** | 필드 44 + 하단 여백 20 |
+| Sidebar Row | **44** | |
+| Section Header | **54** | 상단 21 + 텍스트 22 + 하단 11 |
+
+### 3.3 Sidebar Row 내부
 
 ```
-[아이콘 16pt] [레이블]                    ← depth 0 (최상위)
-              [아이콘 16pt] [레이블]      ← depth 1 (들여쓰기 20pt)
-                            [레이블]    ← depth 2 (들여쓰기 40pt)
+┌ 44pt ────────────────────────────────────────────────┐
+│ 10 │ [Leading ..... FILL] │ 8 │ [Trailing HUG] │ 8 │  │
+└──────────────────────────────────────────────────────┘
 ```
 
-- **들여쓰기**: depth당 20pt
-- **최대 depth**: 2 (표준 권장), 3 이상은 비권장
-
-### 4.4 Row 내부 레이아웃
-
-```
-┌────────────────────────────────────────┐
-│ 16 │ [Leading 24×24] │ 12 │ [Label] [---flex---] │ [Trailing] │ 16 │
-└────────────────────────────────────────┘
-  ↑ leading padding     ↑ icon  ↑ gap   ↑ 레이블 텍스트           trailing
-```
-
-- 좌측 패딩: 16pt
-- 아이콘 크기: 24×24pt
-- 아이콘↔레이블 gap: 12pt
-- 우측 패딩: 16pt
-- Trailing 요소 (배지 등) ↔ 우측 패딩: 8pt
-
----
-
-## 5. 색상 토큰
-
-```json
-// ../tokens/colors.json 참조
-{
-  "sidebar": {
-    "background": "Colors/Background/Secondary",
-    "row": {
-      "default": "transparent",
-      "selected": "Colors/Liquid Glass/Regular",
-      "selectedFallback": "Colors/Fill/Quaternary",
-      "hovered": "Colors/Fill/Tertiary",
-      "pressed": "Colors/Fill/Secondary"
-    },
-    "label": {
-      "default": "Colors/Label/Primary",
-      "selected": "Colors/Label/Primary",
-      "secondary": "Colors/Label/Secondary",
-      "disabled": "Colors/Label/Quaternary"
-    },
-    "icon": {
-      "default": "Colors/Label/Secondary",
-      "selected": "Colors/Tint/Blue"
-    },
-    "badge": {
-      "background": "Colors/Fill/Tertiary",
-      "label": "Colors/Label/Secondary"
-    },
-    "sectionHeader": "Colors/Label/Secondary",
-    "separator": "Colors/Separator/Opaque"
-  }
-}
-```
-
----
-
-## 6. 타이포그래피
-
-```json
-// ../tokens/typography.json 참조
-{
-  "sidebar": {
-    "rowLabel": {
-      "fontStyle": "Body",
-      "weight": "Regular",
-      "size": "17pt"
-    },
-    "rowLabelSelected": {
-      "fontStyle": "Body",
-      "weight": "Semibold",
-      "size": "17pt"
-    },
-    "sectionHeader": {
-      "fontStyle": "Footnote",
-      "weight": "Semibold",
-      "size": "13pt",
-      "letterSpacing": "0.06em",
-      "textTransform": "uppercase"
-    },
-    "badge": {
-      "fontStyle": "Caption1",
-      "weight": "Semibold",
-      "size": "12pt"
-    },
-    "childLabel": {
-      "fontStyle": "Subheadline",
-      "weight": "Regular",
-      "size": "15pt"
-    }
-  }
-}
-```
-
----
-
-## 7. 간격 토큰
-
-```json
-// ../tokens/spacing.json 참조
-{
-  "sidebar": {
-    "rowHeight": 44,
-    "sectionHeaderHeight": 28,
-    "toolbarHeight": 44,
-    "searchFieldHeight": 36,
-    "rowPaddingH": 16,
-    "iconSize": 24,
-    "iconLabelGap": 12,
-    "indentPerLevel": 20,
-    "badgePaddingH": 8,
-    "badgePaddingV": 2,
-    "badgeMinWidth": 20,
-    "badgeCornerRadius": 10,
-    "sectionTopSpacing": 24,
-    "sectionHeaderPaddingH": 16,
-    "sectionHeaderPaddingBottom": 4
-  }
-}
-```
-
----
-
-## 8. 애니메이션
-
-```json
-// ../tokens/animations.json 참조
-{
-  "sidebar": {
-    "slideIn": {
-      "type": "spring",
-      "stiffness": 300,
-      "damping": 38,
-      "direction": "leading-edge",
-      "duration": "~0.35s"
-    },
-    "slideOut": {
-      "type": "spring",
-      "stiffness": 300,
-      "damping": 38,
-      "direction": "leading-edge-reverse",
-      "duration": "~0.3s"
-    },
-    "rowSelection": {
-      "type": "spring",
-      "stiffness": 500,
-      "damping": 40,
-      "property": "background-color"
-    },
-    "disclosureExpand": {
-      "type": "spring",
-      "stiffness": 380,
-      "damping": 36,
-      "property": "height + chevron-rotation"
-    },
-    "editModeEnter": {
-      "type": "easeInOut",
-      "duration": 0.25,
-      "property": "layout-shift + handle-appear"
-    }
-  }
-}
-```
-
-### 8.1 Sidebar Show/Hide (Regular → Compact)
-
-1. **Regular (iPad landscape)**: 사이드바 항상 표시, 메인 뷰가 오른쪽에 배치
-2. **Compact (iPhone / 세로 iPad)**: 사이드바 숨김
-   - 버튼 탭 → leading edge에서 spring slide-in (stiffness: 300, damping: 38)
-   - 외부 탭 또는 dismiss → spring slide-out
-3. **Overlay dimming**: 사이드바 뒤 콘텐츠에 `rgba(0,0,0,0.3)` dim 오버레이 (fade-in 0.25s)
-
-### 8.2 행 선택 전환
-
-- 이전 선택 행: Liquid Glass 배경 fade-out (0.15s)
-- 신규 선택 행: Liquid Glass 배경 spring-in (stiffness: 500, damping: 40)
-- 아이콘 색상: secondary → tinted (0.15s crossfade)
-- 레이블 굵기: Regular → Semibold (0.15s)
-
-### 8.3 Disclosure 펼치기/접기
-
-- 셰브론 아이콘 회전: 0° → 90° (spring)
-- 하위 항목들: height 0 → (n × 44pt) (spring, staggered delay 0.05s/항목)
-
----
-
-## 9. 상태 정의
-
-| 상태 | 시각적 변화 |
+| 항목 | 값 |
 |---|---|
-| `default` | 투명 배경, secondary 아이콘 |
-| `hovered` | Fill/Tertiary 배경 (iPadOS pointer) |
-| `pressed` | Fill/Secondary 배경, scale 0.98 |
-| `selected` | Liquid Glass 배경, tinted 아이콘, semibold 텍스트 |
-| `selected + focused` | selected + 포커스 링 (2pt, Tint/Blue) |
-| `editing` | 순서변경 핸들 표시 (trailing), 삭제 버튼 (leading) |
-| `drag-active` | elevated shadow, 약간 scale-up (1.02) |
-| `disabled` | opacity 0.4, 탭 불가 |
+| padding left | **10** |
+| padding right | **8** |
+| Leading ↔ Trailing 간격 | **8** |
+| Trailing 내부 padding-right | 8, 아이템 간격 8 |
+| Leading 내부: Edit Button ↔ 본문 간격 | 8 (Edit Button 21 × 21, 기본 `visible: false`) |
+| 심볼 박스 | **34 × 44** (고정 폭) |
+| 심볼 ↔ 타이틀 간격 | **4** |
+| 타이틀 ↔ 서브타이틀 간격 | **-2** (겹침) |
+| 선택 행 pill | 행 전체 폭, `cornerRadius: 100` |
+
+> 이전 문서의 "아이콘 24 × 24, 아이콘↔레이블 gap 12, 좌측 패딩 16, 우측 패딩 16" 은 킷과 다르다.
+
+### 3.4 들여쓰기
+
+`Indent Level` 이 오르면 `Leading` 폭이 20pt씩 줄어든다 (행 폭 320 기준).
+
+| Indent Level | Leading 폭 |
+|---|---|
+| 0 | 242 |
+| 1 | 222 |
+| 2 | 202 |
+
+→ **레벨당 20pt**, 킷 최대 레벨 **2**. (이 값만은 기존 문서와 일치한다.)
+
+### 3.5 Search Field
+
+| 항목 | 값 |
+|---|---|
+| 높이 | **44** |
+| `cornerRadius` | **100** (pill) |
+| padding | 11 (상하좌우) |
+| 내부 아이템 간격 | 8 |
+| fill | `#787880 @16%` |
+
+> 이전 문서의 "36pt, border-radius 10" 은 킷과 다르다.
+
+### 3.6 Section Header
+
+| 항목 | 값 |
+|---|---|
+| 블록 높이 | **54** |
+| padding | L/R **12**, top **21**, bottom **11** |
+| 타이틀 | Body 17 / 22 |
+| Trailing | Detail 텍스트 + Disclosure 셰브론 18 × 18, 간격 8 |
+
+### 3.7 Sidebar Toolbar (Liquid Glass 버튼)
+
+| 항목 | 값 |
+|---|---|
+| 툴바 컨트롤 높이 | 44 |
+| 리딩 그룹 ↔ 트레일링 그룹 간격 | **2** |
+| 그룹 내부 버튼 간격 | **12** |
+| 심볼 버튼 | 44 × 44, `cornerRadius 296`, 내부 padding L/R 4, 심볼 36 × 36 |
+| 텍스트 버튼 (Edit 등) | 높이 44, padding L/R 8, 내부 텍스트 캡슐 36 (`cornerRadius 100`, blend `LINEAR_BURN`) |
 
 ---
 
-## 10. 플랫폼별 구현
+## 4. 타이포그래피 (실측)
 
-### 10.1 UIKit
+| 요소 | PostScript | size / lineHeight | letterSpacing |
+|---|---|---|---|
+| Row Title (Default·Selected 동일) | `SFPro-Regular` | **17 / 22** | **-0.43** |
+| Row Subtitle | `SFPro-Regular` | 13 / 18 | -0.08 |
+| Row Symbol | `SFPro-Regular` | 17 / 22 | 0 |
+| Trailing Detail | `SFPro-Regular` | 17 / 22 | -0.43 |
+| Section Header Title | `SFPro-Regular` | **17 / 22** | **-0.43** |
+| Section Header Disclosure | `SFPro-Semibold` | 17 / 22 | 0 |
+| Search Field 텍스트·심볼 | `SFPro-Regular` | 17 / 22 | -0.08 |
+
+> 두 가지 정정.
+> 1. **선택 행이 굵어지지 않는다.** `State=Selected` 의 Title 도 `SFPro-Regular` 400 이다. 기존 문서의 "Regular → Semibold" 는 킷에 없다.
+> 2. **Section Header 는 대문자 Footnote 13pt Semibold 가 아니다.** Body 17 / 22 Regular, secondary label 색이며 `textTransform` 도, `letterSpacing 0.06em` 도 없다.
+
+---
+
+## 5. 색상 (실측 · Light 모드 해석값)
+
+색상 대부분이 Figma 변수(`boundVariables`)에 묶여 있어 REST 응답은 **기본 모드(Light) 해석값**을 돌려준다. Dark 값은 아래 명시된 것만 킷에서 직접 읽었다.
+
+### 5.1 배경 소재 `BG` (`10472:45236`)
+
+```
+COMPONENT  Active=True|False        effects: BACKGROUND_BLUR radius 80
+├ RECTANGLE 'Luminosity'  blend LUMINOSITY   effects: BACKGROUND_BLUR radius 120
+└ RECTANGLE 'Saturation'  blend SATURATION   opacity 0.85, fill #808080
+```
+
+| | `Active=True` | `Active=False` |
+|---|---|---|
+| Luminosity opacity | **0.92** | **0.97** |
+| Luminosity fill (Light 해석값) | `#DAE6F2` | `#EDF4FA` |
+| Luminosity fill blend | `NORMAL` | `LUMINOSITY` |
+
+비활성 창에서는 휘도 레이어가 더 불투명·더 밝아져 사이드바가 뒤로 물러난다.
+
+웹 근사:
+
+```css
+.sidebar-bg {
+  backdrop-filter: blur(80px) saturate(85%);
+  -webkit-backdrop-filter: blur(80px) saturate(85%);
+  background: rgba(218, 230, 242, 0.92);   /* Active */
+}
+.sidebar-bg[data-window-inactive] {
+  background: rgba(237, 244, 250, 0.97);
+}
+```
+
+### 5.2 선택 행 배경 `_Selection BG` (`5840:25291`)
+
+| Mode | 노드 blend | fill |
+|---|---|---|
+| Light | `LINEAR_BURN` | `#EDEDED` (fill blend `LINEAR_DODGE`) |
+| Dark | `LINEAR_DODGE` | `#E0E0E0` (fill blend `LINEAR_DODGE`) |
+
+`cornerRadius: 100`, 행 전체 폭. 즉 선택 상태는 반투명 회색 fill 이 아니라 **블렌드 모드로 배경을 눌러/띄워** 만드는 pill 이다. `Colors/Liquid Glass/Regular` 를 쓰지 않는다.
+
+### 5.3 리딩 심볼 · 레이블
+
+| 요소 | State | Light | Dark |
+|---|---|---|---|
+| Symbol | `Default` | **`#0088FF`** | **`#0091FF`** |
+| Symbol | `Selected` | **`#0088FF`** | **`#0091FF`** |
+| Title | Default·Selected | `#000000` | `#FFFFFF` |
+| Subtitle | | `#3C3C43 @60%` | `#EBEBF5 @70%` |
+| Section Header Title | | `#3C3C43 @60%` | — |
+| Search Field 텍스트·심볼 | Placeholder | `#727272` | — |
+| Search Field 배경 | | `#787880 @16%` | — |
+| Section Header 셰브론 | | `#1A1A1A` | — |
+
+> **Tinted sidebar symbols** 의 실체: 심볼은 선택 여부와 무관하게 항상 tint 색이다. 기존 문서의 "icon.default = Label/Secondary, icon.selected = Tint/Blue" 는 킷과 반대다.
+
+---
+
+## 6. 상태
+
+| State | 킷 표현 |
+|---|---|
+| `Default` | pill 없음, 심볼 tint, 타이틀 primary |
+| `Selected` | `_Selection BG` pill (행 전체 폭, radius 100) 추가. 글자 굵기·심볼 색은 변하지 않음 |
+| `Disabled` | 별도 변형 존재 (Indent 0/1/2). 구조는 `Default` 와 동일 — 색 차이는 변수 바인딩이라 REST 해석값으로는 분간되지 않음, **[측정 불가]** |
+| `Disclosable` | Trailing 폭이 52 → 70 으로 늘고 `_Trailing - Disclosure` (18 × 18, `Open` True/False) 가 붙는다 |
+| hovered / pressed / focused / editing / drag | **킷에 변형 없음 — [측정 불가]**. 이전 문서의 hovered·pressed·focus ring·drag shadow 서술은 킷 근거가 없다 |
+
+---
+
+## 7. 애니메이션
+
+킷은 정적 컴포넌트만 담는다. duration·spring 계수는 Figma 에서 나오지 않는다 — **[측정 불가]**.
+아래는 `../tokens/animations.json` 의 프로젝트 토큰이며 Apple 킷 실측이 아니다.
+
+```json
+{
+  "sidebar": {
+    "slideIn":  { "type": "spring", "stiffness": 300, "damping": 38 },
+    "slideOut": { "type": "spring", "stiffness": 300, "damping": 38 },
+    "rowSelection": { "type": "spring", "stiffness": 500, "damping": 40 },
+    "disclosureExpand": { "type": "spring", "stiffness": 380, "damping": 36 }
+  }
+}
+```
+
+킷에서 확인되는 기하 사실만 옮기면 다음과 같다.
+
+- 선택 pill 은 행 전체 폭 · `cornerRadius 100` → 전환은 pill 의 y 이동 + opacity 로 표현한다.
+- Disclosure 는 `Open=True/False` 두 정지 상태만 있다. 회전 각도는 킷에 명시되지 않는다.
+- `Floating Window` 전환의 실측 차이는 상단 패딩 32 → 10 뿐이다.
+
+---
+
+## 8. 플랫폼별 구현
+
+### 8.1 SwiftUI
 
 ```swift
-import UIKit
-
-class AppSplitViewController: UISplitViewController {
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        preferredDisplayMode = .oneBesideSecondary
-        preferredSplitBehavior = .tile
-        primaryBackgroundStyle = .sidebar
-
-        // Sidebar column 너비 설정
-        minimumPrimaryColumnWidth = 260
-        maximumPrimaryColumnWidth = 320
-        preferredPrimaryColumnWidth = 280
+NavigationSplitView(columnVisibility: $columnVisibility) {
+    List(SidebarItem.allCases, selection: $selectedItem) { item in
+        Label(item.title, systemImage: item.icon)
+            .badge(item.badgeCount)
     }
+    .navigationTitle("Mail")
+    .toolbar {
+        ToolbarItem(placement: .topBarTrailing) { EditButton() }
+    }
+} detail: {
+    DetailView(item: selectedItem)
 }
-
-// Sidebar TableView 설정
-class SidebarViewController: UITableViewController {
-
-    enum Section: CaseIterable {
-        case main, settings
-    }
-
-    var dataSource: UITableViewDiffableDataSource<Section, SidebarItem>!
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        navigationItem.title = "앱 이름"
-
-        // Sidebar cell 스타일
-        var config = UIListContentConfiguration.sidebarCell()
-
-        dataSource = UITableViewDiffableDataSource(tableView: tableView) { tableView, indexPath, item in
-            let cell = tableView.dequeueReusableCell(
-                withIdentifier: "SidebarCell", for: indexPath
-            ) as! UITableViewCell
-
-            var content = UIListContentConfiguration.sidebarCell()
-            content.text = item.title
-            content.image = UIImage(systemName: item.systemImageName)
-            cell.contentConfiguration = content
-
-            // 배지
-            if let count = item.badgeCount {
-                var badge = UICellAccessory.label(text: "\(count)")
-                cell.accessories = [.label(text: "\(count)"), .disclosureIndicator()]
-            }
-
-            return cell
-        }
-
-        // Search Controller
-        let searchController = UISearchController()
-        navigationItem.searchController = searchController
-    }
-
-    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // 선택 시 메인 뷰 업데이트
-        if let splitVC = splitViewController {
-            splitVC.show(.secondary)
-        }
-    }
-}
+// 배경 소재 · 선택 pill · 심볼 tint 는 시스템이 처리
 ```
 
-### 10.2 SwiftUI
+킷 폭 320pt 는 `navigationSplitViewColumnWidth(min:ideal:max:)` 의 ideal 값으로 쓰기 적당하다. min/max 는 킷 근거가 없으므로 앱 요구에 맞춰 정한다.
 
-```swift
-import SwiftUI
-
-struct ContentView: View {
-    @State private var selectedItem: SidebarItem? = .inbox
-    @State private var columnVisibility = NavigationSplitViewVisibility.automatic
-
-    var body: some View {
-        NavigationSplitView(
-            columnVisibility: $columnVisibility
-        ) {
-            // Sidebar
-            List(SidebarItem.allCases, selection: $selectedItem) { item in
-                Label(item.title, systemImage: item.icon)
-                    .badge(item.badgeCount)
-            }
-            .navigationTitle("Mail")
-            .navigationSplitViewColumnWidth(
-                min: 260, ideal: 280, max: 320
-            )
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-            }
-        } detail: {
-            // Detail View
-            if let item = selectedItem {
-                DetailView(item: item)
-            } else {
-                ContentUnavailableView(
-                    "항목을 선택하세요",
-                    systemImage: "sidebar.left"
-                )
-            }
-        }
-    }
-}
-
-enum SidebarItem: String, CaseIterable, Identifiable {
-    case inbox, sent, drafts, trash
-
-    var id: String { rawValue }
-    var title: String {
-        switch self {
-        case .inbox: "받은 편지함"
-        case .sent: "보낸 편지함"
-        case .drafts: "임시 보관함"
-        case .trash: "휴지통"
-        }
-    }
-    var icon: String {
-        switch self {
-        case .inbox: "tray"
-        case .sent: "paperplane"
-        case .drafts: "doc"
-        case .trash: "trash"
-        }
-    }
-    var badgeCount: Int? {
-        switch self {
-        case .inbox: 3
-        default: nil
-        }
-    }
-}
-```
-
-### 10.3 Flutter
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-
-class AppScaffold extends StatefulWidget {
-  const AppScaffold({super.key});
-
-  @override
-  State<AppScaffold> createState() => _AppScaffoldState();
-}
-
-class _AppScaffoldState extends State<AppScaffold> {
-  int _selectedIndex = 0;
-  bool _showSidebar = true;
-
-  static const double _sidebarWidth = 280.0;
-
-  final List<SidebarItem> _items = [
-    SidebarItem(title: '받은 편지함', icon: CupertinoIcons.tray, badgeCount: 3),
-    SidebarItem(title: '보낸 편지함', icon: CupertinoIcons.paperplane),
-    SidebarItem(title: '임시 보관함', icon: CupertinoIcons.doc),
-    SidebarItem(title: '휴지통', icon: CupertinoIcons.trash),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final isWide = MediaQuery.of(context).size.width >= 768;
-
-    return Scaffold(
-      body: Row(
-        children: [
-          // Sidebar (iPad wide)
-          if (isWide)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              width: _showSidebar ? _sidebarWidth : 0,
-              child: _showSidebar ? _buildSidebar() : null,
-            ),
-
-          // Divider
-          if (isWide && _showSidebar)
-            Container(width: 0.5, color: CupertinoColors.separator),
-
-          // Main Content
-          Expanded(child: _buildContent()),
-        ],
-      ),
-
-      // Drawer (iPhone / compact)
-      drawer: isWide ? null : Drawer(
-        width: _sidebarWidth,
-        child: _buildSidebar(),
-      ),
-    );
-  }
-
-  Widget _buildSidebar() {
-    return Container(
-      color: CupertinoColors.secondarySystemBackground,
-      child: Column(
-        children: [
-          // Safe Area + Search
-          SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: CupertinoSearchTextField(
-                placeholder: '검색',
-              ),
-            ),
-          ),
-
-          // Navigation Items
-          Expanded(
-            child: ListView.builder(
-              padding: EdgeInsets.zero,
-              itemCount: _items.length,
-              itemBuilder: (context, index) {
-                final item = _items[index];
-                final isSelected = _selectedIndex == index;
-
-                return _SidebarRow(
-                  item: item,
-                  isSelected: isSelected,
-                  onTap: () {
-                    setState(() => _selectedIndex = index);
-                    if (MediaQuery.of(context).size.width < 768) {
-                      Navigator.pop(context); // Drawer 닫기
-                    }
-                  },
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildContent() {
-    return Center(
-      child: Text(_items[_selectedIndex].title),
-    );
-  }
-}
-
-class _SidebarRow extends StatelessWidget {
-  const _SidebarRow({
-    required this.item,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final SidebarItem item;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: 44,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? CupertinoColors.quaternarySystemFill
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              item.icon,
-              size: 20,
-              color: isSelected
-                  ? CupertinoColors.activeBlue
-                  : CupertinoColors.secondaryLabel,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                item.title,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                  color: CupertinoColors.label,
-                ),
-              ),
-            ),
-            if (item.badgeCount != null)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: CupertinoColors.tertiarySystemFill,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  '${item.badgeCount}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: CupertinoColors.secondaryLabel,
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class SidebarItem {
-  final String title;
-  final IconData icon;
-  final int? badgeCount;
-
-  SidebarItem({required this.title, required this.icon, this.badgeCount});
-}
-```
-
-### 10.4 웹 / Svelte
+### 8.2 웹 / Svelte 5
 
 ```svelte
-<script lang="ts">
-  import { MediaQuery } from 'svelte/reactivity';
+<nav class="sidebar">
+  <div class="sidebar-bg" aria-hidden="true"></div>
 
-  interface SidebarItem {
-    id: string;
-    title: string;
-    icon: string;
-    badgeCount?: number;
-    children?: SidebarItem[];
-  }
-
-  let { items = [] }: { items: SidebarItem[] } = $props();
-
-  let selectedId = $state('inbox');
-  let isOpen = $state(false);
-  let expandedIds = $state<Set<string>>(new Set());
-
-  const isWide = new MediaQuery('(min-width: 768px)');
-
-  function toggleExpand(id: string) {
-    if (expandedIds.has(id)) {
-      expandedIds.delete(id);
-    } else {
-      expandedIds.add(id);
-    }
-    expandedIds = new Set(expandedIds);
-  }
-</script>
-
-<!-- iPad wide: 항상 표시 -->
-<!-- iPhone: drawer 오버레이 -->
-<nav
-  class="sidebar"
-  class:sidebar--open={isOpen || isWide.current}
-  style="
-    position: {isWide.current ? 'relative' : 'fixed'};
-    left: 0; top: 0; bottom: 0;
-    width: 280px;
-    background: var(--color-background-secondary);
-    transform: translateX({isWide.current || isOpen ? '0' : '-100%'});
-    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    z-index: {isWide.current ? 'auto' : '200'};
-    display: flex;
-    flex-direction: column;
-  "
->
-  <!-- Search -->
-  <div style="padding: 8px 16px;">
-    <input
-      type="search"
-      placeholder="검색"
-      style="
-        width: 100%;
-        height: 36px;
-        padding: 0 12px;
-        border-radius: 10px;
-        border: none;
-        background: var(--color-fill-tertiary);
-        font-size: 15px;
-      "
-    />
+  <div class="sidebar-toolbar">
+    <div class="toolbar-group">…</div>
+    <div class="toolbar-group toolbar-group--trailing">…</div>
   </div>
 
-  <!-- 구분선 -->
-  <div style="height: 1px; background: var(--color-separator-opaque); margin: 4px 0;"></div>
+  <div class="sidebar-search"><input type="search" placeholder="Search" /></div>
 
-  <!-- Navigation List -->
-  <ul style="list-style: none; padding: 0; margin: 0; flex: 1; overflow-y: auto;">
+  <ul class="sidebar-list">
     {#each items as item}
-      <!-- Section Header -->
       {#if item.isSection}
-        <li style="
-          height: 28px;
-          padding: 0 16px;
-          display: flex;
-          align-items: flex-end;
-          font-size: 13px;
-          font-weight: 600;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          color: var(--color-label-secondary);
-          padding-bottom: 4px;
-          margin-top: 24px;
-        ">
-          {item.title}
-        </li>
+        <li class="section-header">{item.title}</li>
       {:else}
-        <!-- Sidebar Row -->
         <li>
           <button
-            onclick={() => {
-              selectedId = item.id;
-              if (item.children) toggleExpand(item.id);
-            }}
-            style="
-              width: 100%;
-              height: 44px;
-              padding: 0 16px;
-              display: flex;
-              align-items: center;
-              gap: 12px;
-              border: none;
-              border-radius: 10px;
-              margin: 2px 8px;
-              width: calc(100% - 16px);
-              background: {selectedId === item.id ? 'var(--color-fill-quaternary)' : 'transparent'};
-              cursor: pointer;
-              text-align: left;
-              transition: background 0.15s ease;
-            "
+            class="row" class:selected={selectedId === item.id}
+            style="--indent: {item.depth ?? 0}"
+            onclick={() => (selectedId = item.id)}
           >
-            <!-- Leading Icon -->
-            <span style="
-              width: 24px;
-              height: 24px;
-              color: {selectedId === item.id
-                ? 'var(--color-tint-blue)'
-                : 'var(--color-label-secondary)'};
-              flex-shrink: 0;
-            ">
-              {item.icon}
-            </span>
-
-            <!-- Label -->
-            <span style="
-              flex: 1;
-              font-size: 17px;
-              font-weight: {selectedId === item.id ? 600 : 400};
-              color: var(--color-label-primary);
-              white-space: nowrap;
-              overflow: hidden;
-              text-overflow: ellipsis;
-            ">
-              {item.title}
-            </span>
-
-            <!-- Badge -->
-            {#if item.badgeCount}
-              <span style="
-                padding: 2px 8px;
-                background: var(--color-fill-tertiary);
-                border-radius: 10px;
-                font-size: 12px;
-                font-weight: 600;
-                color: var(--color-label-secondary);
-                min-width: 20px;
-                text-align: center;
-              ">
-                {item.badgeCount}
-              </span>
-            {/if}
-
-            <!-- Disclosure chevron -->
-            {#if item.children}
-              <span style="
-                transform: rotate({expandedIds.has(item.id) ? '90deg' : '0deg'});
-                transition: transform 0.2s ease;
-                color: var(--color-label-tertiary);
-                font-size: 12px;
-              ">
-                ›
-              </span>
-            {/if}
+            <span class="row-symbol">{item.symbol}</span>
+            <span class="row-title">{item.title}</span>
+            {#if item.detail}<span class="row-detail">{item.detail}</span>{/if}
           </button>
-
-          <!-- Child items -->
-          {#if item.children && expandedIds.has(item.id)}
-            <ul style="list-style: none; padding: 0; margin: 0;">
-              {#each item.children as child}
-                <li>
-                  <button
-                    onclick={() => selectedId = child.id}
-                    style="
-                      width: calc(100% - 16px);
-                      height: 44px;
-                      padding: 0 16px 0 {16 + 20}px;
-                      display: flex;
-                      align-items: center;
-                      gap: 12px;
-                      border: none;
-                      border-radius: 10px;
-                      margin: 2px 8px;
-                      background: {selectedId === child.id ? 'var(--color-fill-quaternary)' : 'transparent'};
-                      cursor: pointer;
-                      text-align: left;
-                    "
-                  >
-                    <span style="
-                      font-size: 15px;
-                      font-weight: {selectedId === child.id ? 600 : 400};
-                      color: var(--color-label-primary);
-                    ">{child.title}</span>
-                  </button>
-                </li>
-              {/each}
-            </ul>
-          {/if}
         </li>
       {/if}
     {/each}
   </ul>
 </nav>
 
-<!-- Overlay backdrop (모바일) -->
-{#if !isWide.current && isOpen}
-  <div
-    role="button"
-    tabindex="-1"
-    onclick={() => isOpen = false}
-    onkeydown={(e) => e.key === 'Escape' && (isOpen = false)}
-    style="
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.3);
-      z-index: 199;
-    "
-  ></div>
-{/if}
+<style>
+  /* 실측: 폭 320, 좌우 인셋 10, 콘텐츠 300 */
+  .sidebar {
+    position: relative;
+    width: 320px;
+    padding: 32px 10px 10px;      /* Floating Window=False */
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar[data-floating-window] { padding-top: 10px; }
+
+  /* 배경은 별도 레이어 — edge to edge */
+  .sidebar-bg {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(80px) saturate(85%);
+    -webkit-backdrop-filter: blur(80px) saturate(85%);
+    background: rgba(218, 230, 242, 0.92);
+    z-index: -1;
+  }
+
+  /* 툴바: 컨트롤 44 + 하단 여백 10 = 54 */
+  .sidebar-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 2px;
+    height: 44px;
+    margin-bottom: 10px;
+  }
+  .toolbar-group { display: flex; gap: 12px; }
+
+  /* 검색: 필드 44 + 하단 여백 20 = 64 */
+  .sidebar-search input {
+    width: 100%;
+    height: 44px;
+    padding: 11px;
+    border: none;
+    border-radius: 100px;
+    background: rgba(120, 120, 128, 0.16);
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.08px;
+    color: #727272;
+  }
+  .sidebar-search { margin-bottom: 20px; }
+
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 44px;
+    padding-left: calc(10px + var(--indent) * 20px);  /* 레벨당 20pt */
+    padding-right: 8px;
+    border: none;
+    background: none;
+    border-radius: 100px;
+  }
+  .row.selected {
+    background: #ededed;
+    mix-blend-mode: multiply;                          /* LINEAR_BURN 근사 */
+  }
+
+  .row-symbol {
+    width: 34px;                                       /* 실측: 고정 34pt */
+    margin-right: 4px;                                 /* 실측: 심볼↔타이틀 4pt */
+    color: #0088ff;                                    /* 항상 tint */
+    font-size: 17px;
+    line-height: 22px;
+  }
+  .row-title {
+    flex: 1;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.43px;
+    font-weight: 400;                                  /* 선택돼도 그대로 */
+    color: #000;
+    text-align: left;
+  }
+  .row-detail { color: rgba(60, 60, 67, 0.6); font-size: 17px; }
+
+  /* 섹션 헤더: 21 + 22 + 11 = 54 */
+  .section-header {
+    height: 54px;
+    padding: 21px 12px 11px;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.43px;
+    color: rgba(60, 60, 67, 0.6);
+    text-transform: none;                              /* 대문자 변환 없음 */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .sidebar-bg { background: rgba(28, 28, 30, 0.92); }
+    .row.selected { background: #e0e0e0; mix-blend-mode: screen; }
+    .row-symbol { color: #0091ff; }
+    .row-title { color: #fff; }
+    .row-detail { color: rgba(235, 235, 245, 0.6); }
+  }
+</style>
 ```
 
 ---
 
-## 11. 다크모드 대응
+## 9. 접근성
 
-| 토큰 | 라이트 | 다크 |
+- **터치 타겟**: 행 44pt, 툴바 버튼 44 × 44 — 충족.
+- **선택 상태 전달**: 선택 pill 은 블렌드 기반 저대비 표시다. 글자 굵기도 심볼 색도 변하지 않으므로 시각 신호가 배경에 의존한다. `aria-current` / `accessibilityTraits: .selected` 를 반드시 함께 준다.
+- **심볼 대비**: `#0088FF` on `#DAE6F2` ≈ 3.2:1 — 텍스트가 아닌 아이콘이므로 비텍스트 대비 3:1 기준은 충족하나 여유가 크지 않다.
+- **키보드 포커스**: 킷에 포커스 링 변형이 없다 — **[측정 불가]**. 플랫폼 기본 포커스 표시를 쓴다.
+- **Disclosure**: `Open` 상태를 `aria-expanded` 로 노출한다.
+
+---
+
+## 10. 킷과 어긋나 정정한 서술
+
+| 기존 서술 | 킷 실측 | 근거 |
 |---|---|---|
-| `Colors/Background/Secondary` | #F2F2F7 | #1C1C1E |
-| `Colors/Fill/Quaternary` | rgba(116,116,128,0.08) | rgba(118,118,128,0.24) |
-| `Colors/Tint/Blue` | #007AFF | #0A84FF |
-| `Colors/Label/Primary` | rgba(0,0,0,1) | rgba(255,255,255,1) |
-| `Colors/Label/Secondary` | rgba(60,60,67,0.6) | rgba(235,235,245,0.6) |
-
----
-
-## 12. 접근성
-
-- **VoiceOver 역할**: `UIAccessibilityTraitButton` + 선택 상태 `UIAccessibilityTraitSelected`
-- **배지 접근성**: "받은 편지함, 3개의 읽지 않은 메시지" 형식으로 accessibilityLabel 설정
-- **키보드 탐색**: `Tab`으로 항목 이동, `Enter`/`Space`로 선택, `Arrow` 키로 disclosure 토글
-- **터치 타겟**: 최소 44×44pt (행 높이 44pt 준수)
-- **포커스 인디케이터**: 2pt 포커스 링, `Colors/Tint/Blue` 색상
-
----
-
-## 13. 체크리스트
-
-- [ ] Regular/Compact 너비 분기 처리
-- [ ] Liquid Glass 선택 배경 (또는 Fill/Quaternary 폴백)
-- [ ] Spring 애니메이션 (stiffness: 300, damping: 38)
-- [ ] 들여쓰기 depth당 20pt
-- [ ] 배지 최소 너비 20pt, 코너 반경 10pt
-- [ ] Section Header uppercase + letter-spacing
-- [ ] 다크모드 토큰 대응
-- [ ] VoiceOver 선택 상태 전달
-- [ ] 키보드 포커스 링
-- [ ] Disclosure 셰브론 회전 애니메이션
+| Sidebar Row 12 variants = Default / Selected+Focus / Badge / Editing / Drag Active … | 12 = `State` 4 (`Default`, `Selected`, `Disabled`, `Disclosable`) × `Indent Level` 3 | `131:70029` `componentPropertyDefinitions` |
+| 기기별 사이드바 폭 320 / 280 / 260 | 킷은 **320 하나**. 컬럼 폭 범위는 킷 밖 | `10464:33764` |
+| Search Field 36pt, radius 10 | **44pt, radius 100 (pill)**, fill `#787880 @16%` | `5840:30471` |
+| Section Header 28pt, Footnote 13pt Semibold, uppercase, ls 0.06em | **54pt 블록**, Body **17 / 22 Regular**, 변환 없음, ls -0.43 | `5840:30052` |
+| 선택 시 레이블 Regular → Semibold | 굵기 변화 없음 (양쪽 `SFPro-Regular`) | `147:62237` Selected/Default 변형 |
+| icon.default = Label/Secondary, icon.selected = Tint/Blue | 심볼은 **항상 tint** (`#0088FF` / `#0091FF`) | `147:62237` 양 변형 fills |
+| 아이콘 24 × 24, 아이콘↔레이블 gap 12, 좌우 패딩 16 | 심볼 박스 **34 × 44**, gap **4**, padding **L 10 / R 8**, Leading↔Trailing **8** | `131:70028` auto-layout |
+| 선택 배경 = `Colors/Liquid Glass/Regular` (폴백 Fill/Quaternary) | `_Selection BG` — 블렌드 모드 pill (`LINEAR_BURN` `#EDEDED` / `LINEAR_DODGE` `#E0E0E0`), radius 100 | `5840:25291` |
+| 배경 = `Colors/Background/Secondary` (#F2F2F7 / #1C1C1E) | `Sidebar` 는 `fills: []`. 소재는 별도 `BG` 컴포넌트 — blur 80 + Luminosity(blur 120) + Saturation 3층 | `131:70868`, `10472:45236` |
+| hovered / pressed / focus ring / editing / drag-active 상태 정의 | 킷에 해당 변형 없음 | `Sidebar Row` 변형 목록 |
+| 배지 minWidth 20, radius 10 | 배지는 행 변형이 아니라 `_Sidebar - Trailing` 의 `Type` 축 (Detail/Checkmark/Info/Disclosure/Symbol/Toggle). 별도 배지 타입 없음 | `5643:28168` |
+| 툴바 영역 44pt + Safe Area | 툴바 블록 **54pt** (44 + 하단 여백 10). Safe Area 는 킷 밖 | `131:70868` |

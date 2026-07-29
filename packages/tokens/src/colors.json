@@ -1,20 +1,53 @@
 {
   "_reference": {
-    "source": "Figma iOS & iPadOS 26 Community Kit (pDmGXdYu2k8xlf1SQoU9PW)",
-    "extracted": "2026-03-27",
+    "source": "MEASURED from Apple's official iOS 27 UI Kit (Figma community file 1651309003795292092, kit 27.0.2) via Figma REST API on 2026-07-29",
+    "figmaFileKey": "1he05dQDLN4F7TH3bAB3uk",
+    "figmaPage": "Colors (node 0:1746)",
+    "kitVersion": "27.0.2",
+    "kitVersionDate": "2026-07-16",
+    "extracted": "2026-07-29",
+    "previousSource": "Figma iOS & iPadOS 26 Community Kit (pDmGXdYu2k8xlf1SQoU9PW), extracted 2026-03-27",
     "plan": "../PLAN.md",
     "inventory": "../../figma-ios27-pages.md",
     "note": "Figma MCP is last resort. Use this file as primary reference.",
     "colorSpace": "Apple system colors are defined in Display P3 (wide gamut). The hex values here are sRGB approximations; on Apple platforms the system resolves them in P3. For web, optionally provide color(display-p3 …) overrides via @media (color-gamut: p3).",
-    "officialResource": "Apple publishes an official iOS & iPadOS 26 UI kit (Figma file 1527721578857867021, Sketch) at developer.apple.com/design/resources — the canonical source for these values."
+    "officialResource": "Apple publishes the official iOS & iPadOS 27 UI kit (Figma, Sketch) at developer.apple.com/design/resources — the canonical source for these values.",
+    "measurement": {
+      "method": "GET /v1/files/{key}/nodes on the Colors page; fills[].color scaled 0–1 → 0–255, effective alpha = fills[].opacity × color.a.",
+      "verified": [
+        "accents (node 509:77596) — all 12 light/dark values re-measured, identical to the iOS 26 extraction",
+        "grays (node 509:77595) — black/white + gray…gray6 light/dark re-measured, identical",
+        "labels (node 5532:8406) — primary/secondary/tertiary/quaternary light + dark re-measured, identical",
+        "backgrounds (node 5532:7801) — light / dark-base / dark-elevated re-measured, identical",
+        "backgroundsGrouped (node 5532:8370) — light / dark-base / dark-elevated re-measured, identical",
+        "separators (node 5532:8478) — opaque + non-opaque light/dark re-measured, identical"
+      ],
+      "notMeasured": [
+        "fills — the Fills swatch grid on the Colors page (node 5532:8407) is bound to the *label* color variables (same VariableIDs as node 5532:8406), so it renders the label ramp instead of the system fill ramp. No #78787f/#787880-family color appears anywhere on the page. The kit's own change log records the same class of defect elsewhere (27.0.2: 'Tab Bars — Fixed several unlinked Light / Dark Mode variable bindings'). Values below are therefore carried over unverified from the iOS 26 kit; treat as UNVERIFIED against kit 27.0.2.",
+        "labelsVibrant, labelsVibrantControls, fillsVibrant, separators.vibrant, overlays, miscellaneous, liquidGlassTint — not present on the Colors page of kit 27.0.2; carried over unchanged from the iOS 26 extraction."
+      ],
+      "notes": "Unused cells in the kit's swatch grids are filled with a sentinel (systemRed, VariableID:509:77471) or a duplicate of the primary variable; those were excluded. iOS still defines three background levels — no quaternary background exists."
+    },
+    "increasedContrastRemoved": "Kit 27.0.0 (2026-06-23) change log, Colors: 'Removed increased contrast mode due to limited subcomponent support interfering with light and dark appearance mode switching.' Kit 27.0.2 therefore publishes no increased-contrast values. The icLight/icDark keys retained in this file are DEPRECATED iOS 26 measurements kept for backward compatibility only — they were not re-verified and will not be updated."
   },
-  "_increasedContrastNote": "icLight/icDark variants are the Increase Contrast values; activate them under @media (prefers-contrast: more) / UITraitCollection accessibilityContrast == .high (see references/accessibility.md).",
+  "_deprecated": {
+    "increasedContrast": {
+      "status": "deprecated",
+      "since": "iOS 27 UI Kit 27.0.0",
+      "keys": ["icLight", "icDark"],
+      "reason": "Apple removed the increased contrast mode from the Colors page in kit 27.0.0; no official iOS 27 source exists for these values.",
+      "values": "Retained as-is (measured from the iOS 26 kit, 2026-03-27) for backward compatibility. Do not treat as iOS 27 values.",
+      "appliesTo": ["accents", "labels", "labelsVibrant", "labelsVibrantControls", "backgrounds", "backgroundsGrouped", "fills", "grays", "miscellaneous.toggle.axLabelOff"]
+    }
+  },
+  "_increasedContrastNote": "DEPRECATED (see _deprecated.increasedContrast): icLight/icDark are iOS 26 Increase Contrast values; Apple removed increased contrast from the Colors page in UI Kit 27.0.0. They remain here for backward compatibility only. If used, activate them under @media (prefers-contrast: more) / UITraitCollection accessibilityContrast == .high (see references/accessibility.md).",
   "liquidGlassTint": {
     "_note": "Accent colors can tint Liquid Glass (SwiftUI Glass.tint(_:)). Use sparingly on the navigation layer; the system keeps legibility by adapting. On web, apply the accent at low alpha over the glass background, never as a full opaque fill.",
     "recommendedAlpha": 0.5,
     "appliesTo": ["floating buttons", "selected tab indicator", "prominent controls"]
   },
   "accents": {
+    "_source": "MEASURED — iOS 27 UI Kit 27.0.2, Colors page, 'Colors' swatch group (node 509:77596), 2026-07-29. All light/dark values confirmed unchanged from the iOS 26 kit. icLight/icDark are deprecated iOS 26 carryovers.",
     "red": { "light": "#ff383c", "dark": "#ff4245", "icLight": "#e9152d", "icDark": "#ff6165" },
     "orange": { "light": "#ff8d28", "dark": "#ff9230", "icLight": "#c55300", "icDark": "#ffa056" },
     "yellow": { "light": "#ffcc00", "dark": "#ffd600", "icLight": "#a16a00", "icDark": "#fedf43" },
@@ -29,6 +62,7 @@
     "brown": { "light": "#ac7f5e", "dark": "#b78a66", "icLight": "#956d51", "icDark": "#dba679" }
   },
   "labels": {
+    "_source": "MEASURED — iOS 27 UI Kit 27.0.2, Colors page, 'Labels' swatch grid (node 5532:8406), 2026-07-29. Light #3c3c43 @ 0.6/0.3/0.18, dark #ebebf5 @ 0.7/0.3/0.16 confirmed unchanged. icLight/icDark are deprecated iOS 26 carryovers.",
     "primary": { "light": { "hex": "#000000", "a": 1 }, "dark": { "hex": "#ffffff", "a": 1 }, "icLight": { "hex": "#000000", "a": 1 }, "icDark": { "hex": "#ffffff", "a": 1 } },
     "secondary": { "light": { "hex": "#3c3c43", "a": 0.6 }, "dark": { "hex": "#ebebf5", "a": 0.7 }, "icLight": { "hex": "#3c3c43", "a": 0.8 }, "icDark": { "hex": "#ebebf5", "a": 0.7 } },
     "tertiary": { "light": { "hex": "#3c3c43", "a": 0.3 }, "dark": { "hex": "#ebebf5", "a": 0.3 }, "icLight": { "hex": "#3c3c43", "a": 0.7 }, "icDark": { "hex": "#ebebf5", "a": 0.55 } },
@@ -46,6 +80,7 @@
     "tertiary": { "light": "#bfbfbf", "dark": "#404040", "icLight": "#bfbfbf", "icDark": "#404040" }
   },
   "backgrounds": {
+    "_source": "MEASURED — iOS 27 UI Kit 27.0.2, Colors page, 'Backgrounds' swatch grid (node 5532:7801), 2026-07-29. Light / Dark-Base / Dark-Elevated rows confirmed unchanged. No quaternary level exists. icLight/icDark are deprecated iOS 26 carryovers.",
     "primary": { "light": "#ffffff", "dark": "#000000", "icLight": "#ffffff", "icDark": "#000000" },
     "secondary": { "light": "#f2f2f7", "dark": "#1c1c1e", "icLight": "#ebebef", "icDark": "#242426" },
     "tertiary": { "light": "#ffffff", "dark": "#2c2c2e", "icLight": "#ffffff", "icDark": "#363638" },
@@ -54,6 +89,7 @@
     "tertiaryElevated": { "light": "#ffffff", "dark": "#3a3a3c", "icLight": "#ffffff", "icDark": "#3a3a3c" }
   },
   "backgroundsGrouped": {
+    "_source": "MEASURED — iOS 27 UI Kit 27.0.2, Colors page, 'Grouped Backgrounds' swatch grid (node 5532:8370), 2026-07-29. Light / Dark-Base / Dark-Elevated rows confirmed unchanged. icLight/icDark are deprecated iOS 26 carryovers.",
     "primary": { "light": "#f2f2f7", "dark": "#000000", "icLight": "#ebebef", "icDark": "#000000" },
     "secondary": { "light": "#ffffff", "dark": "#1c1c1e", "icLight": "#ffffff", "icDark": "#242426" },
     "tertiary": { "light": "#f2f2f7", "dark": "#2c2c2e", "icLight": "#ebebef", "icDark": "#363638" },
@@ -62,6 +98,7 @@
     "tertiaryElevated": { "light": "#f2f2f7", "dark": "#3a3a3c", "icLight": "#ebebef", "icDark": "#3a3a3c" }
   },
   "fills": {
+    "_source": "UNVERIFIED against iOS 27 UI Kit 27.0.2 — carried over from the iOS 26 kit (2026-03-27). The kit's 'Fills' swatch grid (node 5532:8407) is bound to the label color variables, so it cannot be read as fill values; see _reference.measurement.notMeasured.",
     "primary": { "light": { "hex": "#787878", "a": 0.2 }, "dark": { "hex": "#787880", "a": 0.36 }, "icLight": { "hex": "#787878", "a": 0.28 }, "icDark": { "hex": "#787880", "a": 0.44 } },
     "secondary": { "light": { "hex": "#787880", "a": 0.16 }, "dark": { "hex": "#787880", "a": 0.32 }, "icLight": { "hex": "#787880", "a": 0.24 }, "icDark": { "hex": "#787880", "a": 0.4 } },
     "tertiary": { "light": { "hex": "#767680", "a": 0.12 }, "dark": { "hex": "#767680", "a": 0.24 }, "icLight": { "hex": "#767680", "a": 0.2 }, "icDark": { "hex": "#767680", "a": 0.32 } },
@@ -73,6 +110,7 @@
     "tertiary": { "light": "#ededed", "dark": "#121212" }
   },
   "grays": {
+    "_source": "MEASURED — iOS 27 UI Kit 27.0.2, Colors page, 'Grays' swatch group (node 509:77595), 2026-07-29. black/white and gray…gray6 light/dark confirmed unchanged. icLight/icDark are deprecated iOS 26 carryovers.",
     "black": "#000000",
     "gray": { "light": "#8e8e93", "dark": "#8e8e93", "icLight": "#6c6c70", "icDark": "#aeaeb2" },
     "gray2": { "light": "#aeaeb2", "dark": "#636366", "icLight": "#aeaeb2", "icDark": "#545456" },
@@ -83,6 +121,7 @@
     "white": "#ffffff"
   },
   "separators": {
+    "_source": "MEASURED — iOS 27 UI Kit 27.0.2, Colors page, 'Separators' swatch grid (node 5532:8478), 2026-07-29. opaque and non-opaque light/dark confirmed unchanged. 'vibrant' is not published on the Colors page — iOS 26 carryover.",
     "opaque": { "light": "#c6c6c8", "dark": "#38383a" },
     "nonOpaque": { "light": { "hex": "#000000", "a": 0.12 }, "dark": { "hex": "#ffffff", "a": 0.17 } },
     "vibrant": { "light": "#e6e6e6", "dark": "#1a1a1a" }

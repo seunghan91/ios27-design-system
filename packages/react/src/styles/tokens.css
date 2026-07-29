@@ -184,12 +184,20 @@
   --space-16: 64px;
 
   /* -- Layout ------------------------------------------------------------ */
-  --safe-area-top: 59px;
+  /* Chrome heights measured from Apple's iOS 27 UI Kit 27.0.2 (2026-07-29).
+     iOS 27 raised all three; the iOS 26 values are noted for reference. */
+  --safe-area-top: 59px;          /* UIKit inset. The kit draws a 62px status band. */
   --safe-area-bottom: 34px;
   --content-inset: 16px;
-  --list-row-height: 44px;
-  --toolbar-height: 44px;
-  --tabbar-height: 49px;
+  --list-row-height: 52px;        /* was 44 */
+  --list-row-height-tall: 68px;   /* was 58 */
+  --toolbar-height: 54px;         /* was 44 — top toolbar */
+  --toolbar-height-bottom: 84px;  /* bottom toolbars are no longer the same height */
+  --navbar-height: 54px;          /* was 44 */
+  --navbar-height-large: 125px;   /* was 96 */
+  --tabbar-height: 54px;          /* control row; was 49 */
+  --tabbar-height-total: 95px;    /* including the glass platter and safe-area gap */
+  --tabbar-height-minimized: 88px;
   --separator-height: 0.5px;
 }
 

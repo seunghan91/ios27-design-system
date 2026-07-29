@@ -66,15 +66,27 @@ sidebar glyphs monochrome inside an inset panel.
 
 In this design system: `.ios27-sidebar`.
 
-## 5. Tab bar search reintegrated
+## 5. Prominent Tab
 
-iOS 26 pulled the search button out of the tab bar and parked it separately in
-the bottom-right corner. iOS 27 reverses that decision and folds search back in
-with the other navigation tabs.
+Pre-release reporting described this as search being folded back into the tab
+bar. **The shipped kit does not do that.**
 
-Because the change lives at the navigation system level, it applies broadly
-across the ecosystem — Apple's own Music, TV, Podcasts, News, and Health apps
-among them.
+iOS 26 gave the tab bar a boolean `Separate Search: True/False`. iOS 27 replaces
+it with `Type: Default / Search Role / Prominent Tab`. Measured in kit 27.0.2,
+`Search Role` and `Prominent Tab` have **identical structure** — the trailing
+capsule differs only in its symbol. Search still sits in its own capsule,
+separate from the main tab group; what changed is that the separated slot is no
+longer search-only. Any tab can now take it.
+
+Apple's change log entry is simply: *"Renamed 'Separate Search' to 'Prominent
+Tab'. Refactored component to use fewer variants and better match the new API."*
+
+Also measured: the minimized tab bar gained a diamond symbol to clarify what the
+control does, and 27.0.2 fixed unlinked light/dark bindings on the fifth tab and
+the backgrounds.
+
+In this design system: see
+[`packages/metadata/components/specs/tab-bar.md`](../packages/metadata/components/specs/tab-bar.md).
 
 ## 6. App icons rebuilt
 

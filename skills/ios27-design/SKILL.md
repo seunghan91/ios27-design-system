@@ -11,7 +11,7 @@ description: |
   - Code imports @ios27_design_system/* packages
   - Creating tab bars, toolbars, sheets, alerts, buttons in Apple style
   - Needing Apple color values, typography scales, spacing, or spring animations
-  - Implementing dark mode with Apple's 4-mode system
+  - Implementing light and dark mode
   - Questions about Liquid Glass blur, refraction, depth parameters
 
   Do NOT use for: SwiftUI/UIKit native dev (use Apple docs), general CSS unrelated to iOS 27.
@@ -23,12 +23,11 @@ Build iOS 27 Liquid Glass interfaces on web and cross-platform.
 Values inherited from the [iOS & iPadOS 26 Figma Community Kit](https://www.figma.com/community/file/1527721578857867021);
 iOS 27 deltas from WWDC 2026 (2026-06-08).
 
-⚠️ Apple **did** ship an official iOS 27 kit — [Figma file 1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)
-(2026-06-23, updated 2026-07-24), described as fully overhauled for Liquid Glass,
-layout, sidebar colors, and scroll edge effects, with naming changes to align with
-code. **This skill has not been reconciled against it.** Treat the iOS 27 numbers
-below as web approximations of the described direction, and prefer the official
-kit when exact values matter.
+**Measured against Apple's official iOS 27 kit** — [Figma file 1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27),
+kit 27.0.2, on 2026-07-29. Materials, spacing, component metrics, typography, and
+the app icon model come from the kit. Colors measured identical to iOS 26.
+Backdrop-blur radii remain approximations — Figma's `GLASS` effect does not expose
+its blur through the REST API.
 
 ## What iOS 27 changed (read this first)
 
@@ -37,12 +36,12 @@ Liquid Glass was retuned, not replaced.
 | Change | Use |
 |---|---|
 | **Transparency slider** — system-wide, ultra clear ↔ fully tinted, replaces the binary Reduce Transparency toggle | `--ios27-glass-transparency`, `--ios27-glass-opacity-scale`, `--ios27-glass-blur-scale`; presets `.ios27-glass-ultra-clear` / `-clear` / `-default` / `-tinted` / `-fully-tinted` |
-| **Stronger diffusion** | Higher frost radii (large 18 / medium 15 / small 9) |
-| **Darkened edge** around glass elements | `--ios27-glass-edge-width`, `--ios27-glass-edge-color` |
-| **Brighter specular rim** | `--ios27-glass-specular-width`, `--ios27-glass-specular-color` |
+| **Stronger diffusion** | Backdrop blur large 18 / medium 15 / small 9 (approximate) |
+| **Rim ring** — measured as a LIGHT grey ring, not a dark border | `--ios27-glass-rim` (`#dbdbdb` light, `#a6a6a6` dark), spread 0.5 |
+| **Inner shadows** — what reads as the lit rim is two DARK inner shadows | `--ios27-glass-inner`, ±40 Y offset, −40 spread |
 | **Uniform toolbar** once content scrolls under the top bar | `.ios27-toolbar-uniform` |
 | **Sidebar** edge to edge, colored icons return | `.ios27-sidebar` |
-| **Tab bar search reintegrated** — search sits with the other tabs again | Tab Bar spec |
+| **Prominent Tab** — search stays a separate capsule; the slot is generalized so any tab can take it. Kit property: `Type: Default / Search Role / Prominent Tab` | Tab Bar spec |
 | **App icons** rebuilt as multiple glass layers baked into artwork; gyroscopic shimmer removed | `.ios27-app-icon`, `.ios27-app-icon__layer--{background,middle,foreground}` |
 
 **Rules that follow from this**
@@ -83,7 +82,7 @@ npm install @ios27_design_system/metadata         # 36 specs + 48 pages
 | Callout | 16 | 21 | Regular/Semibold | -0.31 |
 | Subheadline | 15 | 20 | Regular/Semibold | -0.23 |
 | Footnote | 13 | 18 | Regular/Semibold | -0.08 |
-| Caption 1 | 12 | 16 | Regular/Medium | 0 |
+| Caption 1 | 12 | 16 | Regular/**Semibold** | 0 |
 | Caption 2 | 11 | 13 | Regular/Semibold | 0.06 |
 
 Font stack: `"SF Pro", -apple-system, system-ui, sans-serif`
@@ -95,19 +94,38 @@ Font stack: `"SF Pro", -apple-system, system-ui, sans-serif`
 Scale:  0=0, 1=4, 2=8, 3=12, 4=16, 5=20, 6=24, 8=32, 10=40
 Inset:  xs=8, sm=12, md=16, lg=20, xl=24, xxl=32
 Margin: iPhone=16px, iPad=20px
-Radius: none=0, xs=4, sm=8, md=10, lg=12, xl=16, xxl=20, full=9999
+Radius: none=0, xs=4, sm=8, md=10, lg=12, xl=16, xxl=20, xxxl=26, glass=34, full=9999
 ```
+
+iOS 27 glass chrome converges on **34** (alert, menu, context menu, Liquid Glass
+regular, floating sheet top) with **38** for larger surfaces (popover,
+edge-to-edge sheet, iPad sheet). The iOS 26 14pt dialog radius is gone.
 
 ## Liquid Glass
 
-```
-frostRadius: small=7px, medium=12px, large=14px
-depth: 16, splay: 6, lightAngle: -45°
-shadowBlur: layer=40px, background=80px
+Measured from kit 27.0.2. Regular large and medium are identical.
 
-Light: large=#fafafa/0.7, medium=#f5f5f5/0.6
-Dark:  large=#000/0.8, medium=#000/0.6 (+tint #fff/0.06)
-Pill:  small=9999px, medium=20px, large=24px
+```
+Regular (large = medium)      radius 34
+  Light  fill #ffffff/0.70 + #bfbfbf/0.10 overlay
+         shadow 0 8 48 rgba(0,0,0,0.25)
+         rim    #dbdbdb spread 0.5
+  Dark   fill #1a1a1a/0.70
+         shadow 0 8 48 rgba(0,0,0,0.45)
+         rim    #a6a6a6 spread 0.5
+  Both   inner shadow ±40 Y, blur 10, spread −40
+
+Regular small (48pt)          radius 100 idle / 1000 active
+  Light  #747480/0.08     Dark  #767680/0.12
+  Active + Prominent: white backing 94% + #0088ff tint, LINEAR_BURN
+
+Clear                         radius 23
+  base #101010, overlay #ffffff/0.04
+
+Scroll edge   soft: container blur 10 + masked layer blur 100 @ 0.9
+              hard: blur 6, #ffffff/0.85 light, #000000/0.55 dark
+
+Backdrop blur (approximate)   large 18, medium 15, small 9, clear 7
 ```
 
 ## Animations
@@ -127,23 +145,27 @@ Durations: tab=0.3s, sheet-present=0.5s, sheet-dismiss=0.3s,
 
 | Component | Height | Key Specs |
 |-----------|--------|-----------|
-| Status Bar | 54pt iPhone / 24pt iPad | Dynamic Island |
-| Nav Bar | 44pt / 96pt large title | 16pt h-padding |
-| Tab Bar | 49pt / 83pt with indicator | Liquid Glass pill |
-| Toolbar | 44pt | 16pt padding |
-| List Row | 44pt / 36pt sm / 58pt lg | 16pt separator inset |
-| Alert | 270pt wide | 14pt radius |
-| Sheet | Detents 25/50/100% | Grabber 36×5pt, radius 34pt |
-| Button | 44pt regular | 12pt radius, 20pt h-padding |
-| Button LG | 44pt | pill 9999, blur 7px |
+| Status Bar | 62pt iPhone / 24pt iPad | kit band; UIKit still reports a 59pt inset |
+| Nav Bar | **54pt** / 125pt large title | was 44 / 96 in iOS 26 |
+| Tab Bar | **54pt** control, 62pt glass platter, 95pt total | minimized 40 / 48 / 88 |
+| Toolbar | **top 54pt, bottom 84pt** | no longer one height |
+| List Row | **52pt** / 68pt tall | 16pt separator inset |
+| Alert | **300pt** wide, radius **34** | buttons 48pt pill, 14pt padding, 8pt gaps |
+| Sheet | Medium / Large / Large (Stacked) | grabber **58×4pt** @ top 5, radius 38 |
+| Button | 28 / 34 / 50pt | pill |
+| Progress | determinate track **4pt** (was 6) | spinners 14 / 20 / 35 |
 | Touch Target | 44×44pt minimum | WCAG AA |
-| Safe Area | top=59pt, bottom=34pt | iPhone 16 |
+| Safe Area | top=59pt, bottom=34pt | iPhone 16 — see Status Bar note |
 
 ## Rules
 
 **DO**: Use semantic tokens (`--color-label-primary`), 8pt grid, min 44pt touch, spring animations, Light+Dark support.
 
-**DON'T**: Hardcode hex colors, skip Liquid Glass shadow, use linear easing, forget Increased Contrast tokens, skip Reduce Transparency / Reduce Motion fallbacks (see [accessibility.md](references/accessibility.md)).
+**DON'T**: Hardcode hex colors, skip the glass shadow stack, use linear easing, skip Reduce Transparency / Reduce Motion fallbacks (see [accessibility.md](references/accessibility.md)).
+
+⚠️ Apple **removed the increased-contrast appearance mode** from the iOS 27 kit's
+Colors page (change log 27.0.0). Increased Contrast is still an accessibility
+setting to honor at runtime; it is no longer a separate authoring mode.
 
 **Glass legibility** (recurring shipping mistake — see [glass-legibility.md](references/glass-legibility.md)):
 - Glass belongs to the **navigation layer**. Toolbars, tab bars, sheet grabbers — yes. Heroes, content cards, photo overlays — no.

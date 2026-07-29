@@ -256,29 +256,78 @@
     }
   },
   "backgroundMaterials": {
+    "_measured": "_Materials/Mode Options component set in the kit. Light and Dark measured separately; the IC-Light / IC-Dark variants measured identical to their non-IC counterparts, consistent with increased contrast being retired as an authoring mode.",
+    "_note": "Light materials are white-based, dark materials are black-based. Rendering the light values on a dark page produces a conspicuous light panel — always emit both.",
     "chrome": {
-      "bgOpacity": 0.75,
-      "blurRadius": 50
+      "blurRadius": 50,
+      "light": {
+        "hex": "#ffffff",
+        "a": 0.75
+      },
+      "dark": {
+        "hex": "#1c1c1c",
+        "a": 0.9
+      }
     },
     "thick": {
-      "bgOpacity": 0.84,
-      "overlayOpacity": 0.34,
-      "blurRadius": 100
+      "blurRadius": 100,
+      "light": {
+        "hex": "#ffffff",
+        "a": 0.84
+      },
+      "dark": {
+        "hex": "#000000",
+        "a": 0.6
+      },
+      "lightOverlay": {
+        "hex": "#ffffff",
+        "a": 0.34
+      }
     },
     "regular": {
-      "bgOpacity": 0.6,
-      "overlayOpacity": 0.25,
-      "blurRadius": 100
+      "blurRadius": 100,
+      "light": {
+        "hex": "#ffffff",
+        "a": 0.6
+      },
+      "dark": {
+        "hex": "#000000",
+        "a": 0.41
+      },
+      "lightOverlay": {
+        "hex": "#ffffff",
+        "a": 0.25
+      }
     },
     "thin": {
-      "bgOpacity": 0.4,
-      "overlayOpacity": 0.05,
-      "blurRadius": 100
+      "blurRadius": 100,
+      "light": {
+        "hex": "#ffffff",
+        "a": 0.4
+      },
+      "dark": {
+        "hex": "#000000",
+        "a": 0.26
+      },
+      "lightOverlay": {
+        "hex": "#ffffff",
+        "a": 0.05
+      }
     },
     "ultrathin": {
-      "bgOpacity": 0.03,
-      "overlayOpacity": 0.07,
-      "blurRadius": 100
+      "blurRadius": 100,
+      "light": {
+        "hex": "#ffffff",
+        "a": 0.07
+      },
+      "dark": {
+        "hex": "#000000",
+        "a": 0.02
+      },
+      "lightOverlay": {
+        "hex": "#ffffff",
+        "a": 0.03
+      }
     }
   },
   "scrollEdgeEffect": {

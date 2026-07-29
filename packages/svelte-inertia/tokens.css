@@ -185,10 +185,14 @@
   /* -- Spacing & Layout -------------------------------------------------- */
   --ios-safe-area-top: 59px;
   --ios-safe-area-bottom: 34px;
-  --ios-toolbar-height: 44px;
+  /* Chrome heights measured from Apple's iOS 27 UI Kit 27.0.2 (2026-07-29). */
+  --ios-toolbar-height: 54px;         /* was 44 — top toolbar */
+  --ios-toolbar-height-bottom: 84px;
   --ios-toolbar-large-title-height: 96px;
   --ios-toolbar-bottom-height: 49px;
-  --ios-tab-bar-height: 50px;
+  --ios-tab-bar-height: 54px;         /* control row; was 50 */
+  --ios-tab-bar-height-total: 95px;
+  --ios-tab-bar-height-minimized: 88px;
   --ios-list-row-min-height: 44px;
   --ios-section-spacing: 35px;
   --ios-padding-horizontal: 16px;
