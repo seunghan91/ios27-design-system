@@ -234,7 +234,7 @@ Liquid Glass = Frosted blur + Refraction + Depth shadow + Light angle
 
 iOS 27 の変更点は WWDC 2026 の発表と Apple 開発者向け資料に基づきます。継承した値は [ios26-design-system](https://github.com/seunghan91/ios26-design-system) 由来で、その出典は公式の **iOS & iPadOS 26 Figma Community Kit** です。
 
-> **2026-07-29 時点で Apple は iOS 27 の Figma Community Kit を公開していません。** iOS 27 の挙動を記述する数値は Apple が示した方向を写した Web 近似値であり、キットから実測した変数ではありません。
+> **Apple 公式の iOS 27 キットとはまだ突き合わせていません。** Apple は 2026-06-23 に iOS 27 / iPadOS 27 の Figma・Sketch 公式デザインキットを公開しました（Figma ファイル [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)、最終更新 2026-07-24）。Apple は Liquid Glass・レイアウト・サイドバーカラー・scroll edge effect の**全面刷新**と、コードに合わせた命名変更だと説明しています。本リポジトリの数値はまだそのキットから導出したものではなく、iOS 26 キットの値に WWDC 2026 で示された方向を反映した近似値です。
 
 > **ソースとライセンスについて。** Appleは公式のiOS & iPadOS 26 UIキット（Figmaファイル `1527721578857867021`）とデザインリソースをdeveloper.apple.com/design/resourcesにてAppleのライセンスで提供しています。本プロジェクトはAppleの*公開された値*（カラー、メトリクス、ガイドライン）を参照する独立したMITライセンスの再実装であり、Appleの専有アセット・シンボル・キットファイルを再配布するものではありません。
 

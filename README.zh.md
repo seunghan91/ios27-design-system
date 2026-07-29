@@ -234,7 +234,7 @@ Liquid Glass = 磨砂模糊 + 折射 + 深度阴影 + 光照角度
 
 iOS 27 的变化依据 WWDC 2026 的发布与 Apple 开发者资料。继承的数值来自 [ios26-design-system](https://github.com/seunghan91/ios26-design-system)，其出处为官方 **iOS & iPadOS 26 Figma Community Kit**。
 
-> **截至 2026-07-29，Apple 尚未发布 iOS 27 的 Figma Community Kit。** 描述 iOS 27 行为的数值是对 Apple 所述方向的 Web 近似，并非从套件实测的变量。
+> **尚未与 Apple 官方 iOS 27 套件核对。** Apple 已于 2026-06-23 发布 iOS 27 / iPadOS 27 的 Figma 与 Sketch 官方设计套件（Figma 文件 [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)，最后更新 2026-07-24）。Apple 称其为**全面重构**：Liquid Glass、布局、侧边栏颜色、scroll edge effect，并调整命名以对齐代码。本仓库的数值尚未从该套件导出，而是在 iOS 26 套件值之上叠加 WWDC 2026 所述方向的近似。
 
 > **关于来源与授权。** Apple 在 developer.apple.com/design/resources 以 Apple 授权提供官方的 iOS & iPadOS 26 UI 套件（Figma 文件 `1527721578857867021`）及设计资源。本项目是一个独立的、采用 MIT 授权的重新实现，仅引用 Apple 的*公开数值*（颜色、尺寸、规范），并不重新分发 Apple 的专有素材、符号或套件文件。
 

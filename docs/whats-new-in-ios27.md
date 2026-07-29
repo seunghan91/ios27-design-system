@@ -122,15 +122,37 @@ second-generation iPhone SE. No models were dropped.
 4. **Search belongs in the tab bar again** if you moved it out for iOS 26.
 5. **Sidebar icons can be colored again.**
 
+## Apple's official iOS 27 kits
+
+Apple shipped design kits for iOS 27, iPadOS 27, and macOS 27 on
+**[June 23, 2026](https://developer.apple.com/news/?id=e2lxw9l1)** — Figma and
+Sketch. Apple's own summary of what they contain:
+
+- Updates to Liquid Glass
+- Expanded component and state support
+- **Naming changes to better align with code**
+- Improved resizing
+- Dark Mode added for macOS
+
+The Figma file is
+[1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)
+(last updated 2026-07-24). Apple describes it as **fully overhauled** for
+"Liquid Glass, layout, sidebar colors, scroll edge effects, and more," and
+published it as a **separate file** from the iOS 26 kit rather than an update,
+because the structural changes would have broken existing designs.
+
+Sketch UI kit, App Icon Template (Figma, Sketch, Photoshop, Illustrator), and the
+rest are on [Apple Design Resources](https://developer.apple.com/design/resources/).
+
+**Caveat — this repository has not been reconciled against that kit yet.** The
+iOS 27 numbers here are web approximations expressing the direction Apple
+described at WWDC 2026, not variables measured from the kit. Values inherited
+unchanged from iOS 26 remain traceable to the iOS 26 kit. The reconciliation pass
+is open work.
+
 ## Sources
 
 - WWDC 2026 keynote and Platforms State of the Union, June 8, 2026
 - Apple Developer documentation and Icon Composer release notes
 - Contemporaneous reporting: MacRumors (June 10 and June 16, 2026), AppleInsider,
   9to5Mac, Gadgets360, SiliconANGLE
-
-**Caveat.** Apple had not published an iOS 27 Figma Community Kit as of
-2026-07-29. Numeric values in this repository that describe iOS 27 behavior are
-web approximations expressing the direction Apple described — not measured kit
-variables. They should be re-derived once an official kit ships. Values inherited
-unchanged from iOS 26 remain traceable to the iOS 26 kit.

@@ -23,9 +23,10 @@
 
 ## Why this exists
 
-Apple retuned Liquid Glass at WWDC 2026. Designers got announcements and an
-updated Icon Composer. Developers outside the Apple toolchain got neither numbers
-nor a kit.
+Apple retuned Liquid Glass at WWDC 2026 and shipped official iOS 27 design kits
+for **Figma and Sketch** on June 23, 2026. Those are design-tool files — they give
+you components to draw with, not tokens to build with. Outside the Apple
+toolchain you still have to translate them by hand.
 
 This project turns the iOS 27 design language into tokens and specs you can use
 today, across four frameworks. It succeeds
@@ -273,16 +274,28 @@ symbols, templates, or kit files.
   [ios26-design-system](https://github.com/seunghan91/ios26-design-system),
   derived from the official
   [iOS & iPadOS 26 Figma Community Kit](https://www.figma.com/community/file/1527721578857867021).
+- **Apple's iOS 27 kit** —
+  [Figma](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)
+  and Sketch, released 2026-06-23, updated 2026-07-24. Reconciling this repo
+  against it is open work, tracked in the roadmap.
 - **Apple Design Resources** (icon templates, Icon Composer demo project) are
   covered by Apple's own license, which permits building mock-ups for Apple
   platforms but not extraction or redistribution. They are not in this repository.
 
-> **Apple has not published an iOS 27 Figma Community Kit** as of 2026-07-29.
-> Numbers describing iOS 27 behavior are web approximations expressing the
-> direction Apple described — not measured kit variables — and should be
-> re-derived when an official kit ships. Apple publishes no numeric values for
-> the Liquid Glass material at all; on Apple platforms use the SwiftUI
-> `glassEffect` API rather than these approximations.
+> **Not yet reconciled with Apple's iOS 27 kit.** Apple shipped official iOS 27 /
+> iPadOS 27 design kits for Figma and Sketch on
+> [June 23, 2026](https://developer.apple.com/news/?id=e2lxw9l1) (Figma file
+> [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27),
+> last updated July 24, 2026). Apple describes it as **fully overhauled** — Liquid
+> Glass, layout, sidebar colors, scroll edge effects, plus naming changes to align
+> with code — and shipped it as a **separate file** from the iOS 26 kit because the
+> structural changes would have broken existing designs.
+>
+> The values in this repository have **not been derived from that kit yet.** They
+> are iOS 26 kit values plus deltas expressing the direction Apple described at
+> WWDC 2026. Treat them as approximations until the reconciliation pass lands —
+> tracked in the roadmap. Apple publishes no numeric values for the Liquid Glass
+> material in any case; on Apple platforms use the SwiftUI `glassEffect` API.
 
 > **Light/Dark parity is mandatory.** Every token and component ships in all four
 > modes. Single-mode contributions are rejected — see
@@ -295,6 +308,7 @@ symbols, templates, or kit files.
 - [x] iOS 27 layered app icon model
 - [x] Canonical `--ios27-*` naming with legacy aliases
 - [x] Claude Code AI skill
+- [ ] **Reconcile against Apple's official iOS 27 Figma kit** (file 1651309003795292092)
 - [ ] Live demo rebuilt for iOS 27
 - [ ] Screenshots regenerated from iOS 27 tokens
 - [ ] Dart package on pub.dev

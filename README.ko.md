@@ -23,8 +23,9 @@
 
 ## 왜 만들었나
 
-Apple은 WWDC 2026에서 Liquid Glass를 다시 손봤다. 디자이너에게는 발표와 개선된
-Icon Composer가 갔지만, Apple 툴체인 밖의 개발자에게는 수치도 킷도 없었다.
+Apple은 WWDC 2026에서 Liquid Glass를 다시 손봤고, 2026-06-23에 iOS 27 공식 디자인 킷을
+**Figma·Sketch**용으로 냈다. 다만 그건 디자인 툴 파일이다 — 그리는 데 쓸 컴포넌트는 주지만
+빌드에 쓸 토큰은 아니다. Apple 툴체인 밖에서는 여전히 손으로 옮겨야 한다.
 
 이 프로젝트는 iOS 27 디자인 언어를 지금 쓸 수 있는 토큰과 명세로 옮긴다. 프레임워크
 4종을 지원하며, [ios26-design-system](https://github.com/seunghan91/ios26-design-system)을
@@ -261,14 +262,25 @@ Apple의 에셋·심볼·템플릿·킷 파일을 재배포하지 않는다.
 - **승계한 값** — [ios26-design-system](https://github.com/seunghan91/ios26-design-system)에서
   가져왔고, 그 출처는 공식
   [iOS & iPadOS 26 Figma Community Kit](https://www.figma.com/community/file/1527721578857867021)이다.
+- **Apple 공식 iOS 27 킷** —
+  [Figma](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)·Sketch,
+  2026-06-23 배포, 2026-07-24 갱신. 이 레포를 그 킷과 대조하는 일은 아직 남아 있고 로드맵에 있다.
 - **Apple Design Resources**(아이콘 템플릿, Icon Composer 데모 프로젝트)는 Apple 자체
   라이선스를 따른다. Apple 플랫폼용 목업 제작은 허용하지만 추출·재배포는 허용하지 않는다.
   이 레포에 포함하지 않았다.
 
-> **2026-07-29 기준 Apple은 iOS 27 Figma Community Kit을 내지 않았다.** iOS 27 동작을
-> 서술하는 수치는 Apple이 밝힌 방향을 옮긴 웹 근사치이지 킷에서 실측한 변수가 아니다.
-> 공식 킷이 나오면 다시 도출해야 한다. Liquid Glass 재질은 Apple이 수치를 아예 공개하지
-> 않으므로, Apple 플랫폼에서는 이 근사치 대신 SwiftUI `glassEffect` API를 쓴다.
+> **아직 Apple iOS 27 킷과 대조하지 않았다.** Apple은
+> [2026-06-23](https://developer.apple.com/news/?id=e2lxw9l1)에 iOS 27 / iPadOS 27
+> Figma·Sketch 공식 디자인 킷을 배포했다(Figma 파일
+> [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27),
+> 최종 갱신 2026-07-24). Apple 설명으로는 **전면 개편**이다 — Liquid Glass, 레이아웃,
+> 사이드바 컬러, scroll edge effect, 그리고 코드와 맞추기 위한 네이밍 변경. 구조 변경 폭이
+> 커서 기존 26 라이브러리를 갱신하지 않고 **별도 파일**로 냈다.
+>
+> 이 레포의 값은 **아직 그 킷에서 도출한 것이 아니다.** iOS 26 킷 값에 WWDC 2026 발표
+> 방향을 반영한 델타를 얹은 상태다. 대조 작업이 끝나기 전까지는 근사치로 다룬다 — 로드맵에
+> 추적한다. Liquid Glass 재질은 어차피 Apple이 수치를 공개하지 않으므로, Apple 플랫폼에서는
+> SwiftUI `glassEffect` API를 쓴다.
 
 > **라이트/다크 패리티는 의무다.** 모든 토큰과 컴포넌트는 4모드를 전부 갖춰 배포한다.
 > 단일 모드 기여는 반려한다 — [CONTRIBUTING.md](./CONTRIBUTING.md#lightdark-parity-contract) 참조.
@@ -280,6 +292,7 @@ Apple의 에셋·심볼·템플릿·킷 파일을 재배포하지 않는다.
 - [x] iOS 27 다층 앱 아이콘 모델
 - [x] 정규 `--ios27-*` 네이밍 + 레거시 별칭
 - [x] Claude Code AI 스킬
+- [ ] **Apple 공식 iOS 27 Figma 킷과 대조** (파일 1651309003795292092)
 - [ ] 라이브 데모 iOS 27 기준 재작성
 - [ ] iOS 27 토큰으로 스크린샷 재생성
 - [ ] pub.dev Dart 패키지
