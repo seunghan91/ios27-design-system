@@ -1,11 +1,12 @@
 {
   "_reference": {
-    "source": "WWDC 2026 (2026-06-08) announcements, Apple Icon Composer documentation, iOS 27 developer beta reporting, Icon Composer project-format observation",
+    "source": "WWDC 2026 (2026-06-08) announcements, Apple Icon Composer documentation, and MEASUREMENTS taken from Apple's official App Icon Template for iOS, iPadOS, macOS and watchOS 27 (Figma community file 1645923469870515372) via the Figma REST API on 2026-07-29.",
     "updated": "2026-07-29",
     "new": "iOS 27",
     "note": "This file documents the app-icon MODEL — layer structure, appearance modes, and the parameters Icon Composer exposes — so tooling can reason about it. It does not reproduce Apple artwork, templates, or design resources. Numeric values are web/CSS approximations unless marked otherwise.",
     "assets": "Apple's icon templates (Photoshop/Illustrator) and the Icon Composer demo project ship under the Apple Design Resources license and are NOT redistributed here. Download them from developer.apple.com/design/resources.",
-    "_pending": "Apple ships an official App Icon Template for iOS/iPadOS/watchOS 27 (Figma community file 1645923469870515372; also Sketch, Photoshop, Illustrator). Per Apple's design resources release, the icon shape and structure did not change from iOS 26 — the template was refined for the Liquid Glass treatment. This model has not been reconciled against that template yet."
+    "_pending": "Icon geometry, grid, safe areas, layer slots, and the layer-name annotation syntax are now measured from Apple's official template. The Liquid Glass rendering parameters (refractivity, translucency, shadow kind) are still modelled from Icon Composer's project format and WWDC 2026 descriptions, not measured. The UI Kit (Figma 1651309003795292092) has not been reconciled yet.",
+    "_assetPolicy": "Measurements and specifications are facts about the template and are documented here. The template's vector path data, artwork, and files are Apple Design Resources content and are NOT reproduced in this repository."
   },
   "_ios27Changes": [
     "Icons are built from multiple distinct Liquid Glass layers baked into the artwork, replacing the single thick glass overlay iOS 26 applied uniformly on top.",
@@ -15,22 +16,55 @@
     "Icon Composer gained multi-layer Liquid Glass authoring, annotations for refraction and content effects, and an interactive preview of how an icon renders on earlier OS releases."
   ],
   "canvas": {
-    "ios": {
-      "size": 1024,
-      "unit": "px",
-      "scale": "1x"
-    },
-    "watchos": {
-      "size": 1088,
-      "unit": "px",
-      "scale": "1x"
-    },
+    "_measured": "Apple App Icon Template for iOS, iPadOS, macOS and watchOS 27",
+    "size": 1024,
+    "unit": "px",
+    "scale": "1x",
+    "_note": "One 1024x1024 source serves iOS, iPadOS, macOS, and watchOS. Design on the full canvas; the system applies the platform mask. Do NOT bake the mask, an outer shadow, or a background plate into the artwork.",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS",
+      "watchOS"
+    ],
     "shape": {
       "ios": "squircle",
       "ipados": "squircle",
+      "macos": "squircle",
       "watchos": "circle"
     },
-    "_note": "Design on the full canvas; the system applies the platform mask. Do not bake the mask, a shadow, or a background rectangle into the artwork."
+    "squircle": {
+      "_measured": true,
+      "curvatureExtentRatio": 0.3643,
+      "_curvatureNote": "Measured from the template's App Icon Shape vector: the corner curve departs the straight edge 373px from the corner on a 1024px canvas (36.43%). Apple's shape is a continuous-curvature squircle, NOT a rounded rectangle — a CSS border-radius set to this ratio will not match. Use an SVG superellipse mask when accuracy matters.",
+      "cssApproxRadiusRatio": 0.2237,
+      "_cssApproxNote": "Visual approximation for border-radius only. Reads close at small sizes; diverges at large ones."
+    },
+    "safeAreas": {
+      "_measured": "Grid > Circles in the template",
+      "large": {
+        "diameter": 820,
+        "ratio": 0.8008,
+        "_use": "Outer bound for artwork that reaches the edge."
+      },
+      "medium": {
+        "diameter": 512,
+        "ratio": 0.5,
+        "_use": "Comfortable bound for a primary mark."
+      },
+      "small": {
+        "diameter": 204,
+        "ratio": 0.1992,
+        "_use": "Optical center; keep the focal element inside."
+      }
+    },
+    "grid": {
+      "_measured": "Grid > Subdivisions / Diagonals in the template",
+      "subdivision": 128,
+      "divisions": 8,
+      "diagonals": 2,
+      "_note": "128px steps on a 1024px canvas, plus both diagonals. Guides only — the template marks them 'Do not export'."
+    }
   },
   "appearances": {
     "_description": "One layered source produces every appearance. Authoring a mode explicitly overrides the automatic derivation for that mode only.",
@@ -174,14 +208,31 @@
     "supportedPlatforms": {
       "squares": "Shared across iOS/iPadOS/macOS unless specialized.",
       "circles": "watchOS; opt in per icon."
+    },
+    "slots": {
+      "_measured": "Apple's template ships four layer frames (1–Layer … 4–Layer) plus non-exporting BG, Grid, and App Icon Shape guides.",
+      "count": 4,
+      "names": [
+        "1 – Layer",
+        "2 – Layer",
+        "3 – Layer",
+        "4 – Layer"
+      ],
+      "_note": "Layer 1 is the backmost. Unused slots can stay empty. The BG, Grid, and App Icon Shape frames are guides and must not be exported."
+    },
+    "nameAnnotations": {
+      "_measured": "Observed on the template's example layers.",
+      "_description": "Apple's template carries authoring hints in the LAYER NAME itself, so they survive the export into Icon Composer.",
+      "syntax": "color=\"#RRGGBB\"",
+      "example": "color=\"#4ca6f4\"",
+      "_note": "Name a layer with a color annotation to set its fill on import instead of baking the color into the artwork. Icon Composer's export script reads the name."
     }
   },
   "authoringGuidance": {
     "layerCount": {
-      "min": 2,
+      "slots": 4,
       "typical": 3,
-      "max": 4,
-      "_note": "Three groups is the common shape: background wash, mid element, foreground mark. More layers cost definition at small sizes."
+      "_note": "Apple's template provides four slots. Three filled is the common shape (background wash, mid element, foreground mark); more layers cost definition at small sizes."
     },
     "translucencyByDepth": {
       "_description": "Deeper layers sit further behind the glass and read more translucent. Approximate ladder observed in layered icons.",
@@ -204,13 +255,15 @@
       "Baking the platform mask, an outer shadow, or a background plate into the artwork.",
       "Text in the icon.",
       "Photographic or highly detailed artwork — the glass finish needs flat, confident shapes.",
-      "Relying on the iOS 26 gyroscopic shimmer for character; it no longer moves."
+      "Relying on the iOS 26 gyroscopic shimmer for character; it no longer moves.",
+      "Exporting the BG, Grid, or App Icon Shape guide frames — they are marked 'Do not export'.",
+      "Treating the icon outline as a rounded rectangle. It is a continuous-curvature squircle; the corner curve starts 36.43% in."
     ]
   },
   "webApproximation": {
     "_description": "Values for reproducing the layered-glass icon look in a browser (marketing pages, docs, design previews). Not a spec — the system renders the real thing.",
     "cornerRadiusRatio": 0.2237,
-    "_cornerNote": "Squircle approximation. Prefer an SVG superellipse mask over border-radius when precision matters.",
+    "_cornerNote": "border-radius approximation ONLY. Apple's real shape is a continuous-curvature squircle whose corner curve begins 36.43% along each edge (measured). For accurate corners use an SVG superellipse mask, not border-radius.",
     "layerBlur": {
       "background": 12,
       "middle": 8,
@@ -239,6 +292,11 @@
       "y": 8,
       "hex": "#000000",
       "a": 0.18
+    },
+    "safeAreaRatios": {
+      "large": 0.8008,
+      "medium": 0.5,
+      "small": 0.1992
     }
   },
   "tooling": {

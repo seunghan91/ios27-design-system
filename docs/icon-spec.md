@@ -30,13 +30,44 @@ bottom edges, considerably subtler.
 
 ## Canvas
 
-| Platform | Size | Mask |
-|---|---|---|
-| iOS / iPadOS | 1024 × 1024 | Squircle |
-| watchOS | 1088 × 1088 | Circle |
+*Measured from Apple's official App Icon Template for iOS, iPadOS, macOS and
+watchOS 27 (Figma community file 1645923469870515372) on 2026-07-29.*
+
+One **1024 × 1024** source serves all four platforms — iOS, iPadOS, macOS, and
+watchOS. The system applies the platform mask: squircle for iOS/iPadOS/macOS,
+circle for watchOS.
 
 Design on the full canvas. Do **not** bake the platform mask, an outer shadow, or
-a background plate into the artwork — the system applies them.
+a background plate into the artwork.
+
+### The corner is not a rounded rectangle
+
+Apple's outline is a **continuous-curvature squircle**. Measured on the
+template's `App Icon Shape` vector, the corner curve leaves the straight edge
+**373px from the corner on a 1024px canvas — 36.43%**.
+
+A CSS `border-radius` set to that ratio will *not* match; `border-radius` is a
+circular arc that starts and ends abruptly. For web work:
+
+| Need | Use |
+|---|---|
+| Accurate shape | SVG superellipse mask / path |
+| Quick visual approximation | `border-radius: 22.37%` — close at small sizes, diverges at large ones |
+
+### Safe areas
+
+The template's `Grid > Circles` guide gives three concentric bounds:
+
+| Circle | Diameter | Ratio | Use |
+|---|---|---|---|
+| Large | 820 | 0.8008 | Outer bound for artwork reaching the edge |
+| Medium | 512 | 0.5 | Comfortable bound for a primary mark |
+| Small | 204 | 0.1992 | Optical center — keep the focal element inside |
+
+### Grid
+
+`Grid > Subdivisions` divides the canvas into **8 steps of 128px**, plus both
+diagonals. These are guides — the template marks them **"Do not export."**
 
 ## Appearance modes
 
@@ -53,8 +84,30 @@ one before release.
 
 ## Layer model
 
-An icon is an ordered list of **groups**, composited back to front. Each group
-holds one or more image layers and carries the glass parameters.
+### Template slots
+
+Apple's template ships **four layer frames** — `1 – Layer` through `4 – Layer`,
+with layer 1 backmost — plus three guide frames marked *"Do not export"*:
+`BG`, `Grid`, and `App Icon Shape`. Unused slots can stay empty.
+
+### Layer-name annotations
+
+The template carries authoring hints **in the layer name itself**, so they
+survive the export into Icon Composer:
+
+```
+color="#4ca6f4"
+```
+
+Naming a layer this way sets its fill on import instead of baking the color into
+the artwork — which is what makes a single source render correctly across the
+light, dark, clear, and tinted appearances.
+
+### Groups
+
+Inside Icon Composer an icon is an ordered list of **groups**, composited back to
+front. Each group holds one or more image layers and carries the glass
+parameters.
 
 ### Group parameters
 

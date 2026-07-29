@@ -282,24 +282,34 @@ symbols, templates, or kit files.
   covered by Apple's own license, which permits building mock-ups for Apple
   platforms but not extraction or redistribution. They are not in this repository.
 
-> **Not yet reconciled with Apple's iOS 27 kit.** Apple shipped official iOS 27 /
-> iPadOS 27 design kits for Figma and Sketch on
-> [June 23, 2026](https://developer.apple.com/news/?id=e2lxw9l1) (Figma file
-> [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27),
-> last updated July 24, 2026). Apple describes it as **fully overhauled** — Liquid
-> Glass, layout, sidebar colors, scroll edge effects, plus naming changes to align
-> with code — and shipped it as a **separate file** from the iOS 26 kit because the
-> structural changes would have broken existing designs.
+> **Partially reconciled with Apple's official iOS 27 kit.** Apple shipped iOS 27
+> design kits for Figma and Sketch on
+> [2026-06-23](https://developer.apple.com/news/?id=e2lxw9l1). This repo has been
+> measured against **kit 27.0.2** (Figma
+> [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27))
+> on 2026-07-29 via the Figma REST API:
 >
-> The values in this repository have **not been derived from that kit yet.** They
-> are iOS 26 kit values plus deltas expressing the direction Apple described at
-> WWDC 2026. Treat them as approximations until the reconciliation pass lands —
-> tracked in the roadmap. Apple publishes no numeric values for the Liquid Glass
-> material in any case; on Apple platforms use the SwiftUI `glassEffect` API.
+> | Area | Status |
+> |---|---|
+> | Liquid Glass regular / clear, scroll edge effects, uniform toolbar | **Measured** |
+> | App icon canvas, grid, safe areas, squircle curvature, layer slots | **Measured** |
+> | Colors, typography, spacing, component specs | Still iOS 26 values |
+>
+> Figma's `GLASS` effect does not expose its blur radius through the REST API, so
+> `backdropBlur` remains a web approximation; everything else in `materials.json`
+> is transcribed from the kit. Apple publishes no numeric spec for the material
+> itself — on Apple platforms use the SwiftUI `glassEffect` API.
 
-> **Light/Dark parity is mandatory.** Every token and component ships in all four
-> modes. Single-mode contributions are rejected — see
+> **Light/Dark parity is mandatory.** Every token and component ships in both
+> modes; single-mode contributions are rejected — see
 > [CONTRIBUTING.md](./CONTRIBUTING.md#lightdark-parity-contract).
+>
+> Note that Apple **removed the increased-contrast appearance mode** from the
+> iOS 27 Colors page (kit change log 27.0.0: "limited subcomponent support
+> interfering with light and dark appearance mode switching"). The four-mode
+> contract inherited from iOS 26 therefore no longer matches Apple's own kit for
+> colors. Increased Contrast remains an accessibility setting to honor at
+> runtime — it is simply no longer a separate authoring mode.
 
 ## Roadmap
 

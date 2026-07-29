@@ -144,15 +144,45 @@ because the structural changes would have broken existing designs.
 Sketch UI kit, App Icon Template (Figma, Sketch, Photoshop, Illustrator), and the
 rest are on [Apple Design Resources](https://developer.apple.com/design/resources/).
 
-**Caveat — this repository has not been reconciled against that kit yet.** The
-iOS 27 numbers here are web approximations expressing the direction Apple
-described at WWDC 2026, not variables measured from the kit. Values inherited
-unchanged from iOS 26 remain traceable to the iOS 26 kit. The reconciliation pass
-is open work.
+**Reconciliation status (2026-07-29).** Measured against kit 27.0.2 via the
+Figma REST API:
 
-## Sources
+| Area | Status |
+|---|---|
+| Liquid Glass regular / clear | Measured — fills, drop shadows, inner shadows, corner radii |
+| Scroll edge effects (soft / hard) | Measured |
+| Uniform toolbar, sidebar | Measured |
+| App icon canvas, grid, safe areas, squircle curvature, layer slots, name annotations | Measured from the App Icon Template |
+| Colors, typography, spacing, component specs | **Still iOS 26 values** |
 
-- WWDC 2026 keynote and Platforms State of the Union, June 8, 2026
-- Apple Developer documentation and Icon Composer release notes
-- Contemporaneous reporting: MacRumors (June 10 and June 16, 2026), AppleInsider,
-  9to5Mac, Gadgets360, SiliconANGLE
+Two things the kit cannot give us: Figma's `GLASS` effect hides its blur radius
+from the REST API (so `backdropBlur` stays a web approximation), and the
+transparency slider is a runtime setting with no kit representation.
+
+### What the measurements corrected
+
+Earlier versions of this repo described the iOS 27 material from Apple's WWDC
+wording alone. Several of those descriptions were directionally right but wrong
+in implementation:
+
+| Description | What the kit actually does |
+|---|---|
+| "A darkened edge is drawn around glass elements" | A **light grey ring** — zero-blur drop shadows with +0.5 spread (`#dbdbdb` light, `#a6a6a6` dark) |
+| "Brighter specular highlights" | **Dark inner shadows** at ±40 Y offset with −40 spread on the glass layer |
+| Corner radius 20–24px | **34px** for regular large and medium |
+| Scroll edge hard blur 60 | **6** |
+| Scroll edge soft fade blur 60 | **100** |
+
+The kit also exposes an axis the WWDC coverage did not name: `Liquid Glass -
+Regular - Small` varies by **Active × Prominent**, and the prominent active state
+composites an opaque white backing (94%) with a `#0088ff` tint in `LINEAR_BURN`.
+
+### Apple's own change log
+
+The kit ships a change log page. Beyond the material work, 27.0.0 records:
+increased contrast mode **removed** from Colors; buttons renamed to Glass /
+Glass Prominent with disabled states and three sizes; tab bars renamed "Separate
+Search" to **"Prominent Tab"** and refactored to match the new API; sidebars
+extended edge to edge with tinted symbols; sheets merged into one component with
+three variants; determinate progress indicators changed from 6pt to 4pt.
+

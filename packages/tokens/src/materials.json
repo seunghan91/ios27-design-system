@@ -1,11 +1,12 @@
 {
   "_reference": {
-    "source": "WWDC 2026 keynote + Platforms State of the Union (2026-06-08), Apple Developer documentation, iOS 27 developer beta reporting",
-    "updated": "2026-07-29",
-    "baseline": "iOS 26 material set — github.com/seunghan91/ios26-design-system (Figma iOS & iPadOS 26 Community Kit, file 1527721578857867021)",
+    "source": "MEASURED from Apple's official iOS and iPadOS 27 UI Kit for Figma (community file 1651309003795292092, kit version 27.0.2, 2026-07-16) via the Figma REST API on 2026-07-29. Supplemented by the WWDC 2026 keynote and Platforms State of the Union (2026-06-08).",
+    "kitVersion": "27.0.2",
+    "measured": "2026-07-29",
     "changes": "../../../docs/whats-new-in-ios27.md",
-    "note": "Apple publishes NO numeric values for Liquid Glass — it is a system-rendered, content-adaptive material. Every number below is a web/CSS APPROXIMATION for reproducing the look in a browser. On Apple platforms use the SwiftUI glassEffect API instead (see skills/ios27-design/references/liquid-glass-api.md).",
-    "_pending": "NOT yet reconciled with Apple's official iOS 27 Figma kit (community file 1651309003795292092, released 2026-06-23, updated 2026-07-24). Apple calls that kit fully overhauled for Liquid Glass, layout, sidebar colors, and scroll edge effects, with naming changes to align with code. Values marked _ios27Changes express the direction Apple described at WWDC 2026; re-derive them from the kit."
+    "note": "Values tagged _measured come from the kit's own layers. Apple publishes no numeric spec for the Liquid Glass material itself — the kit approximates it in Figma, and this file transcribes that approximation for the web. On Apple platforms use the SwiftUI glassEffect API.",
+    "_assetPolicy": "Measurements are documented here; Apple's kit file, artwork, and vector data are not redistributed.",
+    "_figmaGlassEffect": "The kit's glass surfaces carry a Figma GLASS effect whose parameters the REST API does not expose. What IS exposed — fills, drop shadows, inner shadows, background blurs, corner radii — is captured below. The CSS reproduction is therefore close but not identical."
   },
   "transparency": {
     "_new": "iOS 27",
@@ -47,7 +48,18 @@
         "note": "Maximum transparency. Verify foreground contrast per surface."
       }
     },
-    "_accessibility": "The slider is a personalization control, not a substitute for accessibility settings. Reduce Transparency and Increase Contrast still apply on top of it and must still be honored."
+    "_accessibility": "Reduce Transparency must win over the slider. Because a preset class sets the variable on the element itself — which beats an inherited :root value — the generated CSS repeats every preset selector inside the prefers-reduced-transparency block at equal specificity but later in source order.",
+    "_derive": {
+      "_description": "The two scale factors are derived from the slider value in CSS so --ios27-glass-transparency is the single source of truth. Linear fit over the preset table below; individual presets land within ~0.05 of their tabulated value.",
+      "opacityScale": {
+        "base": 1.6,
+        "slope": -1.1
+      },
+      "blurScale": {
+        "base": 0.5,
+        "slope": 0.8
+      }
+    }
   },
   "liquidGlass": {
     "_disclaimer": "Numeric values (opacity/blur/frost/depth/splay/shadow/edge/specular) APPROXIMATE the native material for web/CSS rendering. Apple publishes no numeric values for the Liquid Glass material.",
@@ -58,172 +70,188 @@
       "identity": "No glass (conditional disable without layout change), e.g. glassEffect(isEnabled ? .regular : .identity)."
     },
     "_ios27Changes": [
-      "Stronger diffusion of the content behind the material — busy backgrounds resolve to a calmer field, improving foreground legibility.",
-      "A darkened edge is drawn around glass elements for separation from the content beneath.",
-      "Specular highlights are brighter and read as a lit rim rather than a sheen.",
-      "Existing apps inherit these changes on iOS 27 without recompiling."
+      "Kit change log 27.0.0: updated appearance of all liquid glass components; updated soft and hard Scroll Edge Effects; the 'State' property of Liquid Glass - Regular became a boolean named 'Prominent'.",
+      "Existing apps inherit the material changes on iOS 27 without recompiling."
     ],
-    "variables": {
-      "lightAngle": -45,
-      "opacity": 60,
-      "refraction": 100,
-      "dispersion": 0,
-      "diffusion": 135,
-      "shadowBlurBg": 80,
-      "shadowBlurLayer": 40
-    },
-    "edge": {
-      "_new": "iOS 27",
-      "_description": "Darkened outline separating a glass element from the content behind it. Supersedes the hairline border iOS 26 used at small sizes.",
-      "width": 0.5,
-      "light": {
-        "hex": "#000000",
-        "a": 0.12
-      },
-      "dark": {
-        "hex": "#000000",
-        "a": 0.4
-      }
-    },
-    "specular": {
-      "_description": "Rim highlight along the lit edges. Brighter in iOS 27 than in iOS 26.",
-      "light": {
-        "hex": "#ffffff",
-        "a": 0.55
-      },
-      "dark": {
-        "hex": "#ffffff",
-        "a": 0.35
-      },
-      "width": 1,
-      "angle": -45
-    },
     "regular": {
+      "_measured": "Liquid Glass - Regular - Large / Medium / Small in the kit.",
+      "_note": "Large and Medium measured identical in 27.0.2 — same fills, shadows, and 34pt radius. They differ only by usage context.",
       "large": {
-        "frostRadius": 18,
-        "depth": 16,
-        "splay": 6,
+        "cornerRadius": 34,
         "light": {
           "bg": {
-            "hex": "#fafafa",
-            "a": 0.72
+            "hex": "#ffffff",
+            "a": 0.7
+          },
+          "overlay": {
+            "hex": "#bfbfbf",
+            "a": 0.1
           },
           "shadow": {
-            "blur": 40
+            "blur": 48,
+            "offsetY": 8,
+            "hex": "#000000",
+            "a": 0.25
           }
         },
         "dark": {
           "bg": {
-            "hex": "#000000",
-            "a": 0.82
+            "hex": "#1a1a1a",
+            "a": 0.7
           },
-          "tint": {
-            "hex": "#ffffff",
-            "a": 0.06
+          "overlay2": {
+            "hex": "#1a1a1a",
+            "a": 0.9
+          },
+          "overlay3": {
+            "hex": "#1a1a1a",
+            "a": 1.0
           },
           "shadow": {
-            "blur": 40
+            "blur": 48,
+            "offsetY": 8,
+            "hex": "#000000",
+            "a": 0.45
           }
         }
       },
       "medium": {
-        "frostRadius": 15,
-        "depth": 16,
-        "splay": 6,
+        "cornerRadius": 34,
         "light": {
           "bg": {
-            "hex": "#f5f5f5",
-            "a": 0.64
+            "hex": "#ffffff",
+            "a": 0.7
+          },
+          "overlay": {
+            "hex": "#bfbfbf",
+            "a": 0.1
           },
           "shadow": {
-            "blur": 40
+            "blur": 48,
+            "offsetY": 8,
+            "hex": "#000000",
+            "a": 0.25
           }
         },
         "dark": {
           "bg": {
-            "hex": "#000000",
-            "a": 0.64
-          },
-          "tint": {
-            "hex": "#ffffff",
-            "a": 0.06
+            "hex": "#1a1a1a",
+            "a": 0.7
           },
           "shadow": {
-            "blur": 40
+            "blur": 48,
+            "offsetY": 8,
+            "hex": "#000000",
+            "a": 0.45
           }
         }
       },
       "small": {
-        "frostRadius": 9,
-        "depth": 16,
-        "splay": 6,
+        "_size": 48,
+        "cornerRadius": 100,
+        "cornerRadiusActive": 1000,
+        "_states": "Measured axes: Mode x Active x Prominent.",
         "light": {
-          "default": {
-            "bg": {
-              "hex": "#f7f7f7",
-              "a": 1
-            },
-            "shadow": {
-              "blur": 40
-            }
+          "bg": {
+            "hex": "#747480",
+            "a": 0.08
           },
-          "primary": {
-            "bg": "#ffffff",
-            "iconColor": "#0091ff",
-            "shadow": {
-              "blur": 40
-            }
+          "shadow": {
+            "blur": 15,
+            "offsetY": 8,
+            "hex": "#000000",
+            "a": 0.02
           }
         },
         "dark": {
-          "default": {
-            "bg": {
-              "hex": "#000000",
-              "a": 0.64
-            },
-            "tint": {
-              "hex": "#ffffff",
-              "a": 0.06
-            },
-            "shadow": {
-              "blur": 40
-            }
+          "bg": {
+            "hex": "#767680",
+            "a": 0.12
           },
-          "primary": {
-            "bg": "#ffffff",
-            "iconColor": "#0091ff",
-            "shadow": {
-              "blur": 40
-            }
+          "shadow": {
+            "blur": 15,
+            "offsetY": 8,
+            "hex": "#000000",
+            "a": 0.04
+          }
+        },
+        "activeDark": {
+          "bg": {
+            "hex": "#999999",
+            "a": 0.17
+          }
+        },
+        "prominent": {
+          "_measured": true,
+          "_description": "Active + Prominent adds an opaque white backing plus a tint layer composited with LINEAR_BURN.",
+          "backing": {
+            "hex": "#ffffff",
+            "opacity": 0.94
+          },
+          "tint": {
+            "hex": "#0088ff",
+            "blendMode": "LINEAR_BURN"
           }
         }
       }
     },
     "clear": {
-      "_usage": "Clear: only over media-rich/colorful content; add a scrim if legibility is at risk. Numbers are web approximations — Apple publishes no per-mode values.",
+      "_measured": "Liquid Glass - Clear in the kit.",
+      "_usage": "Only over media-rich or colorful content; add a scrim if legibility is at risk.",
+      "cornerRadius": 23,
+      "base": {
+        "hex": "#101010",
+        "a": 1.0
+      },
+      "overlay": {
+        "hex": "#ffffff",
+        "a": 0.04
+      },
+      "shadow": {
+        "blur": 15,
+        "offsetY": 8,
+        "hex": "#000000",
+        "a": 0.02
+      }
+    },
+    "rim": {
+      "_measured": true,
+      "_description": "The outline around a glass surface. Measured as zero-blur DROP_SHADOWs with positive spread — a light grey ring, NOT the dark inset border previously assumed here.",
+      "spread": 0.5,
+      "sideOffset": 1.25,
+      "sideSpread": -0.75,
       "light": {
-        "bg": {
-          "hex": "#ffffff",
-          "a": 0.07
-        },
-        "frostRadius": 7,
-        "shadow": {
-          "blur": 40
-        }
+        "hex": "#dbdbdb"
       },
       "dark": {
-        "bg": {
-          "hex": "#000000",
-          "a": 0.18
-        },
-        "tint": {
-          "hex": "#ffffff",
-          "a": 0.05
-        },
-        "frostRadius": 7,
-        "shadow": {
-          "blur": 40
-        }
+        "hex": "#a6a6a6"
+      },
+      "smallLight": {
+        "hex": "#ebebeb"
+      },
+      "smallDark": {
+        "hex": "#e6e6e6"
+      }
+    },
+    "innerShadow": {
+      "_measured": true,
+      "_description": "Top and bottom inner shadows on the Glass Effect layer. This is what reads as the lit rim on device — implemented as dark inner shadows offset beyond the shape, not as a white highlight.",
+      "blur": 10,
+      "offsetY": 40,
+      "spread": -40,
+      "_note": "Applied twice, at +40 and -40 on Y.",
+      "light": {
+        "hex": "#282828"
+      },
+      "dark": {
+        "hex": "#1a1a1a"
+      },
+      "smallExtra": {
+        "blur": 30,
+        "offsetY": 40,
+        "spread": -40,
+        "hex": "#e6e6e6",
+        "_note": "Small glass adds a third, lighter inner shadow from below."
       }
     }
   },
@@ -254,14 +282,39 @@
     }
   },
   "scrollEdgeEffect": {
-    "_api": "SwiftUI scrollEdgeEffectStyle(_:for:) with ScrollEdgeEffectStyle .soft or .hard and an edge (top/bottom/leading/trailing). Numbers here are web approximations.",
+    "_measured": "Scroll Edge Effect - Soft / Hard component sets in the kit.",
+    "_api": "SwiftUI scrollEdgeEffectStyle(_:for:) with .soft or .hard and an edge.",
     "soft": {
-      "blurRadius": 10,
-      "fadeBlurRadius": 60,
-      "gradientOpacity": 0.9
+      "containerBlur": 10,
+      "layerBlur": 100,
+      "layerOpacity": 0.9,
+      "mask": "linear-gradient",
+      "_note": "Two stacked background blurs: a 10 radius on the container and a 100 radius layer masked by a linear gradient."
     },
     "hard": {
-      "blurRadius": 60
+      "blur": 6,
+      "light": {
+        "bg": {
+          "hex": "#ffffff",
+          "a": 0.85
+        },
+        "border": {
+          "hex": "#000000",
+          "a": 0.05,
+          "width": 1
+        }
+      },
+      "dark": {
+        "bg": {
+          "hex": "#000000",
+          "a": 0.55
+        },
+        "border": {
+          "hex": "#000000",
+          "a": 0.1,
+          "width": 1
+        }
+      }
     },
     "directions": [
       "top",
@@ -276,36 +329,36 @@
     "_trigger": "content scrolled under the top bar",
     "light": {
       "bg": {
-        "hex": "#f7f7f7",
-        "a": 0.88
-      },
-      "blurRadius": 30
+        "hex": "#ffffff",
+        "a": 0.85
+      }
     },
     "dark": {
       "bg": {
         "hex": "#000000",
-        "a": 0.86
-      },
-      "blurRadius": 30
+        "a": 0.55
+      }
     },
     "edge": {
-      "width": 0.5,
+      "width": 1,
       "light": {
         "hex": "#000000",
-        "a": 0.1
+        "a": 0.05
       },
       "dark": {
-        "hex": "#ffffff",
-        "a": 0.12
+        "hex": "#000000",
+        "a": 0.1
       }
     },
     "transition": {
       "duration": 0.25,
       "easing": "cubic-bezier(0.4, 0.0, 0.2, 1.0)"
-    }
+    },
+    "blurRadius": 6,
+    "_measured": "Modelled on the kit's hard Scroll Edge Effect, which is what a standard toolbar shows once content scrolls under it."
   },
   "sidebar": {
-    "_ios27Changes": "Sidebars run edge to edge and restore colored icons; iOS 26 rendered sidebar glyphs monochrome inside an inset panel.",
+    "_ios27Changes": "Kit change log 27.0.0: sidebars extended edge to edge; background material updated; sidebar buttons changed to Liquid Glass style with adjusted spacing; selected state updated; symbols tinted.",
     "edgeToEdge": true,
     "coloredIcons": true,
     "light": {
@@ -322,5 +375,15 @@
       },
       "blurRadius": 40
     }
+  },
+  "webApproximation": {
+    "_description": "Values the kit does not expose. Figma's GLASS effect hides its blur radius from the REST API, so the backdrop-filter radii below are chosen to read like the kit renders. Everything else in this file is measured.",
+    "backdropBlur": {
+      "large": 18,
+      "medium": 15,
+      "small": 9,
+      "clear": 7
+    },
+    "_note": "Tune these per surface; they are the least certain numbers here."
   }
 }

@@ -134,146 +134,214 @@ function generateTypographyCSS(typo) {
 
 function generateMaterialsCSS(mat) {
   let css = `/* iOS 27 Design Tokens — Materials (Liquid Glass) */\n`;
-  css += `/* Auto-generated from tokens/materials.json — do not edit */\n\n`;
+  css += `/* Generated from tokens/materials.json — measured from Apple's iOS 27 UI Kit ${mat._reference?.kitVersion || ''} */\n\n`;
 
   const t = mat.transparency;
-  const radius = { small: '9999px', medium: '20px', large: '24px' };
   const lg = mat.liquidGlass || {};
-  const sizes = pub(lg.regular);
+  // Scales are recomputed inside each utility rather than on :root. A custom
+  // property is substituted where it is DECLARED, so a value computed on :root
+  // would be inherited as a fixed number and a preset class further down the
+  // tree could never change it.
+  const _o = t?._derive?.opacityScale || { base: 1.6, slope: -1.1 };
+  const _b = t?._derive?.blurScale || { base: 0.5, slope: 0.8 };
+  const TVAR = `var(--ios27-glass-transparency, ${t?._range?.default ?? 0.5})`;
+  const OSCALE = `calc(${_o.base} + ${_o.slope} * ${TVAR})`;
+  const BSCALE = `calc(${_b.base} + ${_b.slope} * ${TVAR})`;
+  const wa = mat.webApproximation?.backdropBlur || {};
+  const sizes = [['large', 'la'], ['medium', 'me'], ['small', 'sm']];
 
   // ── iOS 27 transparency slider ──
-  // The system slider has no web equivalent, so it is modelled as two scale
-  // factors that every glass utility multiplies into its opacity and blur.
+  // A runtime system setting with no kit representation, modelled as two scale
+  // factors every glass utility multiplies into its opacity and blur.
   if (t) {
-    css += `/* iOS 27 transparency slider — 0 = fully tinted, 1 = ultra clear */\n`;
-    css += `:root {\n`;
-    css += `  --ios27-glass-transparency: ${t._range?.default ?? 0.5};\n`;
-    css += `  --ios27-glass-opacity-scale: ${t.presets?.default?.opacityScale ?? 1};\n`;
-    css += `  --ios27-glass-blur-scale: ${t.presets?.default?.blurScale ?? 1};\n`;
-    css += `}\n\n`;
-
-    for (const [name, p] of pub(t.presets)) {
-      css += `.ios27-glass-${kebab(name)} {\n`;
-      css += `  --ios27-glass-transparency: ${p.value};\n`;
-      css += `  --ios27-glass-opacity-scale: ${p.opacityScale};\n`;
-      css += `  --ios27-glass-blur-scale: ${p.blurScale};\n`;
-      css += `}\n`;
+    // --ios27-glass-transparency is the single source: the two scale factors
+    // are derived from it, so setting the slider value alone drives everything
+    // and the variable is never dead.
+    const presets = pub(t.presets);
+    css += `/* iOS 27 transparency slider — 0 = fully tinted, 1 = ultra clear */\n:root {\n`;
+    css += `  --ios27-glass-transparency: ${t._range?.default ?? 0.5};\n}\n\n`;
+    for (const [name, p] of presets) {
+      css += `.ios27-glass-${kebab(name)} { --ios27-glass-transparency: ${p.value}; }\n`;
     }
-    css += `\n`;
-
-    // Accessibility settings still win over the personalization slider.
-    css += `@media (prefers-reduced-transparency: reduce) {\n`;
-    css += `  :root {\n`;
-    css += `    --ios27-glass-opacity-scale: ${t.presets?.fullyTinted?.opacityScale ?? 1.6};\n`;
-    css += `    --ios27-glass-blur-scale: ${t.presets?.fullyTinted?.blurScale ?? 0.5};\n`;
-    css += `  }\n`;
-    css += `}\n\n`;
+    // Accessibility must beat the personalization presets. A preset class sets
+    // the variable ON THE ELEMENT, which wins over an inherited :root value —
+    // so every preset selector is repeated here at equal specificity but later
+    // in source order.
+    const presetSelectors = presets.map(([n]) => `.ios27-glass-${kebab(n)}`).join(',\n  ');
+    css += `\n@media (prefers-reduced-transparency: reduce) {\n`;
+    css += `  :root,\n  ${presetSelectors} {\n`;
+    css += `    --ios27-glass-transparency: ${t.presets?.fullyTinted?.value ?? 0};\n  }\n}\n\n`;
   }
 
   // ── Light-mode variables ──
-  // Every mode-dependent value lives in a custom property so dark mode is a
-  // single variable override instead of a duplicated rule per utility class.
   css += `:root {\n`;
-  if (lg.edge) {
-    css += `  --ios27-glass-edge-width: ${lg.edge.width}px;\n`;
-    css += `  --ios27-glass-edge-color: ${rgba(lg.edge.light)};\n`;
+  const rim = lg.rim, ins = lg.innerShadow;
+  if (rim) {
+    css += `  --ios27-glass-rim: ${rgba(rim.light)};\n`;
+    css += `  --ios27-glass-rim-sm: ${rgba(rim.smallLight)};\n`;
+    css += `  --ios27-glass-rim-spread: ${rim.spread}px;\n`;
   }
-  if (lg.specular) {
-    css += `  --ios27-glass-specular-width: ${lg.specular.width}px;\n`;
-    css += `  --ios27-glass-specular-color: ${rgba(lg.specular.light)};\n`;
-  }
-  for (const [size, vals] of sizes) {
-    const k = size.substring(0, 2);
-    const bg = vals.light?.bg ?? vals.light?.default?.bg;
+  if (ins) css += `  --ios27-glass-inner: ${rgba(ins.light)};\n`;
+  for (const [size, k] of sizes) {
+    const v = lg.regular?.[size]; if (!v) continue;
+    const bg = v.light?.bg, sh = v.light?.shadow;
     css += `  --ios27-glass-${k}-rgb: ${rgbTriple(bg)};\n`;
     css += `  --ios27-glass-${k}-alpha: ${alphaOf(bg)};\n`;
-    css += `  --ios27-glass-${k}-tint: transparent;\n`;
+    css += `  --ios27-glass-${k}-overlay: ${v.light?.overlay ? rgba(v.light.overlay) : 'transparent'};\n`;
+    if (sh) css += `  --ios27-glass-${k}-shadow: 0 ${sh.offsetY}px ${sh.blur}px ${rgba(sh)};\n`;
   }
-  if (mat.uniformToolbar) {
-    css += `  --ios27-toolbar-rgb: ${rgbTriple(mat.uniformToolbar.light.bg)};\n`;
-    css += `  --ios27-toolbar-alpha: ${alphaOf(mat.uniformToolbar.light.bg)};\n`;
-    css += `  --ios27-toolbar-edge: ${rgba(mat.uniformToolbar.edge.light)};\n`;
+  if (lg.clear) {
+    css += `  --ios27-glass-clear-base: ${rgba(lg.clear.base)};\n`;
+    css += `  --ios27-glass-clear-overlay: ${rgba(lg.clear.overlay)};\n`;
   }
-  if (mat.sidebar) {
-    css += `  --ios27-sidebar-rgb: ${rgbTriple(mat.sidebar.light.bg)};\n`;
-    css += `  --ios27-sidebar-alpha: ${alphaOf(mat.sidebar.light.bg)};\n`;
+  const ut = mat.uniformToolbar, sb = mat.sidebar, se = mat.scrollEdgeEffect;
+  if (ut) {
+    css += `  --ios27-toolbar-rgb: ${rgbTriple(ut.light.bg)};\n`;
+    css += `  --ios27-toolbar-alpha: ${alphaOf(ut.light.bg)};\n`;
+    css += `  --ios27-toolbar-edge: ${rgba(ut.edge.light)};\n`;
+  }
+  if (sb) {
+    css += `  --ios27-sidebar-rgb: ${rgbTriple(sb.light.bg)};\n`;
+    css += `  --ios27-sidebar-alpha: ${alphaOf(sb.light.bg)};\n`;
+  }
+  if (se?.hard) {
+    css += `  --ios27-scroll-hard-rgb: ${rgbTriple(se.hard.light.bg)};\n`;
+    css += `  --ios27-scroll-hard-alpha: ${alphaOf(se.hard.light.bg)};\n`;
+    css += `  --ios27-scroll-hard-border: ${rgba(se.hard.light.border)};\n`;
   }
   css += `}\n\n`;
 
   // ── Dark-mode overrides ──
   let dark = '';
-  if (lg.edge) css += `  --ios27-glass-edge-color: ${rgba(lg.edge.dark)};\n`;
-  if (lg.specular) css += `  --ios27-glass-specular-color: ${rgba(lg.specular.dark)};\n`;
-  for (const [size, vals] of sizes) {
-    const k = size.substring(0, 2);
-    const bg = vals.dark?.bg ?? vals.dark?.default?.bg;
-    const tint = vals.dark?.tint ?? vals.dark?.default?.tint;
+  if (rim) {
+    dark += `  --ios27-glass-rim: ${rgba(rim.dark)};\n`;
+    dark += `  --ios27-glass-rim-sm: ${rgba(rim.smallDark)};\n`;
+  }
+  if (ins) dark += `  --ios27-glass-inner: ${rgba(ins.dark)};\n`;
+  for (const [size, k] of sizes) {
+    const v = lg.regular?.[size]; if (!v) continue;
+    const bg = v.dark?.bg, sh = v.dark?.shadow;
     dark += `  --ios27-glass-${k}-rgb: ${rgbTriple(bg)};\n`;
     dark += `  --ios27-glass-${k}-alpha: ${alphaOf(bg)};\n`;
-    dark += `  --ios27-glass-${k}-tint: ${tint ? rgba(tint) : 'transparent'};\n`;
+    dark += `  --ios27-glass-${k}-overlay: transparent;\n`;
+    if (sh) dark += `  --ios27-glass-${k}-shadow: 0 ${sh.offsetY}px ${sh.blur}px ${rgba(sh)};\n`;
   }
-  if (mat.uniformToolbar) {
-    dark += `  --ios27-toolbar-rgb: ${rgbTriple(mat.uniformToolbar.dark.bg)};\n`;
-    dark += `  --ios27-toolbar-alpha: ${alphaOf(mat.uniformToolbar.dark.bg)};\n`;
-    dark += `  --ios27-toolbar-edge: ${rgba(mat.uniformToolbar.edge.dark)};\n`;
+  if (ut) {
+    dark += `  --ios27-toolbar-rgb: ${rgbTriple(ut.dark.bg)};\n`;
+    dark += `  --ios27-toolbar-alpha: ${alphaOf(ut.dark.bg)};\n`;
+    dark += `  --ios27-toolbar-edge: ${rgba(ut.edge.dark)};\n`;
   }
-  if (mat.sidebar) {
-    dark += `  --ios27-sidebar-rgb: ${rgbTriple(mat.sidebar.dark.bg)};\n`;
-    dark += `  --ios27-sidebar-alpha: ${alphaOf(mat.sidebar.dark.bg)};\n`;
+  if (sb) {
+    dark += `  --ios27-sidebar-rgb: ${rgbTriple(sb.dark.bg)};\n`;
+    dark += `  --ios27-sidebar-alpha: ${alphaOf(sb.dark.bg)};\n`;
+  }
+  if (se?.hard) {
+    dark += `  --ios27-scroll-hard-rgb: ${rgbTriple(se.hard.dark.bg)};\n`;
+    dark += `  --ios27-scroll-hard-alpha: ${alphaOf(se.hard.dark.bg)};\n`;
+    dark += `  --ios27-scroll-hard-border: ${rgba(se.hard.dark.border)};\n`;
   }
   css += darkBlock(dark);
 
   // ── Liquid Glass utilities ──
-  for (const [size, vals] of sizes) {
-    const k = size.substring(0, 2);
+  // Shadow stack mirrors the kit: outer depth shadow, a light rim ring drawn as
+  // a zero-blur spread shadow, and the two inner shadows on the glass layer.
+  for (const [size, k] of sizes) {
+    const v = lg.regular?.[size]; if (!v) continue;
+    const blur = wa[size] ?? 12;
+    const r = v.cornerRadius;
     css += `.ios27-liquid-glass-${k} {\n`;
-    css += `  backdrop-filter: blur(calc(${vals.frostRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  -webkit-backdrop-filter: blur(calc(${vals.frostRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  background-color: rgba(var(--ios27-glass-${k}-rgb), calc(var(--ios27-glass-${k}-alpha) * var(--ios27-glass-opacity-scale, 1)));\n`;
-    css += `  background-image: linear-gradient(var(--ios27-glass-${k}-tint), var(--ios27-glass-${k}-tint));\n`;
-    css += `  border-radius: ${radius[size] || '20px'};\n`;
-    // Outer depth shadow, the iOS 27 darkened edge, and the lit rim.
+    css += `  backdrop-filter: blur(calc(${blur}px * ${BSCALE}));\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${blur}px * ${BSCALE}));\n`;
+    css += `  background-color: rgba(var(--ios27-glass-${k}-rgb), calc(var(--ios27-glass-${k}-alpha) * ${OSCALE}));\n`;
+    css += `  background-image: linear-gradient(var(--ios27-glass-${k}-overlay), var(--ios27-glass-${k}-overlay));\n`;
+    css += `  border-radius: ${r}px;\n`;
     css += `  box-shadow:\n`;
-    css += `    0 0 ${vals.light?.shadow?.blur || 40}px rgba(0, 0, 0, 0.1),\n`;
-    css += `    inset 0 0 0 var(--ios27-glass-edge-width, 0.5px) var(--ios27-glass-edge-color),\n`;
-    css += `    inset 0 var(--ios27-glass-specular-width, 1px) 0 -0.5px var(--ios27-glass-specular-color);\n`;
+    css += `    var(--ios27-glass-${k}-shadow),\n`;
+    css += `    0 0 0 var(--ios27-glass-rim-spread, 0.5px) ${k === 'sm' ? 'var(--ios27-glass-rim-sm)' : 'var(--ios27-glass-rim)'},\n`;
+    if (ins) {
+      css += `    inset 0 ${ins.offsetY}px ${ins.blur}px ${ins.spread}px var(--ios27-glass-inner),\n`;
+      css += `    inset 0 ${-ins.offsetY}px ${ins.blur}px ${ins.spread}px var(--ios27-glass-inner);\n`;
+    } else {
+      css = css.replace(/,\n$/, ';\n');
+    }
+    css += `}\n\n`;
+  }
+
+  // Active + Prominent: opaque white backing plus a burned-in tint.
+  const pr = lg.regular?.small?.prominent;
+  if (pr) {
+    css += `/* Active + Prominent small glass — white backing plus a LINEAR_BURN tint */\n`;
+    css += `.ios27-liquid-glass-sm.ios27-glass-prominent {\n`;
+    css += `  border-radius: ${lg.regular.small.cornerRadiusActive}px;\n`;
+    css += `  background-color: rgba(${rgbTriple(pr.backing)}, ${pr.backing.opacity});\n`;
+    css += `  background-image: linear-gradient(${rgba(pr.tint)}, ${rgba(pr.tint)});\n`;
+    css += `  background-blend-mode: color-burn;\n`;
+    css += `  --_kitBlendMode: ${pr.blendMode || pr.tint.blendMode};\n`;
+    css += `}\n\n`;
+  }
+
+  if (lg.clear) {
+    css += `.ios27-liquid-glass-clear {\n`;
+    css += `  backdrop-filter: blur(calc(${wa.clear ?? 7}px * ${BSCALE}));\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${wa.clear ?? 7}px * ${BSCALE}));\n`;
+    css += `  background-color: var(--ios27-glass-clear-overlay);\n`;
+    css += `  border-radius: ${lg.clear.cornerRadius}px;\n`;
+    css += `  box-shadow: 0 ${lg.clear.shadow.offsetY}px ${lg.clear.shadow.blur}px ${rgba(lg.clear.shadow)};\n`;
     css += `}\n\n`;
   }
 
   // ── Background materials ──
   for (const [name, vals] of pub(mat.backgroundMaterials)) {
     css += `.ios27-material-${name} {\n`;
-    css += `  backdrop-filter: blur(calc(${vals.blurRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  -webkit-backdrop-filter: blur(calc(${vals.blurRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  background: rgba(255, 255, 255, calc(${vals.bgOpacity} * var(--ios27-glass-opacity-scale, 1)));\n`;
-    css += `}\n\n`;
+    css += `  backdrop-filter: blur(calc(${vals.blurRadius}px * ${BSCALE}));\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${vals.blurRadius}px * ${BSCALE}));\n`;
+    css += `  background: rgba(255, 255, 255, calc(${vals.bgOpacity} * ${OSCALE}));\n}\n\n`;
   }
 
-  // ── Uniform toolbar (new in iOS 27) ──
-  const ut = mat.uniformToolbar;
+  // ── Scroll edge effects ──
+  if (se) {
+    css += `/* Scroll edge effects — measured from the kit */\n`;
+    if (se.soft) {
+      css += `.ios27-scroll-edge-soft {\n`;
+      css += `  backdrop-filter: blur(calc(${se.soft.containerBlur}px * ${BSCALE}));\n`;
+      css += `  -webkit-backdrop-filter: blur(calc(${se.soft.containerBlur}px * ${BSCALE}));\n}\n\n`;
+      css += `.ios27-scroll-edge-soft::before {\n`;
+      css += `  content: "";\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n`;
+      css += `  opacity: ${se.soft.layerOpacity};\n`;
+      css += `  backdrop-filter: blur(calc(${se.soft.layerBlur}px * ${BSCALE}));\n`;
+      css += `  -webkit-backdrop-filter: blur(calc(${se.soft.layerBlur}px * ${BSCALE}));\n`;
+      css += `  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);\n`;
+      css += `  mask-image: linear-gradient(to bottom, #000, transparent);\n}\n\n`;
+    }
+    if (se.hard) {
+      css += `.ios27-scroll-edge-hard {\n`;
+      css += `  backdrop-filter: blur(calc(${se.hard.blur}px * ${BSCALE}));\n`;
+      css += `  -webkit-backdrop-filter: blur(calc(${se.hard.blur}px * ${BSCALE}));\n`;
+      css += `  background: rgba(var(--ios27-scroll-hard-rgb), calc(var(--ios27-scroll-hard-alpha) * ${OSCALE}));\n`;
+      css += `  border-bottom: ${se.hard.light.border.width}px solid var(--ios27-scroll-hard-border);\n}\n\n`;
+    }
+  }
+
+  // ── Uniform toolbar ──
   if (ut) {
     css += `/* iOS 27 uniform toolbar — applied once content scrolls under the top bar */\n`;
     css += `.ios27-toolbar-uniform {\n`;
-    css += `  backdrop-filter: blur(calc(${ut.blurRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  -webkit-backdrop-filter: blur(calc(${ut.blurRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  background: rgba(var(--ios27-toolbar-rgb), calc(var(--ios27-toolbar-alpha) * var(--ios27-glass-opacity-scale, 1)));\n`;
+    css += `  backdrop-filter: blur(calc(${ut.blurRadius}px * ${BSCALE}));\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${ut.blurRadius}px * ${BSCALE}));\n`;
+    css += `  background: rgba(var(--ios27-toolbar-rgb), calc(var(--ios27-toolbar-alpha) * ${OSCALE}));\n`;
     css += `  border-bottom: ${ut.edge.width}px solid var(--ios27-toolbar-edge);\n`;
     css += `  transition: background ${ut.transition.duration}s ${ut.transition.easing},\n`;
-    css += `              backdrop-filter ${ut.transition.duration}s ${ut.transition.easing};\n`;
-    css += `}\n\n`;
+    css += `              backdrop-filter ${ut.transition.duration}s ${ut.transition.easing};\n}\n\n`;
   }
 
-  // ── Sidebar (edge to edge, colored icons in iOS 27) ──
-  const sb = mat.sidebar;
+  // ── Sidebar ──
   if (sb) {
-    css += `/* iOS 27 sidebar — edge to edge, colored icons */\n`;
+    css += `/* iOS 27 sidebar — edge to edge, tinted symbols */\n`;
     css += `.ios27-sidebar {\n`;
-    css += `  backdrop-filter: blur(calc(${sb.light.blurRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  -webkit-backdrop-filter: blur(calc(${sb.light.blurRadius}px * var(--ios27-glass-blur-scale, 1)));\n`;
-    css += `  background: rgba(var(--ios27-sidebar-rgb), calc(var(--ios27-sidebar-alpha) * var(--ios27-glass-opacity-scale, 1)));\n`;
-    css += `  padding-inline: 0;\n`;
-    css += `  border-radius: 0;\n`;
-    css += `}\n\n`;
+    css += `  backdrop-filter: blur(calc(${sb.light.blurRadius}px * ${BSCALE}));\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${sb.light.blurRadius}px * ${BSCALE}));\n`;
+    css += `  background: rgba(var(--ios27-sidebar-rgb), calc(var(--ios27-sidebar-alpha) * ${OSCALE}));\n`;
+    css += `  padding-inline: 0;\n  border-radius: 0;\n}\n\n`;
   }
 
   return css;
@@ -319,8 +387,15 @@ function generateIconsCSS(ic) {
   css += `}\n\n`;
 
   // Layer depth helpers — deeper layers blur and fade more.
+  // Layers stack on top of each other inside .ios27-app-icon, back to front.
+  css += `.ios27-app-icon > [class*="ios27-app-icon__layer"] {\n`;
+  css += `  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n`;
+  css += `  display: flex;\n  align-items: center;\n  justify-content: center;\n`;
+  css += `}\n\n`;
+  const order = { background: 1, middle: 2, foreground: 3 };
   for (const [depth] of pub(tl)) {
     css += `.ios27-app-icon__layer--${depth} {\n`;
+    css += `  z-index: ${order[depth] ?? 1};\n`;
     css += `  filter: blur(var(--ios27-icon-blur-${blurVar(depth)}));\n`;
     css += `  opacity: var(--ios27-icon-opacity-${depth});\n`;
     css += `}\n`;

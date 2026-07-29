@@ -269,21 +269,29 @@ Apple의 에셋·심볼·템플릿·킷 파일을 재배포하지 않는다.
   라이선스를 따른다. Apple 플랫폼용 목업 제작은 허용하지만 추출·재배포는 허용하지 않는다.
   이 레포에 포함하지 않았다.
 
-> **아직 Apple iOS 27 킷과 대조하지 않았다.** Apple은
-> [2026-06-23](https://developer.apple.com/news/?id=e2lxw9l1)에 iOS 27 / iPadOS 27
-> Figma·Sketch 공식 디자인 킷을 배포했다(Figma 파일
-> [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27),
-> 최종 갱신 2026-07-24). Apple 설명으로는 **전면 개편**이다 — Liquid Glass, 레이아웃,
-> 사이드바 컬러, scroll edge effect, 그리고 코드와 맞추기 위한 네이밍 변경. 구조 변경 폭이
-> 커서 기존 26 라이브러리를 갱신하지 않고 **별도 파일**로 냈다.
+> **Apple 공식 iOS 27 킷과 부분 대조를 마쳤다.** Apple은
+> [2026-06-23](https://developer.apple.com/news/?id=e2lxw9l1)에 iOS 27 Figma·Sketch
+> 디자인 킷을 냈고, 이 레포는 2026-07-29에 Figma REST API로 **킷 27.0.2**(Figma
+> [1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27))와
+> 대조했다.
 >
-> 이 레포의 값은 **아직 그 킷에서 도출한 것이 아니다.** iOS 26 킷 값에 WWDC 2026 발표
-> 방향을 반영한 델타를 얹은 상태다. 대조 작업이 끝나기 전까지는 근사치로 다룬다 — 로드맵에
-> 추적한다. Liquid Glass 재질은 어차피 Apple이 수치를 공개하지 않으므로, Apple 플랫폼에서는
-> SwiftUI `glassEffect` API를 쓴다.
+> | 영역 | 상태 |
+> |---|---|
+> | Liquid Glass regular·clear, scroll edge effect, 유니폼 툴바 | **실측 반영** |
+> | 앱 아이콘 캔버스·그리드·안전영역·squircle 곡률·레이어 슬롯 | **실측 반영** |
+> | 컬러, 타이포, spacing, 컴포넌트 명세 | 아직 iOS 26 값 |
+>
+> Figma의 `GLASS` 이펙트는 blur 반경을 REST API로 노출하지 않아 `backdropBlur`만
+> 웹 근사로 남았고, `materials.json`의 나머지는 킷에서 옮긴 값이다. 재질 자체의 수치는
+> Apple이 공개하지 않으므로 Apple 플랫폼에서는 SwiftUI `glassEffect` API를 쓴다.
 
-> **라이트/다크 패리티는 의무다.** 모든 토큰과 컴포넌트는 4모드를 전부 갖춰 배포한다.
+> **라이트/다크 패리티는 의무다.** 모든 토큰과 컴포넌트는 두 모드를 갖춰 배포하고,
 > 단일 모드 기여는 반려한다 — [CONTRIBUTING.md](./CONTRIBUTING.md#lightdark-parity-contract) 참조.
+>
+> 다만 Apple은 iOS 27 킷의 Colors 페이지에서 **increased contrast 모드를 제거했다**
+> (킷 변경로그 27.0.0: 하위 컴포넌트 지원이 제한적이라 라이트/다크 전환을 방해함).
+> iOS 26에서 물려받은 4모드 계약은 컬러에 한해 Apple 킷과 더는 일치하지 않는다.
+> Increased Contrast는 런타임에 존중할 접근성 설정으로 남고, 별도 저작 모드가 아닐 뿐이다.
 
 ## 로드맵
 

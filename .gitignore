@@ -18,3 +18,5 @@ packages/demo/*.pdf
 Icon Composer Demo Project/
 Apple Design Resources License.rtf
 **/App Icon Template*
+*.fig
+*.sketch
