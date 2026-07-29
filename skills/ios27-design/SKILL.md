@@ -21,8 +21,14 @@ description: |
 
 Build iOS 27 Liquid Glass interfaces on web and cross-platform.
 Values inherited from the [iOS & iPadOS 26 Figma Community Kit](https://www.figma.com/community/file/1527721578857867021);
-iOS 27 deltas from WWDC 2026 (2026-06-08). Apple has not shipped an iOS 27 kit —
-iOS 27 numbers are web approximations, not measured variables.
+iOS 27 deltas from WWDC 2026 (2026-06-08).
+
+⚠️ Apple **did** ship an official iOS 27 kit — [Figma file 1651309003795292092](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)
+(2026-06-23, updated 2026-07-24), described as fully overhauled for Liquid Glass,
+layout, sidebar colors, and scroll edge effects, with naming changes to align with
+code. **This skill has not been reconciled against it.** Treat the iOS 27 numbers
+below as web approximations of the described direction, and prefer the official
+kit when exact values matter.
 
 ## What iOS 27 changed (read this first)
 
