@@ -387,3 +387,199 @@
     transparent 100%
   );
 }
+
+
+/* ══════════════════════════════════════════════════════════
+   iOS 27 layer — transparency slider, darkened edge, brighter
+   specular, uniform toolbar, edge-to-edge sidebar.
+   Generated from @ios27_design_system/tokens (materials.json).
+   Canonical prefix --ios27-*; the rules above keep the legacy names.
+   ══════════════════════════════════════════════════════════ */
+
+/* iOS 27 Design Tokens — Materials (Liquid Glass) */
+/* Auto-generated from tokens/materials.json — do not edit */
+
+/* iOS 27 transparency slider — 0 = fully tinted, 1 = ultra clear */
+:root {
+  --ios27-glass-transparency: 0.5;
+  --ios27-glass-opacity-scale: 1;
+  --ios27-glass-blur-scale: 1;
+}
+
+.ios27-glass-fully-tinted {
+  --ios27-glass-transparency: 0;
+  --ios27-glass-opacity-scale: 1.6;
+  --ios27-glass-blur-scale: 0.5;
+}
+.ios27-glass-tinted {
+  --ios27-glass-transparency: 0.25;
+  --ios27-glass-opacity-scale: 1.3;
+  --ios27-glass-blur-scale: 0.75;
+}
+.ios27-glass-default {
+  --ios27-glass-transparency: 0.5;
+  --ios27-glass-opacity-scale: 1;
+  --ios27-glass-blur-scale: 1;
+}
+.ios27-glass-clear {
+  --ios27-glass-transparency: 0.75;
+  --ios27-glass-opacity-scale: 0.75;
+  --ios27-glass-blur-scale: 1.15;
+}
+.ios27-glass-ultra-clear {
+  --ios27-glass-transparency: 1;
+  --ios27-glass-opacity-scale: 0.5;
+  --ios27-glass-blur-scale: 1.3;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --ios27-glass-opacity-scale: 1.6;
+    --ios27-glass-blur-scale: 0.5;
+  }
+}
+
+:root {
+  --ios27-glass-edge-width: 0.5px;
+  --ios27-glass-edge-color: rgba(0, 0, 0, 0.12);
+  --ios27-glass-specular-width: 1px;
+  --ios27-glass-specular-color: rgba(255, 255, 255, 0.55);
+  --ios27-glass-la-rgb: 250, 250, 250;
+  --ios27-glass-la-alpha: 0.72;
+  --ios27-glass-la-tint: transparent;
+  --ios27-glass-me-rgb: 245, 245, 245;
+  --ios27-glass-me-alpha: 0.64;
+  --ios27-glass-me-tint: transparent;
+  --ios27-glass-sm-rgb: 247, 247, 247;
+  --ios27-glass-sm-alpha: 1;
+  --ios27-glass-sm-tint: transparent;
+  --ios27-toolbar-rgb: 247, 247, 247;
+  --ios27-toolbar-alpha: 0.88;
+  --ios27-toolbar-edge: rgba(0, 0, 0, 0.1);
+  --ios27-sidebar-rgb: 247, 247, 247;
+  --ios27-sidebar-alpha: 0.8;
+}
+
+  --ios27-glass-edge-color: rgba(0, 0, 0, 0.4);
+  --ios27-glass-specular-color: rgba(255, 255, 255, 0.35);
+:root[data-theme="dark"] {
+  --ios27-glass-la-rgb: 0, 0, 0;
+  --ios27-glass-la-alpha: 0.82;
+  --ios27-glass-la-tint: rgba(255, 255, 255, 0.06);
+  --ios27-glass-me-rgb: 0, 0, 0;
+  --ios27-glass-me-alpha: 0.64;
+  --ios27-glass-me-tint: rgba(255, 255, 255, 0.06);
+  --ios27-glass-sm-rgb: 0, 0, 0;
+  --ios27-glass-sm-alpha: 0.64;
+  --ios27-glass-sm-tint: rgba(255, 255, 255, 0.06);
+  --ios27-toolbar-rgb: 0, 0, 0;
+  --ios27-toolbar-alpha: 0.86;
+  --ios27-toolbar-edge: rgba(255, 255, 255, 0.12);
+  --ios27-sidebar-rgb: 0, 0, 0;
+  --ios27-sidebar-alpha: 0.8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ios27-glass-la-rgb: 0, 0, 0;
+    --ios27-glass-la-alpha: 0.82;
+    --ios27-glass-la-tint: rgba(255, 255, 255, 0.06);
+    --ios27-glass-me-rgb: 0, 0, 0;
+    --ios27-glass-me-alpha: 0.64;
+    --ios27-glass-me-tint: rgba(255, 255, 255, 0.06);
+    --ios27-glass-sm-rgb: 0, 0, 0;
+    --ios27-glass-sm-alpha: 0.64;
+    --ios27-glass-sm-tint: rgba(255, 255, 255, 0.06);
+    --ios27-toolbar-rgb: 0, 0, 0;
+    --ios27-toolbar-alpha: 0.86;
+    --ios27-toolbar-edge: rgba(255, 255, 255, 0.12);
+    --ios27-sidebar-rgb: 0, 0, 0;
+    --ios27-sidebar-alpha: 0.8;
+  }
+}
+
+.ios27-liquid-glass-la {
+  backdrop-filter: blur(calc(18px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(18px * var(--ios27-glass-blur-scale, 1)));
+  background-color: rgba(var(--ios27-glass-la-rgb), calc(var(--ios27-glass-la-alpha) * var(--ios27-glass-opacity-scale, 1)));
+  background-image: linear-gradient(var(--ios27-glass-la-tint), var(--ios27-glass-la-tint));
+  border-radius: 24px;
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 var(--ios27-glass-edge-width, 0.5px) var(--ios27-glass-edge-color),
+    inset 0 var(--ios27-glass-specular-width, 1px) 0 -0.5px var(--ios27-glass-specular-color);
+}
+
+.ios27-liquid-glass-me {
+  backdrop-filter: blur(calc(15px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(15px * var(--ios27-glass-blur-scale, 1)));
+  background-color: rgba(var(--ios27-glass-me-rgb), calc(var(--ios27-glass-me-alpha) * var(--ios27-glass-opacity-scale, 1)));
+  background-image: linear-gradient(var(--ios27-glass-me-tint), var(--ios27-glass-me-tint));
+  border-radius: 20px;
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 var(--ios27-glass-edge-width, 0.5px) var(--ios27-glass-edge-color),
+    inset 0 var(--ios27-glass-specular-width, 1px) 0 -0.5px var(--ios27-glass-specular-color);
+}
+
+.ios27-liquid-glass-sm {
+  backdrop-filter: blur(calc(9px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(9px * var(--ios27-glass-blur-scale, 1)));
+  background-color: rgba(var(--ios27-glass-sm-rgb), calc(var(--ios27-glass-sm-alpha) * var(--ios27-glass-opacity-scale, 1)));
+  background-image: linear-gradient(var(--ios27-glass-sm-tint), var(--ios27-glass-sm-tint));
+  border-radius: 9999px;
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 var(--ios27-glass-edge-width, 0.5px) var(--ios27-glass-edge-color),
+    inset 0 var(--ios27-glass-specular-width, 1px) 0 -0.5px var(--ios27-glass-specular-color);
+}
+
+.ios27-material-chrome {
+  backdrop-filter: blur(calc(50px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(50px * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(255, 255, 255, calc(0.75 * var(--ios27-glass-opacity-scale, 1)));
+}
+
+.ios27-material-thick {
+  backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(255, 255, 255, calc(0.84 * var(--ios27-glass-opacity-scale, 1)));
+}
+
+.ios27-material-regular {
+  backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(255, 255, 255, calc(0.6 * var(--ios27-glass-opacity-scale, 1)));
+}
+
+.ios27-material-thin {
+  backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(255, 255, 255, calc(0.4 * var(--ios27-glass-opacity-scale, 1)));
+}
+
+.ios27-material-ultrathin {
+  backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(100px * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(255, 255, 255, calc(0.03 * var(--ios27-glass-opacity-scale, 1)));
+}
+
+/* iOS 27 uniform toolbar — applied once content scrolls under the top bar */
+.ios27-toolbar-uniform {
+  backdrop-filter: blur(calc(undefinedpx * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(undefinedpx * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(var(--ios27-toolbar-rgb), calc(var(--ios27-toolbar-alpha) * var(--ios27-glass-opacity-scale, 1)));
+  border-bottom: 0.5px solid var(--ios27-toolbar-edge);
+  transition: background 0.25s cubic-bezier(0.4, 0.0, 0.2, 1.0),
+              backdrop-filter 0.25s cubic-bezier(0.4, 0.0, 0.2, 1.0);
+}
+
+/* iOS 27 sidebar — edge to edge, colored icons */
+.ios27-sidebar {
+  backdrop-filter: blur(calc(40px * var(--ios27-glass-blur-scale, 1)));
+  -webkit-backdrop-filter: blur(calc(40px * var(--ios27-glass-blur-scale, 1)));
+  background: rgba(var(--ios27-sidebar-rgb), calc(var(--ios27-sidebar-alpha) * var(--ios27-glass-opacity-scale, 1)));
+  padding-inline: 0;
+  border-radius: 0;
+}
+
