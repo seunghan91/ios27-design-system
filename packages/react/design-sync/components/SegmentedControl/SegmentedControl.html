@@ -1,0 +1,52 @@
+<!-- @dsCard group="Navigation" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">3 Segments — middle active</span>
+      <div class="ds-row">
+        <div role="tablist" class="ios27-segmented">
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-segmented-item text-subheadline">Day</button>
+          <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-segmented-item text-subheadline is-active">Week</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-segmented-item text-subheadline">Month</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">2 Segments — first active</span>
+      <div class="ds-row">
+        <div role="tablist" class="ios27-segmented">
+          <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-segmented-item text-subheadline is-active">On</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-segmented-item text-subheadline">Off</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">On a grouped surface</span>
+      <div class="ds-row">
+        <div class="ds-surface">
+          <div role="tablist" class="ios27-segmented">
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-segmented-item text-subheadline">Day</button>
+            <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-segmented-item text-subheadline is-active">Week</button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-segmented-item text-subheadline">Month</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

@@ -1,0 +1,121 @@
+{
+  "_reference": {
+    "source": "WWDC 2026 (2026-06-08) announcements, Apple Icon Composer documentation, iOS 27 developer beta reporting, Icon Composer project-format observation",
+    "updated": "2026-07-29",
+    "new": "iOS 27",
+    "note": "This file documents the app-icon MODEL — layer structure, appearance modes, and the parameters Icon Composer exposes — so tooling can reason about it. It does not reproduce Apple artwork, templates, or design resources. Numeric values are web/CSS approximations unless marked otherwise.",
+    "assets": "Apple's icon templates (Photoshop/Illustrator) and the Icon Composer demo project ship under the Apple Design Resources license and are NOT redistributed here. Download them from developer.apple.com/design/resources."
+  },
+
+  "_ios27Changes": [
+    "Icons are built from multiple distinct Liquid Glass layers baked into the artwork, replacing the single thick glass overlay iOS 26 applied uniformly on top.",
+    "Refraction is applied selectively per layer group rather than globally, which yields sharper edges and more defined separation between layers.",
+    "Artwork reads with higher contrast and more detail; the glass acts as a finish rather than a dominant overlay.",
+    "The gyroscopic specular shimmer from iOS 26 is gone in the first iOS 27 developer beta. Edge highlights remain at the top and bottom, no longer tracking device motion, and are considerably subtler.",
+    "Icon Composer gained multi-layer Liquid Glass authoring, annotations for refraction and content effects, and an interactive preview of how an icon renders on earlier OS releases."
+  ],
+
+  "canvas": {
+    "ios": { "size": 1024, "unit": "px", "scale": "1x" },
+    "watchos": { "size": 1088, "unit": "px", "scale": "1x" },
+    "shape": {
+      "ios": "squircle",
+      "ipados": "squircle",
+      "watchos": "circle"
+    },
+    "_note": "Design on the full canvas; the system applies the platform mask. Do not bake the mask, a shadow, or a background rectangle into the artwork."
+  },
+
+  "appearances": {
+    "_description": "One layered source produces every appearance. Authoring a mode explicitly overrides the automatic derivation for that mode only.",
+    "modes": ["default", "dark", "clear-light", "clear-dark", "tinted-light", "tinted-dark"],
+    "authoringKeys": ["(base)", "dark", "clear", "tinted"],
+    "_parity": "All appearances ship together. A single-mode icon is incomplete — verify each one before release."
+  },
+
+  "layerModel": {
+    "_description": "Icon Composer represents an icon as an ordered list of groups; each group holds one or more image layers and carries the glass parameters. Groups are composited back to front.",
+    "group": {
+      "blend-mode": { "type": "string", "default": "normal", "perAppearance": true },
+      "blur-material": { "type": "string|null", "description": "Optional material applied behind the group." },
+      "lighting": { "type": "string", "values": ["individual", "combined"], "description": "individual lights each layer separately; combined lights the group as one body." },
+      "opacity": { "type": "number", "range": [0, 1], "perAppearance": true },
+      "specular": { "type": "boolean", "description": "Draws the rim highlight. Typically enabled on the topmost group only." },
+      "refractivity": {
+        "enabled": { "type": "boolean" },
+        "depth": { "type": "number", "range": [0, 1], "description": "How far the layer appears to sit below the glass surface." },
+        "strength": { "type": "number", "range": [-1, 1], "description": "Refraction intensity. Negative values invert the bend direction." }
+      },
+      "translucency": {
+        "enabled": { "type": "boolean" },
+        "value": { "type": "number", "range": [0, 1] },
+        "perAppearance": true
+      },
+      "shadow": {
+        "kind": { "type": "string", "values": ["layer-color", "neutral", "none"], "description": "layer-color tints the shadow with the layer's own color; neutral uses gray." },
+        "opacity": { "type": "number", "range": [0, 1] },
+        "perAppearance": true
+      }
+    },
+    "layer": {
+      "image-name": { "type": "string", "description": "SVG preferred; PNG accepted." },
+      "name": { "type": "string" },
+      "fill": { "type": "string|object", "values": ["automatic", "none", "{solid: <color>}"], "perAppearance": true },
+      "opacity": { "type": "number", "range": [0, 1], "perAppearance": true },
+      "blend-mode": { "type": "string", "perAppearance": true }
+    },
+    "_perAppearanceMechanism": "Any key marked perAppearance can be specialized: the base value applies everywhere, and an appearance-tagged entry overrides it for that mode only.",
+    "colorNotation": {
+      "srgb": "srgb:<r>,<g>,<b>,<a> with components in 0–1",
+      "gray": "gray:<white>,<a> with components in 0–1"
+    },
+    "supportedPlatforms": {
+      "squares": "Shared across iOS/iPadOS/macOS unless specialized.",
+      "circles": "watchOS; opt in per icon."
+    }
+  },
+
+  "authoringGuidance": {
+    "layerCount": { "min": 2, "typical": 3, "max": 4, "_note": "Three groups is the common shape: background wash, mid element, foreground mark. More layers cost definition at small sizes." },
+    "translucencyByDepth": {
+      "_description": "Deeper layers sit further behind the glass and read more translucent. Approximate ladder observed in layered icons.",
+      "foreground": { "light": 0.3, "dark": 0.3 },
+      "middle": { "light": 0.4, "dark": 0.4 },
+      "background": { "light": 0.7, "dark": 0.4 }
+    },
+    "refractionUse": "Apply refraction to the layers meant to sit under the glass, not to the topmost mark — refracting the primary mark is what made iOS 26 icons read as blurry.",
+    "shadowUse": "layer-color shadows in light appearance keep colored artwork from going muddy; neutral shadows suit dark and tinted appearances.",
+    "avoid": [
+      "Baking the platform mask, an outer shadow, or a background plate into the artwork.",
+      "Text in the icon.",
+      "Photographic or highly detailed artwork — the glass finish needs flat, confident shapes.",
+      "Relying on the iOS 26 gyroscopic shimmer for character; it no longer moves."
+    ]
+  },
+
+  "webApproximation": {
+    "_description": "Values for reproducing the layered-glass icon look in a browser (marketing pages, docs, design previews). Not a spec — the system renders the real thing.",
+    "cornerRadiusRatio": 0.2237,
+    "_cornerNote": "Squircle approximation. Prefer an SVG superellipse mask over border-radius when precision matters.",
+    "layerBlur": { "background": 12, "middle": 8, "foreground": 0 },
+    "edgeHighlight": {
+      "top": { "hex": "#ffffff", "a": 0.5, "width": 1.5 },
+      "bottom": { "hex": "#ffffff", "a": 0.28, "width": 1 },
+      "_note": "iOS 27 keeps highlights at the top and bottom edges only, and they no longer respond to device motion."
+    },
+    "edgeDarkening": { "hex": "#000000", "a": 0.14, "width": 0.5 },
+    "dropShadow": { "blur": 24, "y": 8, "hex": "#000000", "a": 0.18 }
+  },
+
+  "tooling": {
+    "iconComposer": {
+      "role": "Apple's app icon authoring tool. Imports layered SVG/PNG, composes Liquid Glass layers, previews every appearance, exports for all platforms.",
+      "download": "https://developer.apple.com/design/resources/"
+    },
+    "illustratorExport": {
+      "role": "Apple ships an Illustrator script that exports each layer of a layered document to a uniform artboard size, ready for Icon Composer import.",
+      "install": "/Applications/Adobe Illustrator <version>/Presets/<locale>/Scripts",
+      "formats": ["svg", "png"]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<!-- @dsCard group="Forms" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <!-- Idle: search glyph + placeholder -->
+    <div class="ds-group">
+      <span class="ds-label">Idle</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1;min-width:280px">
+          <div role="search" class="ios27-searchbar">
+            <div class="ios27-searchbar-field">
+              <span class="ios27-icon ios27-searchbar-icon text-tertiary" aria-hidden="true"
+                    style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:16px;height:16px">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" />
+                  <line x1="10.8" y1="10.8" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input type="search" class="ios27-searchbar-input text-body" placeholder="Search" value="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focused: is-focused, with value + visible Cancel button -->
+    <div class="ds-group">
+      <span class="ds-label">Focused</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1;min-width:280px">
+          <div role="search" class="ios27-searchbar is-focused">
+            <div class="ios27-searchbar-field">
+              <span class="ios27-icon ios27-searchbar-icon text-tertiary" aria-hidden="true"
+                    style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:16px;height:16px">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5" />
+                  <line x1="10.8" y1="10.8" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input type="search" class="ios27-searchbar-input text-body" placeholder="Search" value="Cupertino" />
+            </div>
+            <button type="button" class="ios27-searchbar-cancel text-body">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

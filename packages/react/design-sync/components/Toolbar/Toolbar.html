@@ -1,0 +1,57 @@
+<!-- @dsCard group="Navigation" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Standard Bar</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <header class="ios27-toolbar liquid-glass-large">
+            <div class="ios27-toolbar-bar">
+              <div class="ios27-toolbar-leading">
+                <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Back</button>
+              </div>
+              <div class="ios27-toolbar-title text-headline">Library</div>
+              <div class="ios27-toolbar-trailing">
+                <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Edit</button>
+              </div>
+            </div>
+          </header>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Large Title</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <header class="ios27-toolbar liquid-glass-large">
+            <div class="ios27-toolbar-bar">
+              <div class="ios27-toolbar-leading">
+                <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Back</button>
+              </div>
+              <div class="ios27-toolbar-title text-headline">Library</div>
+              <div class="ios27-toolbar-trailing">
+                <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Edit</button>
+              </div>
+            </div>
+            <div class="ios27-toolbar-large-title text-large-title emphasized">Library</div>
+          </header>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

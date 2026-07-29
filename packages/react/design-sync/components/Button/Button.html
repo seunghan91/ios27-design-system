@@ -1,0 +1,45 @@
+<!-- @dsCard group="Actions" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Variants</span>
+      <div class="ds-row">
+        <button type="button" class="ios27-btn ios27-btn--filled ios27-btn--medium">Filled</button>
+        <button type="button" class="ios27-btn ios27-btn--gray ios27-btn--medium">Gray</button>
+        <button type="button" class="ios27-btn ios27-btn--tinted ios27-btn--medium">Tinted</button>
+        <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Plain</button>
+        <button type="button" class="ios27-btn ios27-btn--liquid-glass ios27-btn--medium">Liquid Glass</button>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Sizes</span>
+      <div class="ds-row">
+        <button type="button" class="ios27-btn ios27-btn--filled ios27-btn--small">Small</button>
+        <button type="button" class="ios27-btn ios27-btn--filled ios27-btn--medium">Medium</button>
+        <button type="button" class="ios27-btn ios27-btn--filled ios27-btn--large">Large</button>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Disabled</span>
+      <div class="ds-row">
+        <button type="button" class="ios27-btn ios27-btn--filled ios27-btn--medium" disabled>Disabled</button>
+      </div>
+    </div>
+
+  </div>
+</body></html>

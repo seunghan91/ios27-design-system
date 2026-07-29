@@ -1,0 +1,49 @@
+<!-- @dsCard group="Lists & Layout" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Grouped section</span>
+      <div class="ds-surface" style="padding:0;display:block">
+        <!-- Row 1: leading icon + label + trailing value + disclosure chevron -->
+        <div class="ios27-list-row has-separator ios27-list-row--interactive" role="button" tabindex="0">
+          <div class="ios27-list-row-leading">
+            <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/>
+              </svg>
+            </span>
+          </div>
+          <div class="ios27-list-row-content text-body">Notifications</div>
+          <div class="ios27-list-row-trailing text-body text-secondary">On</div>
+          <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+        </div>
+
+        <!-- Row 2: plain label + trailing value -->
+        <div class="ios27-list-row has-separator">
+          <div class="ios27-list-row-content text-body">Version</div>
+          <div class="ios27-list-row-trailing text-body text-secondary">26.0.1</div>
+        </div>
+
+        <!-- Row 3: last row, separator off -->
+        <div class="ios27-list-row ios27-list-row--interactive" role="button" tabindex="0">
+          <div class="ios27-list-row-content text-body">About</div>
+          <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

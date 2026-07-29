@@ -1,0 +1,24 @@
+{
+  "name": "@ios27_design_system/metadata",
+  "version": "1.0.0",
+  "description": "iOS 27 design system specs — 36 component specs, 5 templates, 5 sections, 48 page recipes",
+  "type": "module",
+  "exports": {
+    "./components/*": "./components/specs/*.md",
+    "./templates/*": "./templates/*.md",
+    "./sections/*": "./sections/*.md",
+    "./pages/iphone/*": "./pages/iphone-examples/*.md",
+    "./pages/ipad/*": "./pages/ipad-examples/*.md",
+    "./package.json": "./package.json"
+  },
+  "files": ["components", "templates", "sections", "pages"],
+  "keywords": ["ios27", "design-system", "component-specs", "figma", "liquid-glass", "apple"],
+  "author": "Dcode Labs <support@1pass.dev>",
+  "license": "MIT",
+  "homepage": "https://github.com/seunghan91/ios27-design-system/tree/main/packages/metadata",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seunghan91/ios27-design-system.git",
+    "directory": "packages/metadata"
+  }
+}

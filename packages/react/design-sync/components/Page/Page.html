@@ -1,0 +1,175 @@
+<!-- @dsCard group="Lists & Layout" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+
+  /* ---- Phone frame: scales the full-height Page into the card ---- */
+  .ds-phone{
+    width:300px;height:540px;
+    border-radius:42px;
+    border:1px solid rgba(0,0,0,.12);
+    box-shadow:0 8px 30px rgba(0,0,0,.18), inset 0 0 0 8px #1c1c1e, inset 0 0 0 9px rgba(255,255,255,.06);
+    overflow:hidden;
+    background:var(--bg-grouped-primary,#f2f2f7);
+    position:relative;
+  }
+  /* Constrain the otherwise 100vh Page to fit inside the frame */
+  .ds-phone .ios27-page{height:100%;border-radius:34px;overflow:hidden}
+  /* Give the floating bars some breathing room inside the frame */
+  .ds-phone .ios27-page-toolbar{padding:6px 10px 0}
+  .ds-phone .ios27-page-content{padding:8px 12px 12px}
+  .ds-phone .ios27-page-tabbar{display:flex;justify-content:center;padding:0 0 14px}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <!-- Full Page screen — scaled inside a phone-like frame -->
+    <div class="ds-group">
+      <span class="ds-label">Page · Toolbar + Content + TabBar</span>
+      <div class="ds-row">
+        <div class="ds-phone">
+          <!-- Page: ios27-page > header.ios27-page-toolbar + main.ios27-page-content + footer.ios27-page-tabbar -->
+          <div class="ios27-page">
+
+            <!-- toolbar slot: real Toolbar markup (liquid-glass-large), largeTitle -->
+            <header class="ios27-page-toolbar">
+              <header class="ios27-toolbar liquid-glass-large">
+                <div class="ios27-toolbar-bar">
+                  <div class="ios27-toolbar-leading">
+                    <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Back</button>
+                  </div>
+                  <div class="ios27-toolbar-title text-headline">Settings</div>
+                  <div class="ios27-toolbar-trailing">
+                    <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Edit</button>
+                  </div>
+                </div>
+                <div class="ios27-toolbar-large-title text-large-title emphasized">Settings</div>
+              </header>
+            </header>
+
+            <!-- content slot: scrollable main with a ListSection -->
+            <main class="ios27-page-content">
+              <section class="ios27-list-section">
+                <div class="ios27-list-section-header text-footnote text-secondary">General</div>
+                <div class="ios27-list-section-content">
+                  <div class="ios27-list-row has-separator ios27-list-row--interactive" role="button" tabindex="0">
+                    <div class="ios27-list-row-leading">
+                      <span class="ios27-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:20px;height:20px">📶</span>
+                    </div>
+                    <div class="ios27-list-row-content text-body">Wi-Fi</div>
+                    <div class="ios27-list-row-trailing text-body text-secondary">Home</div>
+                    <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+                  </div>
+                  <div class="ios27-list-row has-separator ios27-list-row--interactive" role="button" tabindex="0">
+                    <div class="ios27-list-row-leading">
+                      <span class="ios27-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:20px;height:20px">🔵</span>
+                    </div>
+                    <div class="ios27-list-row-content text-body">Bluetooth</div>
+                    <div class="ios27-list-row-trailing text-body text-secondary">On</div>
+                    <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+                  </div>
+                  <div class="ios27-list-row ios27-list-row--interactive" role="button" tabindex="0">
+                    <div class="ios27-list-row-leading">
+                      <span class="ios27-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:20px;height:20px">🔔</span>
+                    </div>
+                    <div class="ios27-list-row-content text-body">Notifications</div>
+                    <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+                  </div>
+                </div>
+                <div class="ios27-list-section-footer text-footnote text-secondary">These settings apply system-wide.</div>
+              </section>
+            </main>
+
+            <!-- tabbar slot: real TabBar markup (liquid-glass-large) -->
+            <footer class="ios27-page-tabbar">
+              <nav role="tablist" class="ios27-tabbar liquid-glass-large">
+                <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-tabbar-item is-active">
+                  <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">🏠</span>
+                  <span class="ios27-tabbar-label text-caption2">Home</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+                  <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">🔍</span>
+                  <span class="ios27-tabbar-label text-caption2">Search</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+                  <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">⚙️</span>
+                  <span class="ios27-tabbar-label text-caption2">Settings</span>
+                </button>
+              </nav>
+            </footer>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anatomy: the three Page slots as standalone surfaces -->
+    <div class="ds-group">
+      <span class="ds-label">Anatomy · Page slots</span>
+      <div class="ds-row" style="flex-direction:column;align-items:stretch;gap:12px">
+
+        <!-- toolbar -->
+        <div class="ds-surface" style="padding:8px">
+          <header class="ios27-page-toolbar">
+            <header class="ios27-toolbar liquid-glass-large">
+              <div class="ios27-toolbar-bar">
+                <div class="ios27-toolbar-leading">
+                  <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Back</button>
+                </div>
+                <div class="ios27-toolbar-title text-headline">Library</div>
+                <div class="ios27-toolbar-trailing">
+                  <button type="button" class="ios27-btn ios27-btn--plain ios27-btn--medium">Done</button>
+                </div>
+              </div>
+            </header>
+          </header>
+        </div>
+
+        <!-- content (main landmark) -->
+        <div class="ds-surface" style="padding:8px">
+          <main class="ios27-page-content" style="max-height:140px">
+            <section class="ios27-list-section">
+              <div class="ios27-list-section-header text-footnote text-secondary">Account</div>
+              <div class="ios27-list-section-content">
+                <div class="ios27-list-row has-separator">
+                  <div class="ios27-list-row-content text-body">Name</div>
+                  <div class="ios27-list-row-trailing text-body text-secondary">Jane</div>
+                </div>
+                <div class="ios27-list-row">
+                  <div class="ios27-list-row-content text-body">Email</div>
+                  <div class="ios27-list-row-trailing text-body text-secondary">jane@apple.com</div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <!-- tabbar -->
+        <div class="ds-surface" style="padding:8px;display:flex;justify-content:center">
+          <footer class="ios27-page-tabbar">
+            <nav role="tablist" class="ios27-tabbar liquid-glass-large">
+              <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-tabbar-item is-active">
+                <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">🏠</span>
+                <span class="ios27-tabbar-label text-caption2">Home</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+                <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">⚙️</span>
+                <span class="ios27-tabbar-label text-caption2">Settings</span>
+              </button>
+            </nav>
+          </footer>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body></html>

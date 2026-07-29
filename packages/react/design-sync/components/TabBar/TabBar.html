@@ -1,0 +1,115 @@
+<!-- @dsCard group="Navigation" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+  .ds-surface--center{display:flex;justify-content:center}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Floating Tab Bar</span>
+      <div class="ds-row">
+        <div class="ds-surface ds-surface--center" style="flex:1 1 100%">
+          <nav role="tablist" class="ios27-tabbar liquid-glass-large">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-tabbar-item is-active">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Home</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Search</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11"/><path d="M4 10h11"/><path d="M4 15h7"/><path d="M18.5 8.5v9.2a2.3 2.3 0 1 1-1.5-2.2"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Library</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Profile</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Active State · Library Selected</span>
+      <div class="ds-row">
+        <div class="ds-surface ds-surface--center" style="flex:1 1 100%">
+          <nav role="tablist" class="ios27-tabbar liquid-glass-large">
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Home</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Search</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-tabbar-item is-active">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11"/><path d="M4 10h11"/><path d="M4 15h7"/><path d="M18.5 8.5v9.2a2.3 2.3 0 1 1-1.5-2.2"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Library</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Profile</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Three Tabs</span>
+      <div class="ds-row">
+        <div class="ds-surface ds-surface--center" style="flex:1 1 100%">
+          <nav role="tablist" class="ios27-tabbar liquid-glass-large">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" class="ios27-tabbar-item is-active">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Home</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Search</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" class="ios27-tabbar-item">
+              <span class="ios27-icon ios27-tabbar-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;width:24px;height:24px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              </span>
+              <span class="ios27-tabbar-label text-caption2">Profile</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

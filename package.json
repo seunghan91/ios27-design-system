@@ -1,0 +1,21 @@
+{
+  "name": "ios27-design-system",
+  "private": true,
+  "description": "iOS 27 / iPadOS 27 design system — tokens, components, templates, sections, pages",
+  "scripts": {
+    "build": "turbo run build",
+    "build:tokens": "turbo run build --filter=@ios27_design_system/tokens",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean",
+    "changeset": "changeset",
+    "release": "turbo run build && changeset publish"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "@changesets/cli": "^2.29.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

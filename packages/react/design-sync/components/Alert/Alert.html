@@ -1,0 +1,71 @@
+<!-- @dsCard group="Overlays" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+  /* Dimmed overlay scrim — mirrors .ios27-alert-backdrop but kept static so the dialog renders inline. */
+  .ds-scrim{background:#00000020;display:flex;align-items:center;justify-content:center;padding:28px}
+  /* Neutralise the dialog's pop/fade entrance so the static card reads as settled. */
+  .ds-scrim .ios27-alert{animation:none}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Two actions (Cancel + Destructive)</span>
+      <div class="ds-row">
+        <div class="ds-surface ds-scrim" style="flex:1 1 100%">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="alert-title-1"
+            aria-describedby="alert-message-1"
+            class="ios27-alert material-thick"
+          >
+            <div class="ios27-alert-content">
+              <h2 id="alert-title-1" class="ios27-alert-title text-headline">Delete item?</h2>
+              <p id="alert-message-1" class="ios27-alert-message text-footnote text-secondary">This action cannot be undone.</p>
+            </div>
+            <div class="ios27-alert-actions">
+              <button type="button" class="ios27-alert-action text-body ios27-alert-action--cancel">Cancel</button>
+              <button type="button" class="ios27-alert-action text-body ios27-alert-action--destructive">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Three actions (stacked)</span>
+      <div class="ds-row">
+        <div class="ds-surface ds-scrim" style="flex:1 1 100%">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="alert-title-2"
+            aria-describedby="alert-message-2"
+            class="ios27-alert material-thick"
+          >
+            <div class="ios27-alert-content">
+              <h2 id="alert-title-2" class="ios27-alert-title text-headline">Save changes?</h2>
+              <p id="alert-message-2" class="ios27-alert-message text-footnote text-secondary">You can keep editing, save now, or discard your changes.</p>
+            </div>
+            <div class="ios27-alert-actions ios27-alert-actions--stacked">
+              <button type="button" class="ios27-alert-action text-body">Save</button>
+              <button type="button" class="ios27-alert-action text-body ios27-alert-action--destructive">Discard</button>
+              <button type="button" class="ios27-alert-action text-body ios27-alert-action--cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

@@ -1,0 +1,56 @@
+{
+  "name": "@ios27_design_system/tokens",
+  "version": "1.0.0",
+  "description": "iOS 27 design tokens — colors, typography, materials, spacing, animations, app icons (Light/Dark/IC modes)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./css": "./dist/css/tokens.css",
+    "./css/typography": "./dist/css/typography.css",
+    "./css/materials": "./dist/css/materials.css",
+    "./css/animations": "./dist/css/animations.css",
+    "./json/colors": "./src/colors.json",
+    "./json/typography": "./src/typography.json",
+    "./json/materials": "./src/materials.json",
+    "./json/spacing": "./src/spacing.json",
+    "./json/animations": "./src/animations.json",
+    "./dart": "./dist/dart/ios27_tokens.dart",
+    "./package.json": "./package.json",
+    "./css/spacing": "./dist/css/spacing.css",
+    "./css/icons": "./dist/css/icons.css",
+    "./css/legacy": "./dist/css/legacy-aliases.css",
+    "./json/icons": "./src/icons.json"
+  },
+  "files": [
+    "dist",
+    "src/*.json"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "ios27",
+    "ipados27",
+    "design-tokens",
+    "liquid-glass",
+    "apple",
+    "design-system",
+    "css-variables",
+    "dark-mode",
+    "accessibility",
+    "wcag"
+  ],
+  "author": "Dcode Labs <support@1pass.dev>",
+  "license": "MIT",
+  "homepage": "https://github.com/seunghan91/ios27-design-system",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seunghan91/ios27-design-system.git",
+    "directory": "packages/tokens"
+  }
+}

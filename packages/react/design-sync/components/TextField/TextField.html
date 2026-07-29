@@ -1,0 +1,76 @@
+<!-- @dsCard group="Forms" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <!-- Fields -->
+    <div class="ds-group">
+      <span class="ds-label">Fields</span>
+      <div class="ds-surface" style="display:flex;flex-direction:column;gap:18px">
+
+        <!-- Labelled text field with value + clear button -->
+        <div class="ios27-textfield">
+          <label class="ios27-textfield-label text-subheadline text-secondary" for="tf-name">Name</label>
+          <div class="ios27-textfield-field">
+            <input id="tf-name" class="ios27-textfield-input text-body" type="text" value="Craig Federighi" placeholder="">
+            <button type="button" class="ios27-textfield-clear" aria-label="Clear" tabindex="-1">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Email field with placeholder -->
+        <div class="ios27-textfield">
+          <label class="ios27-textfield-label text-subheadline text-secondary" for="tf-email">Email</label>
+          <div class="ios27-textfield-field">
+            <input id="tf-email" class="ios27-textfield-input text-body" type="email" value="" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <!-- Password field -->
+        <div class="ios27-textfield">
+          <label class="ios27-textfield-label text-subheadline text-secondary" for="tf-password">Password</label>
+          <div class="ios27-textfield-field">
+            <input id="tf-password" class="ios27-textfield-input text-body" type="password" value="hunter2" placeholder="">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- States -->
+    <div class="ds-group">
+      <span class="ds-label">States</span>
+      <div class="ds-surface" style="display:flex;flex-direction:column;gap:18px">
+
+        <!-- Disabled -->
+        <div class="ios27-textfield ios27-textfield--disabled">
+          <label class="ios27-textfield-label text-subheadline text-secondary" for="tf-disabled">Disabled</label>
+          <div class="ios27-textfield-field">
+            <input id="tf-disabled" class="ios27-textfield-input text-body" type="text" value="Read only" placeholder="" disabled>
+          </div>
+        </div>
+
+        <!-- Unlabelled placeholder only -->
+        <div class="ios27-textfield">
+          <div class="ios27-textfield-field">
+            <input id="tf-search" class="ios27-textfield-input text-body" type="search" value="" placeholder="Search">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</body></html>

@@ -1,0 +1,94 @@
+name: Build & Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Also publish packages to npm (default: build-only verification)'
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build tokens
+        run: cd packages/tokens && node build.js
+
+      - name: Build react
+        run: pnpm --filter @ios27_design_system/react build
+
+      - name: Verify build outputs
+        run: |
+          test -f packages/tokens/dist/css/tokens.css
+          test -f packages/tokens/dist/index.js
+          test -f packages/tokens/dist/dart/ios27_tokens.dart
+          test -f packages/react/dist/index.js
+          test -f packages/react/dist/index.cjs
+          test -f packages/react/dist/index.d.ts
+          test -f packages/react/dist/styles.css
+          echo "All build outputs verified"
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+      - run: cd packages/tokens && node build.js
+      - run: pnpm --filter @ios27_design_system/react build
+
+      - name: Publish @ios27_design_system/tokens
+        run: cd packages/tokens && pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ios27_design_system/react
+        run: cd packages/react && pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ios27_design_system/svelte
+        run: cd packages/svelte && pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ios27_design_system/rails
+        run: cd packages/rails && pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ios27_design_system/svelte-inertia
+        run: cd packages/svelte-inertia && pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @ios27_design_system/metadata
+        run: cd packages/metadata && pnpm publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

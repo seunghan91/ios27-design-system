@@ -1,0 +1,29 @@
+{
+  "name": "@ios27_design_system/svelte-inertia",
+  "version": "1.0.0",
+  "description": "iOS 27 design system for Svelte 5 + Inertia.js + Rails — CSS tokens, typography, materials",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./typography.css": "./typography.css",
+    "./materials.css": "./materials.css",
+    "./components": "./components.svelte.md",
+    "./layout": "./layout.svelte.md",
+    "./package.json": "./package.json"
+  },
+  "files": ["*.css", "*.md", "README.md"],
+  "peerDependencies": {
+    "svelte": "^5.0.0",
+    "@inertiajs/svelte": "^2.0.0"
+  },
+  "keywords": ["ios27", "svelte", "inertia", "rails", "design-system", "liquid-glass"],
+  "author": "Dcode Labs <support@1pass.dev>",
+  "license": "MIT",
+  "homepage": "https://github.com/seunghan91/ios27-design-system/tree/main/packages/svelte-inertia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seunghan91/ios27-design-system.git",
+    "directory": "packages/svelte-inertia"
+  }
+}

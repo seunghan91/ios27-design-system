@@ -1,0 +1,127 @@
+<!-- @dsCard group="Overlays" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+
+  /* Phone-like frame to host the Sheet open inline (not portal/fixed). */
+  .ds-phone{
+    position:relative;
+    width:320px;
+    height:440px;
+    border-radius:28px;
+    overflow:hidden;
+    background:linear-gradient(160deg,#cfd4dd,#aab1bd);
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 24px rgba(0,0,0,.18);
+  }
+  /* Dimmed backdrop scrim — scoped to the frame (overrides the component's position:fixed). */
+  .ds-phone .ios27-sheet-backdrop{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    animation:none;
+  }
+  /* Sheet anchored to the bottom inside the frame; height constrained to the frame, not viewport. */
+  .ds-phone .ios27-sheet{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    width:100%;
+    max-width:none;
+    animation:none;
+  }
+  .ds-phone .ios27-sheet--medium{height:55%}
+  .ds-phone .ios27-sheet--large{height:78%}
+  .ds-phone .ios27-sheet--full{height:100%}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Sheet — large detent (open)</span>
+      <div class="ds-row">
+        <div class="ds-phone">
+          <div class="ios27-sheet-backdrop">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sheet-title-1"
+              class="ios27-sheet ios27-sheet--large material-thick"
+            >
+              <div class="ios27-sheet-handle">
+                <div class="ios27-sheet-grabber" aria-hidden="true"></div>
+                <div class="ios27-sheet-header">
+                  <h2 id="sheet-title-1" class="ios27-sheet-title text-headline">Filters</h2>
+                </div>
+              </div>
+              <div class="ios27-sheet-content">
+                <p style="margin:0 0 12px">Refine the results by adjusting the filters below. Drag the grabber down to dismiss.</p>
+                <p class="text-secondary" style="margin:0 0 12px">Sort by relevance, date, or distance.</p>
+                <p class="text-secondary" style="margin:0">Tap outside the sheet to close it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Sheet — medium detent</span>
+      <div class="ds-row">
+        <div class="ds-phone">
+          <div class="ios27-sheet-backdrop">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sheet-title-2"
+              class="ios27-sheet ios27-sheet--medium material-thick"
+            >
+              <div class="ios27-sheet-handle">
+                <div class="ios27-sheet-grabber" aria-hidden="true"></div>
+                <div class="ios27-sheet-header">
+                  <h2 id="sheet-title-2" class="ios27-sheet-title text-headline">Share</h2>
+                </div>
+              </div>
+              <div class="ios27-sheet-content">
+                <p style="margin:0 0 8px">A medium sheet covers about half the screen.</p>
+                <p class="text-secondary" style="margin:0">Good for quick actions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Sheet — no title, grabber only</span>
+      <div class="ds-row">
+        <div class="ds-phone">
+          <div class="ios27-sheet-backdrop">
+            <div
+              role="dialog"
+              aria-modal="true"
+              class="ios27-sheet ios27-sheet--medium material-thick"
+            >
+              <div class="ios27-sheet-handle">
+                <div class="ios27-sheet-grabber" aria-hidden="true"></div>
+              </div>
+              <div class="ios27-sheet-content">
+                <p style="margin:0 0 8px">A sheet without a header title — just the grabber pill.</p>
+                <p class="text-secondary" style="margin:0">The body content sits directly under the grabber.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

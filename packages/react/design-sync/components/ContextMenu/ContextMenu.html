@@ -1,0 +1,113 @@
+<!-- @dsCard group="Overlays" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+  /* Show the floating menu inline (no portal): neutralize fixed positioning. */
+  .ds-surface .ios27-context-menu{position:static;animation:none}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Open menu — two groups with separator</span>
+      <div class="ds-row">
+        <div class="ds-surface">
+          <div
+            role="menu"
+            aria-orientation="vertical"
+            class="ios27-context-menu material-thick"
+          >
+            <div class="ios27-context-menu-group">
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body">
+                <span class="ios27-context-menu-label">Copy</span>
+                <span class="ios27-context-menu-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </span>
+              </button>
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body">
+                <span class="ios27-context-menu-label">Duplicate</span>
+                <span class="ios27-context-menu-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="2"/><path d="M21 8v11a2 2 0 0 1-2 2H8"/></svg>
+                </span>
+              </button>
+            </div>
+            <div class="ios27-context-menu-group">
+              <div class="ios27-context-menu-separator" role="separator"></div>
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body ios27-context-menu-item--destructive">
+                <span class="ios27-context-menu-label">Delete</span>
+                <span class="ios27-context-menu-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Single group (no separator)</span>
+      <div class="ds-row">
+        <div class="ds-surface">
+          <div
+            role="menu"
+            aria-orientation="vertical"
+            class="ios27-context-menu material-thick"
+          >
+            <div class="ios27-context-menu-group">
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body">
+                <span class="ios27-context-menu-label">Share</span>
+                <span class="ios27-context-menu-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+                </span>
+              </button>
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body">
+                <span class="ios27-context-menu-label">Rename</span>
+                <span class="ios27-context-menu-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Labels only (no icons)</span>
+      <div class="ds-row">
+        <div class="ds-surface">
+          <div
+            role="menu"
+            aria-orientation="vertical"
+            class="ios27-context-menu material-thick"
+          >
+            <div class="ios27-context-menu-group">
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body">
+                <span class="ios27-context-menu-label">Pin to Top</span>
+              </button>
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body">
+                <span class="ios27-context-menu-label">Mark as Unread</span>
+              </button>
+            </div>
+            <div class="ios27-context-menu-group">
+              <div class="ios27-context-menu-separator" role="separator"></div>
+              <button type="button" role="menuitem" class="ios27-context-menu-item text-body ios27-context-menu-item--destructive">
+                <span class="ios27-context-menu-label">Remove</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

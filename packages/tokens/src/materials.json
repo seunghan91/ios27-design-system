@@ -1,0 +1,170 @@
+{
+  "_reference": {
+    "source": "WWDC 2026 keynote + Platforms State of the Union (2026-06-08), Apple Developer documentation, iOS 27 developer beta reporting",
+    "updated": "2026-07-29",
+    "baseline": "iOS 26 material set — github.com/seunghan91/ios26-design-system (Figma iOS & iPadOS 26 Community Kit, file 1527721578857867021)",
+    "changes": "../../../docs/whats-new-in-ios27.md",
+    "note": "Apple publishes NO numeric values for Liquid Glass — it is a system-rendered, content-adaptive material. Every number below is a web/CSS APPROXIMATION for reproducing the look in a browser. On Apple platforms use the SwiftUI glassEffect API instead (see skills/ios27-design/references/liquid-glass-api.md).",
+    "_pending": "Apple has not shipped an iOS 27 Figma Community Kit as of 2026-07-29. Values marked ios27Changes express the direction Apple described, not measured kit variables. Re-derive once an official kit ships."
+  },
+
+  "transparency": {
+    "_new": "iOS 27",
+    "_description": "iOS 27 replaces the binary Reduce Transparency toggle with a system-wide slider running from ultra clear to fully tinted. Apps inherit the resulting appearance; there is no per-app override. On the web, model it as one custom property that scales glass opacity and blur together.",
+    "_cssVariable": "--ios27-glass-transparency",
+    "_range": { "min": 0, "max": 1, "default": 0.5 },
+    "_semantics": "0 = fully tinted (opaque, closest to pre-Liquid-Glass chrome). 1 = ultra clear (maximum see-through).",
+    "presets": {
+      "fullyTinted": { "value": 0, "opacityScale": 1.6, "blurScale": 0.5, "note": "Opaque chrome. Nearest equivalent to the iOS 26 Reduce Transparency look, without the flattening." },
+      "tinted": { "value": 0.25, "opacityScale": 1.3, "blurScale": 0.75 },
+      "default": { "value": 0.5, "opacityScale": 1.0, "blurScale": 1.0, "note": "System default. Already more diffused than the iOS 26 default." },
+      "clear": { "value": 0.75, "opacityScale": 0.75, "blurScale": 1.15 },
+      "ultraClear": { "value": 1, "opacityScale": 0.5, "blurScale": 1.3, "note": "Maximum transparency. Verify foreground contrast per surface." }
+    },
+    "_accessibility": "The slider is a personalization control, not a substitute for accessibility settings. Reduce Transparency and Increase Contrast still apply on top of it and must still be honored."
+  },
+
+  "liquidGlass": {
+    "_disclaimer": "Numeric values (opacity/blur/frost/depth/splay/shadow/edge/specular) APPROXIMATE the native material for web/CSS rendering. Apple publishes no numeric values for the Liquid Glass material.",
+    "_placement": "Liquid Glass is a floating navigation/controls layer ABOVE content. Use for toolbars, tab bars, floating controls, sheet chrome. Do NOT apply to content backgrounds, large areas, or stack glass on glass.",
+    "_variants": {
+      "regular": "Default functional/navigation layer.",
+      "clear": "More transparent — ONLY over media-rich/colorful content with a high-contrast foreground.",
+      "identity": "No glass (conditional disable without layout change), e.g. glassEffect(isEnabled ? .regular : .identity)."
+    },
+    "_ios27Changes": [
+      "Stronger diffusion of the content behind the material — busy backgrounds resolve to a calmer field, improving foreground legibility.",
+      "A darkened edge is drawn around glass elements for separation from the content beneath.",
+      "Specular highlights are brighter and read as a lit rim rather than a sheen.",
+      "Existing apps inherit these changes on iOS 27 without recompiling."
+    ],
+    "variables": {
+      "lightAngle": -45,
+      "opacity": 60,
+      "refraction": 100,
+      "dispersion": 0,
+      "diffusion": 135,
+      "shadowBlurBg": 80,
+      "shadowBlurLayer": 40
+    },
+    "edge": {
+      "_new": "iOS 27",
+      "_description": "Darkened outline separating a glass element from the content behind it. Supersedes the hairline border iOS 26 used at small sizes.",
+      "width": 0.5,
+      "light": { "hex": "#000000", "a": 0.12 },
+      "dark": { "hex": "#000000", "a": 0.4 }
+    },
+    "specular": {
+      "_description": "Rim highlight along the lit edges. Brighter in iOS 27 than in iOS 26.",
+      "light": { "hex": "#ffffff", "a": 0.55 },
+      "dark": { "hex": "#ffffff", "a": 0.35 },
+      "width": 1,
+      "angle": -45
+    },
+    "regular": {
+      "large": {
+        "frostRadius": 18,
+        "depth": 16,
+        "splay": 6,
+        "light": {
+          "bg": { "hex": "#fafafa", "a": 0.72 },
+          "shadow": { "blur": 40 }
+        },
+        "dark": {
+          "bg": { "hex": "#000000", "a": 0.82 },
+          "tint": { "hex": "#ffffff", "a": 0.06 },
+          "shadow": { "blur": 40 }
+        }
+      },
+      "medium": {
+        "frostRadius": 15,
+        "depth": 16,
+        "splay": 6,
+        "light": {
+          "bg": { "hex": "#f5f5f5", "a": 0.64 },
+          "shadow": { "blur": 40 }
+        },
+        "dark": {
+          "bg": { "hex": "#000000", "a": 0.64 },
+          "tint": { "hex": "#ffffff", "a": 0.06 },
+          "shadow": { "blur": 40 }
+        }
+      },
+      "small": {
+        "frostRadius": 9,
+        "depth": 16,
+        "splay": 6,
+        "light": {
+          "default": {
+            "bg": { "hex": "#f7f7f7", "a": 1 },
+            "shadow": { "blur": 40 }
+          },
+          "primary": {
+            "bg": "#ffffff",
+            "iconColor": "#0091ff",
+            "shadow": { "blur": 40 }
+          }
+        },
+        "dark": {
+          "default": {
+            "bg": { "hex": "#000000", "a": 0.64 },
+            "tint": { "hex": "#ffffff", "a": 0.06 },
+            "shadow": { "blur": 40 }
+          },
+          "primary": {
+            "bg": "#ffffff",
+            "iconColor": "#0091ff",
+            "shadow": { "blur": 40 }
+          }
+        }
+      }
+    },
+    "clear": {
+      "_usage": "Clear: only over media-rich/colorful content; add a scrim if legibility is at risk. Numbers are web approximations — Apple publishes no per-mode values.",
+      "light": {
+        "bg": { "hex": "#ffffff", "a": 0.07 },
+        "frostRadius": 7,
+        "shadow": { "blur": 40 }
+      },
+      "dark": {
+        "bg": { "hex": "#000000", "a": 0.18 },
+        "tint": { "hex": "#ffffff", "a": 0.05 },
+        "frostRadius": 7,
+        "shadow": { "blur": 40 }
+      }
+    }
+  },
+
+  "backgroundMaterials": {
+    "chrome": { "bgOpacity": 0.75, "blurRadius": 50 },
+    "thick": { "bgOpacity": 0.84, "overlayOpacity": 0.34, "blurRadius": 100 },
+    "regular": { "bgOpacity": 0.6, "overlayOpacity": 0.25, "blurRadius": 100 },
+    "thin": { "bgOpacity": 0.4, "overlayOpacity": 0.05, "blurRadius": 100 },
+    "ultrathin": { "bgOpacity": 0.03, "overlayOpacity": 0.07, "blurRadius": 100 }
+  },
+
+  "scrollEdgeEffect": {
+    "_api": "SwiftUI scrollEdgeEffectStyle(_:for:) with ScrollEdgeEffectStyle .soft or .hard and an edge (top/bottom/leading/trailing). Numbers here are web approximations.",
+    "soft": { "blurRadius": 10, "fadeBlurRadius": 60, "gradientOpacity": 0.9 },
+    "hard": { "blurRadius": 60 },
+    "directions": ["top", "bottom", "leading", "trailing"]
+  },
+
+  "uniformToolbar": {
+    "_new": "iOS 27",
+    "_description": "When content scrolls beneath a floating bar, iOS 27 draws a single uniform bar across the top edge instead of letting content show through unevenly. Standard toolbars get this automatically; custom bars tune it through the existing scroll edge effect APIs.",
+    "_trigger": "content scrolled under the top bar",
+    "light": { "bg": { "hex": "#f7f7f7", "a": 0.88 }, "blurRadius": 30 },
+    "dark": { "bg": { "hex": "#000000", "a": 0.86 }, "blurRadius": 30 },
+    "edge": { "width": 0.5, "light": { "hex": "#000000", "a": 0.1 }, "dark": { "hex": "#ffffff", "a": 0.12 } },
+    "transition": { "duration": 0.25, "easing": "cubic-bezier(0.4, 0.0, 0.2, 1.0)" }
+  },
+
+  "sidebar": {
+    "_ios27Changes": "Sidebars run edge to edge and restore colored icons; iOS 26 rendered sidebar glyphs monochrome inside an inset panel.",
+    "edgeToEdge": true,
+    "coloredIcons": true,
+    "light": { "bg": { "hex": "#f7f7f7", "a": 0.8 }, "blurRadius": 40 },
+    "dark": { "bg": { "hex": "#000000", "a": 0.8 }, "blurRadius": 40 }
+  }
+}

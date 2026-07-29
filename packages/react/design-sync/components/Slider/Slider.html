@@ -1,0 +1,68 @@
+<!-- @dsCard group="Actions" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">Default</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <div class="ios27-slider">
+            <input type="range" class="ios27-slider-input" value="30" min="0" max="100" step="1" aria-label="Slider value">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Value 70</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <div class="ios27-slider">
+            <input type="range" class="ios27-slider-input" value="70" min="0" max="100" step="1" aria-label="Slider value">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Leading / Trailing</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <div class="ios27-slider">
+            <div class="ios27-slider-leading" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"></path></svg>
+            </div>
+            <input type="range" class="ios27-slider-input" value="50" min="0" max="100" step="1" aria-label="Volume">
+            <div class="ios27-slider-trailing" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a9 9 0 0 1 0 14"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Disabled</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <div class="ios27-slider is-disabled">
+            <input type="range" class="ios27-slider-input" value="40" min="0" max="100" step="1" disabled aria-label="Slider value">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body></html>

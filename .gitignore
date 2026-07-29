@@ -1,0 +1,20 @@
+node_modules/
+dist/
+storybook-static/
+.turbo/
+*.tgz
+.DS_Store
+packages/demo/node_modules/
+packages/demo/*.pdf
+
+# Apple Design Resources — licensed by Apple, never redistributed from this repo.
+# The license permits building mock-ups of interfaces for Apple platforms; it does
+# not permit extracting, repackaging, or redistributing the content.
+# https://developer.apple.com/design/resources/
+*.psd
+*.ai
+*.sketch
+*.icon/
+Icon Composer Demo Project/
+Apple Design Resources License.rtf
+**/App Icon Template*

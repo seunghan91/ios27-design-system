@@ -1,0 +1,101 @@
+<!-- @dsCard group="Lists & Layout" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <!-- Default: header + 3 rows + footer -->
+    <div class="ds-group">
+      <span class="ds-label">Default (header + rows + footer)</span>
+      <div class="ds-row">
+        <section class="ios27-list-section" style="width:100%;margin-bottom:0">
+          <div class="ios27-list-section-header text-footnote text-secondary">GENERAL</div>
+          <div class="ios27-list-section-content">
+            <div class="ios27-list-row has-separator">
+              <div class="ios27-list-row-leading">
+                <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><line x1="12" y1="20" x2="12" y2="20"/></svg>
+                </span>
+              </div>
+              <div class="ios27-list-row-content text-body">Wi-Fi</div>
+              <div class="ios27-list-row-trailing text-body text-secondary">Home</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+            <div class="ios27-list-row has-separator">
+              <div class="ios27-list-row-leading">
+                <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+                </span>
+              </div>
+              <div class="ios27-list-row-content text-body">Bluetooth</div>
+              <div class="ios27-list-row-trailing text-body text-secondary">On</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+            <div class="ios27-list-row">
+              <div class="ios27-list-row-leading">
+                <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+              </div>
+              <div class="ios27-list-row-content text-body">Cellular</div>
+              <div class="ios27-list-row-trailing text-body text-secondary">Off</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+          </div>
+          <div class="ios27-list-section-footer text-footnote text-secondary">These settings apply system-wide.</div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Header only -->
+    <div class="ds-group">
+      <span class="ds-label">Header only</span>
+      <div class="ds-row">
+        <section class="ios27-list-section" style="width:100%;margin-bottom:0">
+          <div class="ios27-list-section-header text-footnote text-secondary">ACCOUNT</div>
+          <div class="ios27-list-section-content">
+            <div class="ios27-list-row has-separator">
+              <div class="ios27-list-row-content text-body">Apple ID</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+            <div class="ios27-list-row">
+              <div class="ios27-list-row-content text-body">iCloud</div>
+              <div class="ios27-list-row-trailing text-body text-secondary">2 GB</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- No header / footer (plain grouped container) -->
+    <div class="ds-group">
+      <span class="ds-label">No header / footer</span>
+      <div class="ds-row">
+        <section class="ios27-list-section" style="width:100%;margin-bottom:0">
+          <div class="ios27-list-section-content">
+            <div class="ios27-list-row has-separator">
+              <div class="ios27-list-row-content text-body">Privacy &amp; Security</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+            <div class="ios27-list-row">
+              <div class="ios27-list-row-content text-body">Screen Time</div>
+              <div class="ios27-list-row-disclosure text-tertiary" aria-hidden="true">&#8250;</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</body></html>

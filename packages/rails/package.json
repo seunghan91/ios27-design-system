@@ -1,0 +1,36 @@
+{
+  "name": "@ios27_design_system/rails",
+  "version": "1.0.0",
+  "description": "iOS 27 design system for Rails 8 + Hotwire — CSS tokens, Stimulus controllers, ERB partials",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./controller": "./ios27_controller.js",
+    "./helpers": "./_ios27_helpers.html.erb",
+    "./components": "./components.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.css",
+    "*.js",
+    "*.erb",
+    "*.md"
+  ],
+  "keywords": [
+    "ios27",
+    "rails",
+    "hotwire",
+    "stimulus",
+    "design-system",
+    "liquid-glass"
+  ],
+  "author": "Dcode Labs <support@1pass.dev>",
+  "license": "MIT",
+  "homepage": "https://github.com/seunghan91/ios27-design-system/tree/main/packages/rails",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seunghan91/ios27-design-system.git",
+    "directory": "packages/rails"
+  },
+  "_note": "CSS + Stimulus + ERB package: no JS entry point."
+}

@@ -1,0 +1,62 @@
+<!-- @dsCard group="Actions" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-grouped-primary,#f2f2f7);font-family:var(--font-family);color:var(--label-primary);-webkit-font-smoothing:antialiased}
+  .ds-stack{display:flex;flex-direction:column;gap:22px;max-width:520px;margin:0 auto}
+  .ds-group{display:flex;flex-direction:column;gap:10px}
+  .ds-label{font:600 11px/1 system-ui;color:#8e8e93;text-transform:uppercase;letter-spacing:.06em}
+  .ds-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .ds-surface{background:var(--bg-grouped-secondary,#fff);border-radius:12px;padding:16px;overflow:hidden}
+</style>
+</head><body>
+  <div class="ds-stack">
+
+    <div class="ds-group">
+      <span class="ds-label">On</span>
+      <div class="ds-row">
+        <button type="button" role="switch" aria-checked="true" class="ios27-toggle is-checked">
+          <span class="ios27-toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Off</span>
+      <div class="ds-row">
+        <button type="button" role="switch" aria-checked="false" class="ios27-toggle">
+          <span class="ios27-toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Labelled</span>
+      <div class="ds-row">
+        <div class="ds-surface" style="flex:1 1 100%">
+          <label class="ios27-toggle-wrapper" style="display:flex;width:100%">
+            <span id="toggle-wifi-label" class="ios27-toggle-label text-body">Wi-Fi</span>
+            <button type="button" role="switch" aria-checked="true" aria-labelledby="toggle-wifi-label" class="ios27-toggle is-checked">
+              <span class="ios27-toggle-thumb" aria-hidden="true"></span>
+            </button>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <span class="ds-label">Disabled</span>
+      <div class="ds-row">
+        <button type="button" role="switch" aria-checked="false" class="ios27-toggle" disabled>
+          <span class="ios27-toggle-thumb" aria-hidden="true"></span>
+        </button>
+        <button type="button" role="switch" aria-checked="true" class="ios27-toggle is-checked" disabled>
+          <span class="ios27-toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</body></html>
