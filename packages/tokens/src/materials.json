@@ -6,7 +6,8 @@
     "changes": "../../../docs/whats-new-in-ios27.md",
     "note": "Values tagged _measured come from the kit's own layers. Apple publishes no numeric spec for the Liquid Glass material itself — the kit approximates it in Figma, and this file transcribes that approximation for the web. On Apple platforms use the SwiftUI glassEffect API.",
     "_assetPolicy": "Measurements are documented here; Apple's kit file, artwork, and vector data are not redistributed.",
-    "_figmaGlassEffect": "The kit's glass surfaces carry a Figma GLASS effect whose parameters the REST API does not expose. What IS exposed — fills, drop shadows, inner shadows, background blurs, corner radii — is captured below. The CSS reproduction is therefore close but not identical."
+    "_figmaGlassEffect": "The kit's glass surfaces carry a Figma GLASS effect whose parameters the REST API does not expose. What IS exposed — fills, drop shadows, inner shadows, background blurs, corner radii — is captured below. The CSS reproduction is therefore close but not identical.",
+    "_kitIsAnApproximation": "The kit reproduces Liquid Glass in Figma for design work. Whether its construction — the spread-shadow ring plus two offset inner shadows — matches how the system actually composites the material at runtime is unverified. Treat these as the kit's values, which is what a designer hands you, not as the system's internal parameters."
   },
   "transparency": {
     "_new": "iOS 27",
@@ -48,7 +49,7 @@
         "note": "Maximum transparency. Verify foreground contrast per surface."
       }
     },
-    "_accessibility": "Reduce Transparency must win over the slider. Because a preset class sets the variable on the element itself — which beats an inherited :root value — the generated CSS repeats every preset selector inside the prefers-reduced-transparency block at equal specificity but later in source order.",
+    "_accessibility": "Accessibility wins, and Apple documents this: per the iPhone user guide, if Reduce Transparency or Increase Contrast is on, you must turn it off before the Liquid Glass appearance can be changed. The web reproduction matches — every preset selector is repeated inside the prefers-reduced-transparency block at equal specificity but later in source order, so the accessibility value wins even when a preset class sits on the element.",
     "_derive": {
       "_description": "The two scale factors are derived from the slider value in CSS so --ios27-glass-transparency is the single source of truth. Linear fit over the preset table below; individual presets land within ~0.05 of their tabulated value.",
       "opacityScale": {
@@ -59,7 +60,9 @@
         "base": 0.5,
         "slope": 0.8
       }
-    }
+    },
+    "_location": "Settings > Appearance > Liquid Glass. A continuous slider with a live preview. It supersedes the Clear / Tinted selector that iOS 26.1 put under Display & Brightness > Liquid Glass.",
+    "_appApi": "No public API or SwiftUI environment value for reading the slider is documented. Apps using system materials inherit the appearance. Do not assume a readable value exists."
   },
   "liquidGlass": {
     "_disclaimer": "Numeric values (opacity/blur/frost/depth/splay/shadow/edge/specular) APPROXIMATE the native material for web/CSS rendering. Apple publishes no numeric values for the Liquid Glass material.",
@@ -191,7 +194,8 @@
           "tint": {
             "hex": "#0088ff",
             "blendMode": "LINEAR_BURN"
-          }
+          },
+          "_api": "There is NO Glass.prominent variant in SwiftUI. Glass exposes regular / clear / identity. What the kit calls Prominent corresponds to the .glassProminent button style, which has existed since iOS 26.0 — it is not new in iOS 27. What changed in 27 is the kit property: Liquid Glass - Regular's \"State\" became a boolean named \"Prominent\"."
         }
       }
     },
@@ -253,6 +257,16 @@
         "hex": "#e6e6e6",
         "_note": "Small glass adds a third, lighter inner shadow from below."
       }
+    },
+    "_swiftuiApi": {
+      "material": "glassEffect(_:in:) — defaults to Glass.regular",
+      "variants": [
+        "Glass.regular",
+        "Glass.clear",
+        "Glass.identity"
+      ],
+      "prominentButton": ".buttonStyle(.glassProminent) — iOS 26.0+, not an iOS 27 addition",
+      "_note": "Prominence is expressed through component styles and roles, not through a material variant."
     }
   },
   "backgroundMaterials": {

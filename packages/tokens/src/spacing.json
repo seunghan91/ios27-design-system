@@ -81,21 +81,66 @@
     "full": 9999,
     "_measured": "xxxl (26) and glass (34) added from the kit. The kit does not use a single geometric radius ramp — it assigns a radius per component. `_kitObserved` lists every distinct cornerRadius actually found so the generic ramp can be sanity-checked. Note xs (4), sm (8) and xl (16) are NOT attested anywhere in the kit; they are web-side conveniences.",
     "_kitObserved": [
-      { "r": 6, "where": "collapsed date/time picker control" },
-      { "r": 7, "where": "list row rounded image, 30pt" },
-      { "r": 10, "where": "list header trailing image 42pt; material fill swatches 40pt" },
-      { "r": 11, "where": "list row rounded image (tall), 44pt" },
-      { "r": 12, "where": "borderless large button (title only)" },
-      { "r": 13, "where": "expanded date/time picker container" },
-      { "r": 20, "where": "menu / context-menu action tile BG; material panel" },
-      { "r": 23, "where": "Liquid Glass - Clear" },
-      { "r": 24, "where": "collapsed notification banner" },
-      { "r": 26, "where": "expanded notification content background; alert text-field group" },
-      { "r": 30, "where": "context menu content area (preview)" },
-      { "r": 34, "where": "alert, menu, edit menu, context menu platter, Liquid Glass Regular Medium+Large, medium sheet top" },
-      { "r": 38, "where": "popover, large sheet top, iPad sheet" },
-      { "r": 58, "where": "medium (floating) iPhone sheet bottom" },
-      { "r": "pill (kit encodes 100 / 296 / 500 / 1000)", "where": "all bar button items, glass buttons, tab bar platter, tab selection, grabber, progress track" }
+      {
+        "r": 6,
+        "where": "collapsed date/time picker control"
+      },
+      {
+        "r": 7,
+        "where": "list row rounded image, 30pt"
+      },
+      {
+        "r": 10,
+        "where": "list header trailing image 42pt; material fill swatches 40pt"
+      },
+      {
+        "r": 11,
+        "where": "list row rounded image (tall), 44pt"
+      },
+      {
+        "r": 12,
+        "where": "borderless large button (title only)"
+      },
+      {
+        "r": 13,
+        "where": "expanded date/time picker container"
+      },
+      {
+        "r": 20,
+        "where": "menu / context-menu action tile BG; material panel"
+      },
+      {
+        "r": 23,
+        "where": "Liquid Glass - Clear"
+      },
+      {
+        "r": 24,
+        "where": "collapsed notification banner"
+      },
+      {
+        "r": 26,
+        "where": "expanded notification content background; alert text-field group"
+      },
+      {
+        "r": 30,
+        "where": "context menu content area (preview)"
+      },
+      {
+        "r": 34,
+        "where": "alert, menu, edit menu, context menu platter, Liquid Glass Regular Medium+Large, medium sheet top"
+      },
+      {
+        "r": 38,
+        "where": "popover, large sheet top, iPad sheet"
+      },
+      {
+        "r": 58,
+        "where": "medium (floating) iPhone sheet bottom"
+      },
+      {
+        "r": "pill (kit encodes 100 / 296 / 500 / 1000)",
+        "where": "all bar button items, glass buttons, tab bar platter, tab selection, grabber, progress track"
+      }
     ],
     "semantic": {
       "_concentric": "For nested rounded corners (a control inside a container), the inner radius should be outer − padding so the curves stay concentric. On Apple platforms use ConcentricRectangle / containerConcentric (the system derives the radius from the container + hardware curvature). The fixed liquidGlass radii here are fallbacks for web.",
@@ -138,7 +183,10 @@
         "large": 34,
         "clear": 23,
         "_measured": "Materials page 215:105157. 'Liquid Glass - Regular - Large' (5584:32504) and '- Medium' (5584:32503) both render 'Fill + Shadow' and 'Glass Effect' at cornerRadius 34 on a 160x160 frame. '- Small' (5584:32505) is a 48x48 pill (100 / 1000). 'Liquid Glass - Clear' is 23. Previous medium=20 / large=24 were wrong.",
-        "_previous": { "medium": 20, "large": 24 },
+        "_previous": {
+          "medium": 20,
+          "large": 24
+        },
         "note": "cornerRadius=1000 means full pill/circle. Extracted from component layers."
       }
     }
@@ -153,7 +201,10 @@
       "paddingBottom": 10,
       "buttonSize": 44,
       "_measured": "Toolbars page 507:25993, component set 'Toolbar - Top - iPhone'. Every non-large style (Default, Inline Large, Title 2 Line, Title 2 Line Left) is 402x54 with paddingLeft/Right 16 and paddingBottom 10. 'Style=Large Title' is 402x125. iPad ('Toolbar - Top - iPad') is 820x54 with 10pt side padding; its Large Title is 131. Bar button items are 44x44 pills. Previous: height 44, largeTitleHeight 96.",
-      "_previous": { "height": 44, "largeTitleHeight": 96 },
+      "_previous": {
+        "height": 44,
+        "largeTitleHeight": 96
+      },
       "note": "Standard iOS Navigation Bar (top toolbar). iOS 27 raised the compact bar from 44 to 54pt."
     },
     "tabBar": {
@@ -174,7 +225,11 @@
       "cornerRadius": 9999,
       "heightWithIndicator": 95,
       "_measured": "Tab Bars page 507:24689, 'Tab Bar - iPhone'. Non-minimized variants are 402x95 (paddingTop 16, paddingBottom 25); the button row inside is 54pt tall and the Liquid Glass platter behind it ('BG' → Fill + Shadow / Glass Effect, cornerRadius 1000) is 62pt tall and bleeds 4pt past the buttons on each edge. Minimized variants are 402x88 with a 40pt row and a 48x48 circular platter. Base button '_Tab Bar Button - iPhone' is 72x54; the search-role button is 54x54; the selection highlight is a 100-radius pill. iPad: 'Tab Bar - iPad' is 491x44 with 4pt padding and 36pt-tall buttons. Previous height 49 / heightWithIndicator 83 are iOS 26 UIKit numbers and do not appear in this kit.",
-      "_previous": { "height": 49, "heightWithIndicator": 83, "itemMinWidth": 64 },
+      "_previous": {
+        "height": 49,
+        "heightWithIndicator": 83,
+        "itemMinWidth": 64
+      },
       "note": "iOS 27 floating Liquid Glass tab bar. Bar content 54pt, glass platter 62pt, 95pt including the safe-area gap the kit bakes in."
     },
     "toolbar": {
@@ -191,18 +246,23 @@
       "buttonMinWidth": 44,
       "bottomButtonMinWidth": 48,
       "_measured": "Toolbars page 507:25993. 'Toolbar - Top - iPhone' = 402x54 (pad 16/16/0/10). 'Toolbar - Bottom - iPhone' = 402x84 for all six types (pad 28/28/4/32) → 48pt of actual bar. 'Toolbar - Bottom - iPad' = 500x58 (pad 10/10/4/10) → 44pt of bar. Top bar button items ('_Buttons - Top') are 44pt tall; bottom bar button items ('_Button - Bottom') are 48pt tall. All button items are pills.",
-      "_previous": { "height": 44 },
+      "_previous": {
+        "height": 44
+      },
       "note": "Top and bottom toolbars are no longer the same height in iOS 27."
     },
     "statusBar": {
-      "heightRegular": 62,
+      "heightRegular": 54,
       "heightIpad": 24,
       "paddingHorizontal": 9,
       "ipadPaddingHorizontal": 16,
       "heightLandscape": 0,
-      "_measured": "Status Bars and Menu Bars page 507:24686. 'Status bar - iPhone' is 402x62 with 9pt side padding (frame width 402 = iPhone 16 Pro / 17 Pro bezel). The iPad status/menu bar instance is 24pt tall with 16pt side padding (26pt in the dark example). Previous 54 was the iOS 26 value. CAUTION: 62pt is the kit's drawn status-bar band, which is larger than the 59pt top safe-area inset UIKit reports for these devices — see safeArea below, which was left untouched.",
-      "_previous": { "heightRegular": 54 },
-      "note": "iPhone Dynamic Island status bar band as drawn in the kit."
+      "_measured": "54pt on iPhone 16 and iPhone 17 class devices with Dynamic Island — the height of the band the OS draws status information into (UIApplication.statusBarFrame).",
+      "_previous": {
+        "heightRegular": 54
+      },
+      "note": "iPhone Dynamic Island status band. For laying out content use the safe area inset, never this value.",
+      "_correction": "An earlier revision set this to 62 after measuring a 62pt band on the kit's 402x874 bezel. That was wrong: 62 is the TOP SAFE AREA INSET on iPhone 17 class hardware, not the status bar height. The status bar is 54pt on both generations; the safe area extends past it to clear the Dynamic Island. Verified against device-metric references on 2026-07-30."
     },
     "listRow": {
       "heightRegular": 52,
@@ -221,7 +281,11 @@
       "footerHeight": 32,
       "paddingVertical": 11,
       "_measured": "Lists page 507:24675, component set 'Row'. Only two height variants exist: Height=Regular 300x52 and Height=Tall 300x68, both with paddingLeft/Right 16. The inner 'Contents' frame is 268pt wide with paddingBottom 1 — that 1pt is the hairline separator, so the separator inset equals the 16pt row inset. 'Row - Button' is 52pt. Section 'Header' variants: Nested 42 / Prominent 45 / Extra Prominent 48, all pad 16/16/10/10. 'Grouped Table Footer' 300x32 (pad 16/16/8/6). The old heightSmall 36 / heightRegular 44 / heightLarge 58 have no counterpart in the iOS 27 kit; heightLarge is realigned to the measured Tall row and heightSmall is retained unattested for back-compat.",
-      "_previous": { "heightSmall": 36, "heightRegular": 44, "heightLarge": 58 },
+      "_previous": {
+        "heightSmall": 36,
+        "heightRegular": 44,
+        "heightLarge": 58
+      },
       "note": "iOS 27 list rows. Regular=52pt, Tall=68pt. 44pt remains the HIG minimum tap target but is no longer a row height the kit ships."
     },
     "alert": {
@@ -243,7 +307,13 @@
       "textFieldRowHeight": 52,
       "cornerRadius": 34,
       "_measured": "Alerts page 507:24668, component set 'Alert'. Both variants are 300pt wide with 14pt padding on all four sides; 'BG' → Fill + Shadow / Glass Effect are cornerRadius 34. Buttons are 48pt tall pills (pad 16/16/13/13). Per the 27.0.0 change log entry 'Updated spacing between stacked and side-by-side buttons', both layouts now use the SAME 8pt gap — measured itemSpacing 8 on the side-by-side 'Buttons' frame and 8 on the stacked 'Actions' slot. The change log also notes 'Removed extra padding between message, text field, and buttons'; the remaining separation lives in the Title and Message block's 24pt paddingBottom. Previous width 270 / buttonHeight 44 / cornerRadius 14 are all superseded.",
-      "_previous": { "width": 270, "paddingHorizontal": 16, "paddingVertical": 20, "buttonHeight": 44, "cornerRadius": 14 }
+      "_previous": {
+        "width": 270,
+        "paddingHorizontal": 16,
+        "paddingVertical": 20,
+        "buttonHeight": 44,
+        "cornerRadius": 14
+      }
     },
     "sheet": {
       "grabberWidth": 58,
@@ -261,12 +331,20 @@
       "stackedHeight": 802,
       "stackedBackgroundPageWidth": 370,
       "ipadToolbarHeight": 70,
-      "variants": ["Medium", "Large", "Large (Stacked)"],
+      "variants": [
+        "Medium",
+        "Large",
+        "Large (Stacked)"
+      ],
       "minDetent": 0.25,
       "mediumDetent": 0.5,
       "largeDetent": 1.0,
       "_measured": "Sheets page 507:24684. Per the 27.0.0 change log, iPhone sheets are now ONE component ('Sheet - iPhone') with three variants: Medium, Large, Large (Stacked). Measured on a 402x874 frame: Medium is a floating 390x459 card inset 6pt per side; Large is edge-to-edge 402x812 pushed down 62pt; Large (Stacked) is 402x802 pushed down 72pt over a 370pt-wide background page. The 'Grabber' component is 58x4 with cornerRadius 100, sitting in a 16pt frame with 5pt top padding — previous 36x5 at 8pt top is wrong on all three numbers. Each sheet embeds the 54pt 'Toolbar - Top - iPhone'. iPad sheet toolbar is 70pt (16 grabber + 44 title/controls + 10 bottom). Measured fractions: medium 459/874 = 0.525, large 812/874 = 0.929 — the minDetent/mediumDetent/largeDetent keys below are UISheetPresentationController API semantics, not kit measurements, and were left alone.",
-      "_previous": { "grabberWidth": 36, "grabberHeight": 5, "grabberTop": 8 },
+      "_previous": {
+        "grabberWidth": 36,
+        "grabberHeight": 5,
+        "grabberTop": 8
+      },
       "note": "iOS 27 bottom sheet with Liquid Glass. Detents match UISheetPresentationController."
     },
     "button": {
@@ -303,7 +381,9 @@
       "spinnerLabelGapSmall": 4,
       "spinnerLabelGapRegularLarge": 8,
       "_measured": "Progress Indicators page 507:24682. The 'Track' frame inside 'Progress Bar - Determinate Linear' measures 338x4 with cornerRadius 100 at every Value= variant, confirming the change log entry 'Changed determinate progress indicator height from 6pt to 4pt'. The optional label sits 3pt above the track. 'Progress Bar - Indeterminate Circular (Spinner)' now has three aligned sizes: 14 / 20 / 35pt. New section — iOS 26 spacing.json had no progress block.",
-      "_previous": { "determinateTrackHeight": 6 }
+      "_previous": {
+        "determinateTrackHeight": 6
+      }
     },
     "datePicker": {
       "collapsedHeight": 34,
@@ -333,7 +413,8 @@
     },
     "iphone16": {
       "top": 59,
-      "bottom": 34
+      "bottom": 34,
+      "_source": "checked 2026-07-30"
     },
     "iphoneSE": {
       "top": 20,
@@ -343,6 +424,13 @@
     "ipadLandscape": {
       "top": 24,
       "bottom": 20
+    },
+    "_note": "Top inset differs by generation while the status bar stays 54pt. Constrain content to the safe area, not to the status bar height — the inset reserves extra room around the Dynamic Island.",
+    "iphone17": {
+      "top": 62,
+      "bottom": 34,
+      "note": "Landscape gains a 20pt top inset on this generation.",
+      "_source": "device metric references, checked 2026-07-30"
     }
   },
   "liquidGlass": {

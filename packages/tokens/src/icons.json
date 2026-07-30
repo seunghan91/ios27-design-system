@@ -20,7 +20,7 @@
     "size": 1024,
     "unit": "px",
     "scale": "1x",
-    "_note": "One 1024x1024 source serves iOS, iPadOS, macOS, and watchOS. Design on the full canvas; the system applies the platform mask. Do NOT bake the mask, an outer shadow, or a background plate into the artwork.",
+    "_note": "Design on the full canvas; the system applies the platform mask. Do NOT bake the mask, an outer shadow, or a background plate into the artwork.",
     "platforms": [
       "iOS",
       "iPadOS",
@@ -34,11 +34,14 @@
       "watchos": "circle"
     },
     "squircle": {
-      "_measured": true,
+      "_description": "Apple's outline is a continuous-curvature squircle. Apple publishes no formula; the accepted practical reconstruction is a corner radius of 22.37% of the side PLUS 60% corner smoothing (Figma's \"iOS\" preset).",
+      "cornerRadiusRatio": 0.2237,
+      "cornerSmoothing": 0.6,
+      "_radiusNote": "This is the PARAMETER radius that design tools expose, not the extent of the visible curve.",
       "curvatureExtentRatio": 0.3643,
-      "_curvatureNote": "Measured from the template's App Icon Shape vector: the corner curve departs the straight edge 373px from the corner on a 1024px canvas (36.43%). Apple's shape is a continuous-curvature squircle, NOT a rounded rectangle — a CSS border-radius set to this ratio will not match. Use an SVG superellipse mask when accuracy matters.",
-      "cssApproxRadiusRatio": 0.2237,
-      "_cssApproxNote": "Visual approximation for border-radius only. Reads close at small sizes; diverges at large ones."
+      "_extentNote": "Measured on the template's App Icon Shape vector: the edge stops being straight 373px from the corner on a 1024px canvas. This is LARGER than the parameter radius because continuous-corner smoothing moves the control points along the edges, blending the arc into the straight run. The two numbers describe different things and neither contradicts the other.",
+      "_cssWarning": "border-radius draws a circular arc, so no single border-radius value reproduces the shape. border-radius: 22.37% is a visual approximation that reads acceptably at small sizes. For accuracy use an SVG path or a squircle library that supports corner smoothing.",
+      "_unpublished": "No Apple-published superellipse exponent or control-point table exists. Reverse-engineered reconstructions (squircle.js, Liam Rosenfeld's icon analysis) converge on radius 22.37% + smoothing 60%."
     },
     "safeAreas": {
       "_measured": "Grid > Circles in the template",
@@ -64,6 +67,19 @@
       "divisions": 8,
       "diagonals": 2,
       "_note": "128px steps on a 1024px canvas, plus both diagonals. Guides only — the template marks them 'Do not export'."
+    },
+    "layoutSizes": {
+      "_source": "Apple Human Interface Guidelines, App icons",
+      "ios": 1024,
+      "ipados": 1024,
+      "macos": 1024,
+      "watchos": 1088,
+      "tvos": {
+        "width": 800,
+        "height": 480
+      },
+      "visionos": 1024,
+      "_correction": "Apple's App Icon Template is titled \"for iOS, iPadOS, macOS and watchOS 27\" and draws a single 1024 canvas. That names the platforms the template serves; it is NOT a statement that watchOS moved to 1024. The HIG still specifies 1088x1088 for the watchOS layout size. An earlier revision of this file inferred a shared 1024 canvas from the template title — that was wrong."
     }
   },
   "appearances": {

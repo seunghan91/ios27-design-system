@@ -207,7 +207,7 @@
       "largeTitle": 40
     },
     "_dynamicTypeNote": "ax1..ax5 are the five accessibility content-size categories (accessibilityMedium/Large/ExtraLarge/ExtraExtraLarge/ExtraExtraExtraLarge). The iOS 26 extraction omitted the four title styles here because no published flat table covered them; kit 27.0.2 draws all eleven styles at every AX size, so the title rows below are now measured rather than omitted. Two of those measured cells are self-inconsistent inside the kit — see _axTitleAnomalies. Where exactness matters on Apple platforms, still resolve at runtime via UIFont.preferredFont(forTextStyle:) under the relevant .accessibility* trait.",
-    "_axTitleAnomalies": "Two AX title cells are recorded exactly as the kit draws them even though the kit contradicts itself: (1) ax4.title3 = 43 is byte-identical to ax3.title3 = 43 and falls BELOW ax4.body = 47, inverting the hierarchy; the surrounding steps (31, 37, 43, ?, 55) advance by 6, which would put the intended value at 49. (2) ax2.title2 = 43 is identical to ax2.title1 = 43, while ax3..ax5 title2 advances 44, 50, 56 by 6, which would put the intended value near 38. Both read as duplicated layers in the kit. No corrected number is substituted here — resolve these two cells at runtime rather than trusting them.",
+    "_axTitleAnomalies": "Two kit cells were self-contradictory and are handled differently now that Apple's HIG table has been checked.\nax2.title2: the kit shows 43, identical to ax2.title1. Apple's HIG larger-accessibility-type-size table gives 39. The HIG wins — corrected from 43 to 39.\nax4.title3: the kit shows 43, identical to ax3.title3 and smaller than ax4.body, which inverts the hierarchy. Apple's published HIG tables cover AX1, AX2, AX3, and AX5 but the AX4 title rows are not in the public table, so there is no authoritative replacement value. The kit value is kept verbatim and flagged; resolve it at runtime via UIFontMetrics rather than trusting this number.\nVerified against Apple HIG typography (iOS/iPadOS larger accessibility type sizes) on 2026-07-30: AX1 44/38/34/31, AX2 48/43/39/37, AX3 52/48/44/43, AX5 60/58/56/55 for largeTitle/title1/title2/title3.",
     "ax1": {
       "caption2": 20,
       "caption1": 22,
@@ -230,7 +230,7 @@
       "body": 33,
       "headline": 33,
       "title3": 37,
-      "title2": 43,
+      "title2": 39,
       "title1": 43,
       "largeTitle": 48
     },
@@ -272,6 +272,12 @@
       "title2": 56,
       "title1": 58,
       "largeTitle": 60
+    },
+    "_hig": {
+      "_source": "Apple Human Interface Guidelines — Typography, iOS/iPadOS larger accessibility type sizes",
+      "_checked": "2026-07-30",
+      "_confirmed": "Title styles DO scale through the full accessibility range; Apple publishes their sizes for AX1, AX2, AX3, and AX5.",
+      "_ax4Gap": "AX4 title rows are absent from the public HIG table. Values here for ax4 titles come from the kit and are unverified."
     }
   },
   "weights": {

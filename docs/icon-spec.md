@@ -33,26 +33,40 @@ bottom edges, considerably subtler.
 *Measured from Apple's official App Icon Template for iOS, iPadOS, macOS and
 watchOS 27 (Figma community file 1645923469870515372) on 2026-07-29.*
 
-One **1024 × 1024** source serves all four platforms — iOS, iPadOS, macOS, and
-watchOS. The system applies the platform mask: squircle for iOS/iPadOS/macOS,
-circle for watchOS.
+**1024 × 1024** for iOS, iPadOS, and macOS. **watchOS remains 1088 × 1088** per the
+HIG — the template is *titled* "for iOS, iPadOS, macOS and watchOS 27" and draws a
+single 1024 canvas, but that names the platforms it serves, not a shared canvas
+size. The system applies the platform mask: squircle for iOS/iPadOS/macOS, circle
+for watchOS.
+
+| Platform | Layout size | Mask |
+|---|---|---|
+| iOS / iPadOS / macOS | 1024 × 1024 | Squircle |
+| watchOS | **1088 × 1088** | Circle |
+| visionOS | 1024 × 1024 | Circle |
+| tvOS | 800 × 480 | Rounded rectangle |
 
 Design on the full canvas. Do **not** bake the platform mask, an outer shadow, or
 a background plate into the artwork.
 
-### The corner is not a rounded rectangle
+### The corner: two numbers that measure different things
 
-Apple's outline is a **continuous-curvature squircle**. Measured on the
-template's `App Icon Shape` vector, the corner curve leaves the straight edge
-**373px from the corner on a 1024px canvas — 36.43%**.
+Apple's outline is a **continuous-curvature squircle** and Apple publishes no
+formula for it. Two figures circulate, and both are correct:
 
-A CSS `border-radius` set to that ratio will *not* match; `border-radius` is a
-circular arc that starts and ends abruptly. For web work:
-
-| Need | Use |
+| Figure | What it is |
 |---|---|
-| Accurate shape | SVG superellipse mask / path |
-| Quick visual approximation | `border-radius: 22.37%` — close at small sizes, diverges at large ones |
+| **22.37%** of the side | The **parameter radius** design tools expose. Pair it with **60% corner smoothing** (Figma's "iOS" preset) to reproduce Apple's shape. |
+| **36.43%** of the side | Where the edge **stops being straight** — measured at 373px on the template's 1024px `App Icon Shape` vector. |
+
+The extent is larger than the radius because continuous-corner smoothing moves the
+control points along the edges, easing the arc into the straight run instead of
+meeting it at a tangent. An earlier revision of this document treated 22.37% as
+merely a bad approximation of 36.43%; that was a misreading.
+
+**For the web:** `border-radius` draws a circular arc, so no single value
+reproduces the shape. `border-radius: 22.37%` reads acceptably at small sizes. For
+accuracy use an SVG path or a squircle library that supports corner smoothing.
 
 ### Safe areas
 

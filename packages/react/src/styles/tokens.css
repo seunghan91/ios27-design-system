@@ -186,7 +186,7 @@
   /* -- Layout ------------------------------------------------------------ */
   /* Chrome heights measured from Apple's iOS 27 UI Kit 27.0.2 (2026-07-29).
      iOS 27 raised all three; the iOS 26 values are noted for reference. */
-  --safe-area-top: 59px;          /* UIKit inset. The kit draws a 62px status band. */
+  --safe-area-top: 59px;          /* iPhone 16 class. iPhone 17 class is 62px. */
   --safe-area-bottom: 34px;
   --content-inset: 16px;
   --list-row-height: 52px;        /* was 44 */
