@@ -154,6 +154,10 @@ function generateMaterialsCSS(mat) {
   const OSCALE = `calc(${_o.base} + ${_o.slope} * ${TVAR})`;
   const BSCALE = `calc(${_b.base} + ${_b.slope} * ${TVAR})`;
   const wa = mat.webApproximation?.backdropBlur || {};
+  // Saturation is not kit-attested — the kit exposes no filter stack. Blur alone
+  // renders as a flat milky wash because it averages colour away; Apple's material
+  // visibly boosts the chroma of what sits behind it.
+  const SAT = mat.webApproximation?.backdropSaturate ?? 1.8;
   const sizes = [['large', 'la'], ['medium', 'me'], ['small', 'sm']];
 
   // ── iOS 27 transparency slider ──
@@ -266,8 +270,8 @@ function generateMaterialsCSS(mat) {
     const blur = wa[size] ?? 12;
     const r = v.cornerRadius;
     css += `.ios27-liquid-glass-${k} {\n`;
-    css += `  backdrop-filter: blur(calc(${blur}px * ${BSCALE}));\n`;
-    css += `  -webkit-backdrop-filter: blur(calc(${blur}px * ${BSCALE}));\n`;
+    css += `  backdrop-filter: blur(calc(${blur}px * ${BSCALE})) saturate(${SAT});\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${blur}px * ${BSCALE})) saturate(${SAT});\n`;
     css += `  background-color: rgba(var(--ios27-glass-${k}-rgb), calc(var(--ios27-glass-${k}-alpha) * ${OSCALE}));\n`;
     css += `  background-image: linear-gradient(var(--ios27-glass-${k}-overlay), var(--ios27-glass-${k}-overlay));\n`;
     css += `  border-radius: ${r}px;\n`;
@@ -298,8 +302,8 @@ function generateMaterialsCSS(mat) {
 
   if (lg.clear) {
     css += `.ios27-liquid-glass-clear {\n`;
-    css += `  backdrop-filter: blur(calc(${wa.clear ?? 7}px * ${BSCALE}));\n`;
-    css += `  -webkit-backdrop-filter: blur(calc(${wa.clear ?? 7}px * ${BSCALE}));\n`;
+    css += `  backdrop-filter: blur(calc(${wa.clear ?? 12}px * ${BSCALE})) saturate(${SAT});\n`;
+    css += `  -webkit-backdrop-filter: blur(calc(${wa.clear ?? 12}px * ${BSCALE})) saturate(${SAT});\n`;
     css += `  background-color: var(--ios27-glass-clear-overlay);\n`;
     css += `  border-radius: ${lg.clear.cornerRadius}px;\n`;
     css += `  box-shadow: 0 ${lg.clear.shadow.offsetY}px ${lg.clear.shadow.blur}px ${rgba(lg.clear.shadow)};\n`;
