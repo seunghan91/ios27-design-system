@@ -171,6 +171,16 @@ Two things the kit cannot give us: Figma's `GLASS` effect hides its blur radius
 from the REST API (so `backdropBlur` stays a web approximation), and the
 transparency slider is a runtime setting with no kit representation.
 
+**What the kit got wrong, caught by measuring the platform instead.** Dynamic
+Type and the system fill colours were re-measured on an iOS 26.5 simulator
+through UIKit (`UIFont.preferredFont(forTextStyle:compatibleWith:)` and
+`UIColor.resolvedColor(with:)`). That found two kit defects — `ax2.title2` and
+`ax4.title3` — supplied the `fills` values the kit could not render, and
+confirmed that increased-contrast colour variants are still real. Every other
+Dynamic Type cell matched the kit exactly. Re-measure when an iOS 27 runtime is
+available; base metrics and system colours were identical between the 26 and 27
+kits, which is why these are recorded for 27.
+
 ### What the measurements corrected
 
 Earlier versions of this repo described the iOS 27 material from Apple's WWDC

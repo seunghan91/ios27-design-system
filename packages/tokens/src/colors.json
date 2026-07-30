@@ -28,7 +28,9 @@
       ],
       "notes": "Unused cells in the kit's swatch grids are filled with a sentinel (systemRed, VariableID:509:77471) or a duplicate of the primary variable; those were excluded. iOS still defines three background levels — no quaternary background exists."
     },
-    "increasedContrastRemoved": "Apple removed the Increased Contrast APPEARANCE MODE from the iOS 27 Figma kit's Colors page (change log 27.0.0: \"limited subcomponent support interfering with light and dark appearance mode switching\"). That is a design-tooling change only. Increase Contrast remains a user setting in Settings > Accessibility > Display & Text Size, the system colors still resolve to increased-contrast variants when it is on, and apps must still honor it — Apple's Color guidelines continue to say so. Use semantic system colors and the platform resolves the variant; do not hard-code palettes. The IC values below are kept for back-compat and are no longer a separate authoring mode."
+    "increasedContrastRemoved": "Apple removed the Increased Contrast APPEARANCE MODE from the iOS 27 Figma kit's Colors page (change log 27.0.0: \"limited subcomponent support interfering with light and dark appearance mode switching\"). That is a design-tooling change only. Increase Contrast remains a user setting in Settings > Accessibility > Display & Text Size, the system colors still resolve to increased-contrast variants when it is on, and apps must still honor it — Apple's Color guidelines continue to say so. Use semantic system colors and the platform resolves the variant; do not hard-code palettes. The IC values below are kept for back-compat and are no longer a separate authoring mode.",
+    "runtimeVerified": "MEASURED at runtime on an iOS 26.5 simulator via UIKit on 2026-07-30 (UIFont.preferredFont(forTextStyle:compatibleWith:) and UIColor.resolvedColor(with:)). Recorded for iOS 27 because base metrics and system colours measured identical between the iOS 26 and 27 kits; re-measure when an iOS 27 runtime is installed.",
+    "increasedContrastStillReal": "Runtime check confirms increased-contrast variants are real and differ from the regular ones, so apps must keep honoring the setting: systemFill light 0.20 -> 0.28, secondaryLabel 0.60 -> 0.80, systemBlue #0088ff -> #1e6ef4. Only the Figma kit dropped increased contrast as an AUTHORING MODE; the platform did not drop the setting or the colour variants. Use semantic system colours and let the platform resolve them."
   },
   "_deprecated": {
     "increasedContrast": {
@@ -338,10 +340,10 @@
     }
   },
   "fills": {
-    "_source": "UNVERIFIED against iOS 27 UI Kit 27.0.2 — carried over from the iOS 26 kit (2026-03-27). The kit's 'Fills' swatch grid (node 5532:8407) is bound to the label color variables, so it cannot be read as fill values; see _reference.measurement.notMeasured.",
+    "_source": "MEASURED at runtime on an iOS 26.5 simulator via UIKit on 2026-07-30 (UIFont.preferredFont(forTextStyle:compatibleWith:) and UIColor.resolvedColor(with:)). Recorded for iOS 27 because base metrics and system colours measured identical between the iOS 26 and 27 kits; re-measure when an iOS 27 runtime is installed. Supersedes the UNVERIFIED status: the kit's Fills grid is bound to label variables and could not be read, so these come from the platform itself.",
     "primary": {
       "light": {
-        "hex": "#787878",
+        "hex": "#787880",
         "a": 0.2
       },
       "dark": {

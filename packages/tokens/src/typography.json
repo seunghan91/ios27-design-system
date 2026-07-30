@@ -73,7 +73,7 @@
       "italic": "Regular Italic",
       "emphasizedItalic": "Semibold Italic",
       "looseLineHeight": 23,
-      "_kitDefect": "In kit 27.0.2 the shared style 'Callout/Emphasized' (6:55735) resolves to SFPro-SemiboldItalic — the same face as 'Callout/Emphasized Italic' — in all four label-color specimen groups. Every sibling style (Body, Subheadline, Footnote, Caption 1, Caption 2) pairs Emphasized with the upright Semibold face, so this is an authoring slip in the kit, not an Apple spec change. 'Semibold' is kept here."
+      "_kitDefect": "The kit's Callout/Emphasized resolves to the italic face. The runtime emphasized face is .SFUI-Semibold (upright), so this is a kit authoring slip and was not propagated."
     },
     "subheadline": {
       "fontSize": 15,
@@ -101,7 +101,7 @@
       "emphasized": "Semibold",
       "italic": "Regular Italic",
       "emphasizedItalic": "Semibold Italic",
-      "_measuredChange": "Was Medium / Medium Italic (iOS 26 extraction). Kit 27.0.2 ships 'Caption1/Emphasized' as SFPro-Semibold and 'Caption1/Emphasized Italic' as SFPro-SemiboldItalic, consistent across all four label-color specimen groups."
+      "_measuredChange": "Emphasized weight is Semibold, not Medium. Confirmed twice: all four kit specimen groups, and the runtime emphasized face resolves to .SFUI-Semibold."
     },
     "caption2": {
       "fontSize": 11,
@@ -207,7 +207,7 @@
       "largeTitle": 40
     },
     "_dynamicTypeNote": "ax1..ax5 are the five accessibility content-size categories (accessibilityMedium/Large/ExtraLarge/ExtraExtraLarge/ExtraExtraExtraLarge). The iOS 26 extraction omitted the four title styles here because no published flat table covered them; kit 27.0.2 draws all eleven styles at every AX size, so the title rows below are now measured rather than omitted. Two of those measured cells are self-inconsistent inside the kit — see _axTitleAnomalies. Where exactness matters on Apple platforms, still resolve at runtime via UIFont.preferredFont(forTextStyle:) under the relevant .accessibility* trait.",
-    "_axTitleAnomalies": "Two kit cells were self-contradictory and are handled differently now that Apple's HIG table has been checked.\nax2.title2: the kit shows 43, identical to ax2.title1. Apple's HIG larger-accessibility-type-size table gives 39. The HIG wins — corrected from 43 to 39.\nax4.title3: the kit shows 43, identical to ax3.title3 and smaller than ax4.body, which inverts the hierarchy. Apple's published HIG tables cover AX1, AX2, AX3, and AX5 but the AX4 title rows are not in the public table, so there is no authoritative replacement value. The kit value is kept verbatim and flagged; resolve it at runtime via UIFontMetrics rather than trusting this number.\nVerified against Apple HIG typography (iOS/iPadOS larger accessibility type sizes) on 2026-07-30: AX1 44/38/34/31, AX2 48/43/39/37, AX3 52/48/44/43, AX5 60/58/56/55 for largeTitle/title1/title2/title3.",
+    "_axTitleAnomalies": "Resolved by runtime measurement. The kit's ax4.title3 (43) duplicated ax3.title3 and sat below ax4.body, inverting the hierarchy; the runtime gives 49, which restores the 6pt step across 31/37/43/49/55 and keeps title3 above body. The kit's ax2.title2 (43) duplicated ax2.title1; both Apple's HIG table and the runtime give 39. Both kit cells were defects, not spec.",
     "ax1": {
       "caption2": 20,
       "caption1": 22,
@@ -255,7 +255,7 @@
       "callout": 44,
       "body": 47,
       "headline": 47,
-      "title3": 43,
+      "title3": 49,
       "title2": 50,
       "title1": 53,
       "largeTitle": 56
@@ -278,7 +278,8 @@
       "_checked": "2026-07-30",
       "_confirmed": "Title styles DO scale through the full accessibility range; Apple publishes their sizes for AX1, AX2, AX3, and AX5.",
       "_ax4Gap": "AX4 title rows are absent from the public HIG table. Values here for ax4 titles come from the kit and are unverified."
-    }
+    },
+    "_runtimeVerified": "MEASURED at runtime on an iOS 26.5 simulator via UIKit on 2026-07-30 (UIFont.preferredFont(forTextStyle:compatibleWith:) and UIColor.resolvedColor(with:)). Recorded for iOS 27 because base metrics and system colours measured identical between the iOS 26 and 27 kits; re-measure when an iOS 27 runtime is installed."
   },
   "weights": {
     "ultraLight": 100,
