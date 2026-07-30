@@ -1,6 +1,6 @@
 {
   "name": "@ios27_design_system/tokens",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "iOS 27 design tokens — colors, typography, materials, spacing, animations, app icons (Light/Dark/IC modes)",
   "type": "module",
   "exports": {
