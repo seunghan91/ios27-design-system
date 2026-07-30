@@ -74,5 +74,8 @@
     "type": "git",
     "url": "git+https://github.com/seunghan91/ios27-design-system.git",
     "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

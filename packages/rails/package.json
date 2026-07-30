@@ -32,5 +32,8 @@
     "url": "git+https://github.com/seunghan91/ios27-design-system.git",
     "directory": "packages/rails"
   },
-  "_note": "CSS + Stimulus + ERB package: no JS entry point."
+  "_note": "CSS + Stimulus + ERB package: no JS entry point.",
+  "publishConfig": {
+    "access": "public"
+  }
 }

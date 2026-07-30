@@ -33,5 +33,8 @@
     "url": "git+https://github.com/seunghan91/ios27-design-system.git",
     "directory": "packages/svelte"
   },
-  "_note": "CSS-only package: import the stylesheets directly."
+  "_note": "CSS-only package: import the stylesheets directly.",
+  "publishConfig": {
+    "access": "public"
+  }
 }
