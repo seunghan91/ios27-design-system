@@ -944,21 +944,77 @@ h2 {
   font-family: ui-monospace, Menlo, monospace;
 }
 
-/* glass — needs something behind it to actually read as glass */
+/* glass — the blur only reads if there is real detail behind it, so the stage
+   carries type and shapes rather than a flat wash. */
 .glass-stage {
   position: relative; border-radius: var(--ios27-radius-lg); overflow: hidden;
-  padding: var(--ios27-space-5) var(--ios27-space-4);
+  padding: var(--ios27-space-6) var(--ios27-space-5);
   background:
-    radial-gradient(at 18% 22%, var(--ios27-color-accent-blue) 0, transparent 45%),
-    radial-gradient(at 82% 18%, var(--ios27-color-accent-pink) 0, transparent 45%),
-    radial-gradient(at 50% 88%, var(--ios27-color-accent-orange) 0, transparent 50%);
+    radial-gradient(at 12% 18%, var(--ios27-color-accent-blue) 0, transparent 42%),
+    radial-gradient(at 88% 12%, var(--ios27-color-accent-pink) 0, transparent 40%),
+    radial-gradient(at 72% 82%, var(--ios27-color-accent-orange) 0, transparent 44%),
+    radial-gradient(at 26% 88%, var(--ios27-color-accent-purple) 0, transparent 44%),
+    var(--ios27-color-accent-indigo);
 }
-.glass-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--ios27-space-3); }
-.glass-row > div {
-  padding: var(--ios27-space-4) var(--ios27-space-3); text-align: center;
-  font-size: var(--ios27-font-footnote-size); color: #fff;
+/* Detail behind the panels — this is what the blur acts on. */
+.glass-stage__bed {
+  position: absolute; inset: 0; pointer-events: none;
+  font-weight: 700; font-size: 44px; letter-spacing: -1px; line-height: 1.05;
+  color: rgba(255, 255, 255, 0.34);
+  padding: var(--ios27-space-4) var(--ios27-space-5);
+  overflow: hidden; user-select: none;
+}
+.glass-stage__bed span { display: block; white-space: nowrap; }
+.glass-stage__bed i {
+  position: absolute; border-radius: var(--ios27-radius-full);
+  background: rgba(255, 255, 255, 0.5);
+}
+.glass-grid {
+  position: relative;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--ios27-space-4);
+}
+.gtile {
   border-radius: var(--ios27-radius-glass);
+  padding: var(--ios27-space-4) var(--ios27-space-3);
+  min-height: 118px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  /* Glass carries label colors, not hardcoded white — the panel is light in
+     light mode and dark in dark mode, so white text vanished on the opaque
+     variants (measured 1.32:1 against the medium panel). */
+  color: var(--ios27-color-label-primary);
 }
+.gtile b { font-size: var(--ios27-font-subheadline-size); }
+.gtile em {
+  font-style: normal; font-size: var(--ios27-font-caption2-size);
+  color: var(--ios27-color-label-secondary);
+}
+.gtile .dots { display: flex; gap: 5px; }
+.gtile .dots i {
+  width: 15px; height: 15px; border-radius: var(--ios27-radius-full);
+  background: var(--ios27-color-fill-secondary);
+}
+.gcaption {
+  margin-top: var(--ios27-space-2); font-size: 11px;
+  color: var(--ios27-color-label-tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+/* transparency slider — the iOS 27 feature that replaced the binary toggle */
+.slider-row { display: flex; align-items: center; gap: var(--ios27-space-3); flex-wrap: wrap; }
+.slider-row input[type="range"] { flex: 1 1 220px; accent-color: var(--ios27-color-accent-blue); }
+.slider-row output {
+  font-family: ui-monospace, Menlo, monospace; font-size: var(--ios27-font-footnote-size);
+  font-variant-numeric: tabular-nums; min-width: 3.2em;
+}
+.presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: var(--ios27-space-3); }
+.presets button {
+  font: inherit; font-size: var(--ios27-font-caption1-size);
+  padding: 5px 11px; border-radius: var(--ios27-radius-full); border: 0; cursor: pointer;
+  background: var(--ios27-color-fill-secondary); color: var(--ios27-color-label-primary);
+}
+.presets button[aria-pressed="true"] { background: var(--ios27-color-accent-blue); color: #fff; }
 
 /* install */
 pre {
@@ -979,7 +1035,7 @@ a { color: var(--ios27-color-accent-blue); }
       <code>@ios27_design_system/tokens</code> — no copied colors,
       no bridging layer.
     </p>
-    <span class="pill">tokens v1.0.0</span>
+    <span class="pill">tokens v1.0.1</span>
   </header>
 
   <section>
@@ -1199,13 +1255,112 @@ a { color: var(--ios27-color-accent-blue); }
 
   <section>
     <h2>Liquid Glass</h2>
-    <p class="hint">Utility classes from <code>tokens/css/materials</code>, over a busy backdrop so the blur is visible.</p>
-    <div class="glass-stage"><div class="glass-row">
-      <div class="ios27-liquid-glass-sm">Small</div>
-      <div class="ios27-liquid-glass-me">Medium</div>
-      <div class="ios27-liquid-glass-la">Large</div>
-      <div class="ios27-liquid-glass-clear">Clear</div>
-    </div></div>
+    <p class="hint">
+      iOS 27 replaced the binary Reduce Transparency toggle with a system-wide
+      slider. Drag it — one custom property scales opacity and blur together
+      across every panel below.
+    </p>
+
+    <div class="card" style="margin-bottom: var(--ios27-space-4)">
+      <div class="slider-row">
+        <label for="tr">Transparency</label>
+        <input id="tr" type="range" min="0" max="1" step="0.01" value="0.5">
+        <output id="trOut"></output>
+      </div>
+      <div class="presets" id="presets">
+        <button data-v="0">Fully tinted</button>
+        <button data-v="0.25">Tinted</button>
+        <button data-v="0.5" aria-pressed="true">Default</button>
+        <button data-v="0.75">Clear</button>
+        <button data-v="1">Ultra clear</button>
+      </div>
+      <div class="readout" id="trReadout"></div>
+    </div>
+
+    <div class="glass-stage">
+      <div class="glass-stage__bed" aria-hidden="true">
+        <span>Liquid Glass</span>
+        <span>refracts what</span>
+        <span>sits behind it</span>
+        <i style="width:120px;height:120px;right:6%;top:14%"></i>
+        <i style="width:64px;height:64px;left:38%;bottom:8%"></i>
+      </div>
+      <div class="glass-grid">
+        <div>
+          <div class="gtile ios27-liquid-glass-sm">
+            <div><b>Small</b><br><em>Controls, small chrome</em></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-liquid-glass-sm</div>
+        </div>
+        <div>
+          <div class="gtile ios27-liquid-glass-me">
+            <div><b>Medium</b><br><em>Toolbars, tab bars</em></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-liquid-glass-me</div>
+        </div>
+        <div>
+          <div class="gtile ios27-liquid-glass-la">
+            <div><b>Large</b><br><em>Sheets, sidebars</em></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-liquid-glass-la</div>
+        </div>
+        <div>
+          <div class="gtile ios27-liquid-glass-clear">
+            <div><b>Clear</b><br><em>Over media</em></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-liquid-glass-clear</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Materials</h2>
+    <p class="hint">Background materials, over the same backdrop.</p>
+    <div class="glass-stage">
+      <div class="glass-stage__bed" aria-hidden="true">
+        <span>Thin to thick</span>
+        <span>chrome layers</span>
+        <i style="width:96px;height:96px;left:8%;bottom:12%"></i>
+        <i style="width:140px;height:140px;right:10%;top:8%"></i>
+      </div>
+      <div class="glass-grid">
+        <div>
+          <div class="gtile ios27-material-ultrathin"><div><b>Ultra thin</b></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-material-ultrathin</div>
+        </div>
+        <div>
+          <div class="gtile ios27-material-thin"><div><b>Thin</b></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-material-thin</div>
+        </div>
+        <div>
+          <div class="gtile ios27-material-regular"><div><b>Regular</b></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-material-regular</div>
+        </div>
+        <div>
+          <div class="gtile ios27-material-thick"><div><b>Thick</b></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-material-thick</div>
+        </div>
+        <div>
+          <div class="gtile ios27-material-chrome"><div><b>Chrome</b></div>
+            <div class="dots"><i></i><i></i><i></i></div>
+          </div>
+          <div class="gcaption">.ios27-material-chrome</div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -1262,6 +1417,40 @@ buttons.forEach(b => b.addEventListener('click', () => {
 }));
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+
+/* ---- transparency slider -------------------------------------------------
+   One custom property drives every glass panel. The scale factors below are the
+   linear fit the token source documents (opacity 1.6 - 1.1v, blur 0.5 + 0.8v),
+   shown so the numbers are checkable against the rendered result.            */
+const tr = document.getElementById('tr');
+const trOut = document.getElementById('trOut');
+const trReadout = document.getElementById('trReadout');
+const presetBtns = [...document.querySelectorAll('#presets button')];
+const probe = document.querySelector('.ios27-liquid-glass-me');
+
+function applyTransparency(v, fromPreset) {
+  root.style.setProperty('--ios27-glass-transparency', String(v));
+  tr.value = String(v);
+  trOut.textContent = Number(v).toFixed(2);
+  presetBtns.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === Number(v))));
+  const cs = getComputedStyle(probe);
+  trReadout.innerHTML =
+    'opacity ×<b>' + (1.6 - 1.1 * v).toFixed(2) + '</b>' +
+    ' · blur ×<b>' + (0.5 + 0.8 * v).toFixed(2) + '</b>' +
+    ' → medium panel: <code>' + cs.backdropFilter + '</code>' +
+    ' <code>' + cs.backgroundColor + '</code>';
+}
+
+tr.addEventListener('input', () => applyTransparency(Number(tr.value)));
+presetBtns.forEach(b => b.addEventListener('click', () => applyTransparency(Number(b.dataset.v), true)));
+
+// prefers-reduced-transparency pins the property to 0 and must win — surface that
+// rather than letting the slider look broken.
+if (matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+  tr.disabled = true;
+  presetBtns.forEach(b => (b.disabled = true));
+}
+applyTransparency(0.5);
 
 // Do not clear data-theme on load — a host page may have set it, and the token
 // layer treats it as the explicit override. Reflect what is there instead.
