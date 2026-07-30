@@ -43,15 +43,25 @@ CSS `blur(L)` takes **L as the standard deviation**, not twice it —
 function." Convert device pixels to points by dividing by the screenshot scale (3 on
 a @3x device).
 
+One reviewer claimed browsers diverge from the spec here and implement sigma = L/2
+"for compatibility with other graphics software," which would put every radius below
+at half its correct value. Measured instead of argued: a step edge under
+`filter: blur(10px)` and `blur(20px)` was rendered in headless Chrome 150 and fitted
+the same way, giving sigma 9.70 and 19.70 (sigma/L = 0.970 and 0.985). Chrome
+implements sigma = L. The L/2 figure is the convention for `box-shadow`'s blur-radius,
+which is a different property.
+
 ## Results — iOS 26.5 simulator, iPhone 17 Pro, @3x
 
-| | veil alpha | tint | σ | CSS equivalent |
-|---|---|---|---|---|
-| `.glassEffect(.regular)` | **0.718** | (248,243,239) | 5.40pt | `blur(5.4px)` |
-| `.glassEffect(.clear)` | **0.075** | white | 1.37pt | `blur(1.4px)` |
-| control, outside panel | — | — | 0.17pt | ≈ 0 |
+| | veil alpha (R, G, B) | mean | tint | σ | CSS equivalent |
+|---|---|---|---|---|---|
+| `.glassEffect(.regular)` | 0.718 / 0.729 / 0.741 | **0.729** | (248,243,239) | 5.40pt | `blur(5.4px)` |
+| `.glassEffect(.clear)` | 0.075 / 0.075 / 0.075 | **0.075** | white | 1.37pt | `blur(1.4px)` |
+| control, outside panel | — | — | — | 0.17pt | ≈ 0 |
 
-Fit rmse 0.017 / 0.021 on normalised profiles.
+Fit rmse 0.017 / 0.021 on normalised profiles. Solve every channel, not just red —
+the veil is very slightly warm, so red alone reads 0.718 where the mean is 0.729. The
+shipped 0.7 x 1.05 = 0.735 sits 0.8% off the mean.
 
 `.regular` is a **72% veil** — the material genuinely is milky over colourful content.
 The kit's measured `bg.a = 0.7` is correct, and web reproductions that look "glassier"
