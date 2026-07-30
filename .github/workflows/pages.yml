@@ -22,6 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # live.html inlines the generated token CSS, and dist/ is gitignored, so
+      # rebuild here rather than serving whatever was committed last.
+      - name: Rebuild the live demo from the token pipeline
+        run: |
+          node packages/tokens/build.js
+          node packages/demo/build-live.mjs
+
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:

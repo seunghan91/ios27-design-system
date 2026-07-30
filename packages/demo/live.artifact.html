@@ -1,0 +1,1269 @@
+<style>
+/* ===== tokens.css ===== */
+/* iOS 27 Design Tokens — Colors */
+/* Auto-generated from tokens/colors.json */
+
+:root {
+  --ios27-color-accent-red: #ff383c;
+  --ios27-color-accent-orange: #ff8d28;
+  --ios27-color-accent-yellow: #ffcc00;
+  --ios27-color-accent-green: #34c759;
+  --ios27-color-accent-mint: #00c8b3;
+  --ios27-color-accent-teal: #00c3d0;
+  --ios27-color-accent-cyan: #00c0e8;
+  --ios27-color-accent-blue: #0088ff;
+  --ios27-color-accent-indigo: #6155f5;
+  --ios27-color-accent-purple: #cb30e0;
+  --ios27-color-accent-pink: #ff2d55;
+  --ios27-color-accent-brown: #ac7f5e;
+  --ios27-color-label-primary: #000000;
+  --ios27-color-label-secondary: #3c3c4399;
+  --ios27-color-label-tertiary: #3c3c434d;
+  --ios27-color-label-quaternary: #3c3c432e;
+  --ios27-color-bg-primary: #ffffff;
+  --ios27-color-bg-secondary: #f2f2f7;
+  --ios27-color-bg-tertiary: #ffffff;
+  --ios27-color-bg-primary-elevated: #ffffff;
+  --ios27-color-bg-secondary-elevated: #f2f2f7;
+  --ios27-color-bg-tertiary-elevated: #ffffff;
+  --ios27-color-bg-grouped-primary: #f2f2f7;
+  --ios27-color-bg-grouped-secondary: #ffffff;
+  --ios27-color-bg-grouped-tertiary: #f2f2f7;
+  --ios27-color-bg-grouped-primary-elevated: #f2f2f7;
+  --ios27-color-bg-grouped-secondary-elevated: #ffffff;
+  --ios27-color-bg-grouped-tertiary-elevated: #f2f2f7;
+  --ios27-color-fill-primary: #78788033;
+  --ios27-color-fill-secondary: #78788029;
+  --ios27-color-fill-tertiary: #7676801f;
+  --ios27-color-fill-quaternary: #74748014;
+  --ios27-color-gray-black: #000000;
+  --ios27-color-gray-gray: #8e8e93;
+  --ios27-color-gray-gray2: #aeaeb2;
+  --ios27-color-gray-gray3: #c7c7cc;
+  --ios27-color-gray-gray4: #d1d1d6;
+  --ios27-color-gray-gray5: #e5e5ea;
+  --ios27-color-gray-gray6: #f2f2f7;
+  --ios27-color-gray-white: #ffffff;
+  --ios27-color-separator-opaque: #c6c6c8;
+  --ios27-color-separator-nonOpaque: #0000001f;
+  --ios27-color-separator-vibrant: #e6e6e6;
+  --ios27-color-overlay-default: #00000033;
+  --ios27-color-overlay-activityView: #00000033;
+  --ios27-color-overlay-alert: #29293a3b;
+}
+
+:root[data-theme="dark"] {
+  --ios27-color-accent-red: #ff4245;
+  --ios27-color-accent-orange: #ff9230;
+  --ios27-color-accent-yellow: #ffd600;
+  --ios27-color-accent-green: #30d158;
+  --ios27-color-accent-mint: #00dac3;
+  --ios27-color-accent-teal: #00d2e0;
+  --ios27-color-accent-cyan: #3cd3fe;
+  --ios27-color-accent-blue: #0091ff;
+  --ios27-color-accent-indigo: #6d7cff;
+  --ios27-color-accent-purple: #db34f2;
+  --ios27-color-accent-pink: #ff375f;
+  --ios27-color-accent-brown: #b78a66;
+  --ios27-color-label-primary: #ffffff;
+  --ios27-color-label-secondary: #ebebf5b3;
+  --ios27-color-label-tertiary: #ebebf54d;
+  --ios27-color-label-quaternary: #ebebf529;
+  --ios27-color-bg-primary: #000000;
+  --ios27-color-bg-secondary: #1c1c1e;
+  --ios27-color-bg-tertiary: #2c2c2e;
+  --ios27-color-bg-primary-elevated: #1c1c1e;
+  --ios27-color-bg-secondary-elevated: #2c2c2e;
+  --ios27-color-bg-tertiary-elevated: #3a3a3c;
+  --ios27-color-bg-grouped-primary: #000000;
+  --ios27-color-bg-grouped-secondary: #1c1c1e;
+  --ios27-color-bg-grouped-tertiary: #2c2c2e;
+  --ios27-color-bg-grouped-primary-elevated: #1c1c1e;
+  --ios27-color-bg-grouped-secondary-elevated: #2c2c2e;
+  --ios27-color-bg-grouped-tertiary-elevated: #3a3a3c;
+  --ios27-color-fill-primary: #7878805c;
+  --ios27-color-fill-secondary: #78788052;
+  --ios27-color-fill-tertiary: #7676803d;
+  --ios27-color-fill-quaternary: #7676802e;
+  --ios27-color-gray-black: #000000;
+  --ios27-color-gray-gray: #8e8e93;
+  --ios27-color-gray-gray2: #636366;
+  --ios27-color-gray-gray3: #48484a;
+  --ios27-color-gray-gray4: #3a3a3c;
+  --ios27-color-gray-gray5: #2c2c2e;
+  --ios27-color-gray-gray6: #1c1c1e;
+  --ios27-color-gray-white: #ffffff;
+  --ios27-color-separator-opaque: #38383a;
+  --ios27-color-separator-nonOpaque: #ffffff2b;
+  --ios27-color-separator-vibrant: #1a1a1a;
+  --ios27-color-overlay-default: #0000007a;
+  --ios27-color-overlay-activityView: #0000004a;
+  --ios27-color-overlay-alert: #1212128f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ios27-color-accent-red: #ff4245;
+    --ios27-color-accent-orange: #ff9230;
+    --ios27-color-accent-yellow: #ffd600;
+    --ios27-color-accent-green: #30d158;
+    --ios27-color-accent-mint: #00dac3;
+    --ios27-color-accent-teal: #00d2e0;
+    --ios27-color-accent-cyan: #3cd3fe;
+    --ios27-color-accent-blue: #0091ff;
+    --ios27-color-accent-indigo: #6d7cff;
+    --ios27-color-accent-purple: #db34f2;
+    --ios27-color-accent-pink: #ff375f;
+    --ios27-color-accent-brown: #b78a66;
+    --ios27-color-label-primary: #ffffff;
+    --ios27-color-label-secondary: #ebebf5b3;
+    --ios27-color-label-tertiary: #ebebf54d;
+    --ios27-color-label-quaternary: #ebebf529;
+    --ios27-color-bg-primary: #000000;
+    --ios27-color-bg-secondary: #1c1c1e;
+    --ios27-color-bg-tertiary: #2c2c2e;
+    --ios27-color-bg-primary-elevated: #1c1c1e;
+    --ios27-color-bg-secondary-elevated: #2c2c2e;
+    --ios27-color-bg-tertiary-elevated: #3a3a3c;
+    --ios27-color-bg-grouped-primary: #000000;
+    --ios27-color-bg-grouped-secondary: #1c1c1e;
+    --ios27-color-bg-grouped-tertiary: #2c2c2e;
+    --ios27-color-bg-grouped-primary-elevated: #1c1c1e;
+    --ios27-color-bg-grouped-secondary-elevated: #2c2c2e;
+    --ios27-color-bg-grouped-tertiary-elevated: #3a3a3c;
+    --ios27-color-fill-primary: #7878805c;
+    --ios27-color-fill-secondary: #78788052;
+    --ios27-color-fill-tertiary: #7676803d;
+    --ios27-color-fill-quaternary: #7676802e;
+    --ios27-color-gray-black: #000000;
+    --ios27-color-gray-gray: #8e8e93;
+    --ios27-color-gray-gray2: #636366;
+    --ios27-color-gray-gray3: #48484a;
+    --ios27-color-gray-gray4: #3a3a3c;
+    --ios27-color-gray-gray5: #2c2c2e;
+    --ios27-color-gray-gray6: #1c1c1e;
+    --ios27-color-gray-white: #ffffff;
+    --ios27-color-separator-opaque: #38383a;
+    --ios27-color-separator-nonOpaque: #ffffff2b;
+    --ios27-color-separator-vibrant: #1a1a1a;
+    --ios27-color-overlay-default: #0000007a;
+    --ios27-color-overlay-activityView: #0000004a;
+    --ios27-color-overlay-alert: #1212128f;
+  }
+}
+
+
+/* ===== typography.css ===== */
+/* iOS 27 Design Tokens — Typography */
+/* Font: SF Pro */
+
+:root {
+  --ios27-font-family: "SF Pro", -apple-system, system-ui, sans-serif;
+
+  --ios27-font-large-title-size: 34px;
+  --ios27-font-large-title-line-height: 41px;
+  --ios27-font-large-title-letter-spacing: 0.4px;
+  --ios27-font-large-title-weight: 400;
+  --ios27-font-large-title-weight-emphasized: 700;
+
+  --ios27-font-title1-size: 28px;
+  --ios27-font-title1-line-height: 34px;
+  --ios27-font-title1-letter-spacing: 0.38px;
+  --ios27-font-title1-weight: 400;
+  --ios27-font-title1-weight-emphasized: 700;
+
+  --ios27-font-title2-size: 22px;
+  --ios27-font-title2-line-height: 28px;
+  --ios27-font-title2-letter-spacing: -0.26px;
+  --ios27-font-title2-weight: 400;
+  --ios27-font-title2-weight-emphasized: 700;
+
+  --ios27-font-title3-size: 20px;
+  --ios27-font-title3-line-height: 25px;
+  --ios27-font-title3-letter-spacing: -0.45px;
+  --ios27-font-title3-weight: 400;
+  --ios27-font-title3-weight-emphasized: 600;
+
+  --ios27-font-headline-size: 17px;
+  --ios27-font-headline-line-height: 22px;
+  --ios27-font-headline-letter-spacing: -0.43px;
+  --ios27-font-headline-weight: 600;
+
+  --ios27-font-body-size: 17px;
+  --ios27-font-body-line-height: 22px;
+  --ios27-font-body-letter-spacing: -0.43px;
+  --ios27-font-body-weight: 400;
+  --ios27-font-body-weight-emphasized: 600;
+
+  --ios27-font-callout-size: 16px;
+  --ios27-font-callout-line-height: 21px;
+  --ios27-font-callout-letter-spacing: -0.31px;
+  --ios27-font-callout-weight: 400;
+  --ios27-font-callout-weight-emphasized: 600;
+
+  --ios27-font-subheadline-size: 15px;
+  --ios27-font-subheadline-line-height: 20px;
+  --ios27-font-subheadline-letter-spacing: -0.23px;
+  --ios27-font-subheadline-weight: 400;
+  --ios27-font-subheadline-weight-emphasized: 600;
+
+  --ios27-font-footnote-size: 13px;
+  --ios27-font-footnote-line-height: 18px;
+  --ios27-font-footnote-letter-spacing: -0.08px;
+  --ios27-font-footnote-weight: 400;
+  --ios27-font-footnote-weight-emphasized: 600;
+
+  --ios27-font-caption1-size: 12px;
+  --ios27-font-caption1-line-height: 16px;
+  --ios27-font-caption1-letter-spacing: 0px;
+  --ios27-font-caption1-weight: 400;
+  --ios27-font-caption1-weight-emphasized: 600;
+
+  --ios27-font-caption2-size: 11px;
+  --ios27-font-caption2-line-height: 13px;
+  --ios27-font-caption2-letter-spacing: 0.06px;
+  --ios27-font-caption2-weight: 400;
+  --ios27-font-caption2-weight-emphasized: 600;
+
+}
+
+.ios27-large-title {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-large-title-size);
+  line-height: var(--ios27-font-large-title-line-height);
+  letter-spacing: var(--ios27-font-large-title-letter-spacing);
+  font-weight: var(--ios27-font-large-title-weight);
+}
+.ios27-large-title--emphasized {
+  font-weight: var(--ios27-font-large-title-weight-emphasized);
+}
+
+.ios27-title1 {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-title1-size);
+  line-height: var(--ios27-font-title1-line-height);
+  letter-spacing: var(--ios27-font-title1-letter-spacing);
+  font-weight: var(--ios27-font-title1-weight);
+}
+.ios27-title1--emphasized {
+  font-weight: var(--ios27-font-title1-weight-emphasized);
+}
+
+.ios27-title2 {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-title2-size);
+  line-height: var(--ios27-font-title2-line-height);
+  letter-spacing: var(--ios27-font-title2-letter-spacing);
+  font-weight: var(--ios27-font-title2-weight);
+}
+.ios27-title2--emphasized {
+  font-weight: var(--ios27-font-title2-weight-emphasized);
+}
+
+.ios27-title3 {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-title3-size);
+  line-height: var(--ios27-font-title3-line-height);
+  letter-spacing: var(--ios27-font-title3-letter-spacing);
+  font-weight: var(--ios27-font-title3-weight);
+}
+.ios27-title3--emphasized {
+  font-weight: var(--ios27-font-title3-weight-emphasized);
+}
+
+.ios27-headline {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-headline-size);
+  line-height: var(--ios27-font-headline-line-height);
+  letter-spacing: var(--ios27-font-headline-letter-spacing);
+  font-weight: var(--ios27-font-headline-weight);
+}
+.ios27-headline--emphasized {
+  font-weight: var(--ios27-font-headline-weight-emphasized, var(--ios27-font-headline-weight));
+}
+
+.ios27-body {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-body-size);
+  line-height: var(--ios27-font-body-line-height);
+  letter-spacing: var(--ios27-font-body-letter-spacing);
+  font-weight: var(--ios27-font-body-weight);
+}
+.ios27-body--emphasized {
+  font-weight: var(--ios27-font-body-weight-emphasized);
+}
+
+.ios27-callout {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-callout-size);
+  line-height: var(--ios27-font-callout-line-height);
+  letter-spacing: var(--ios27-font-callout-letter-spacing);
+  font-weight: var(--ios27-font-callout-weight);
+}
+.ios27-callout--emphasized {
+  font-weight: var(--ios27-font-callout-weight-emphasized);
+}
+
+.ios27-subheadline {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-subheadline-size);
+  line-height: var(--ios27-font-subheadline-line-height);
+  letter-spacing: var(--ios27-font-subheadline-letter-spacing);
+  font-weight: var(--ios27-font-subheadline-weight);
+}
+.ios27-subheadline--emphasized {
+  font-weight: var(--ios27-font-subheadline-weight-emphasized);
+}
+
+.ios27-footnote {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-footnote-size);
+  line-height: var(--ios27-font-footnote-line-height);
+  letter-spacing: var(--ios27-font-footnote-letter-spacing);
+  font-weight: var(--ios27-font-footnote-weight);
+}
+.ios27-footnote--emphasized {
+  font-weight: var(--ios27-font-footnote-weight-emphasized);
+}
+
+.ios27-caption1 {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-caption1-size);
+  line-height: var(--ios27-font-caption1-line-height);
+  letter-spacing: var(--ios27-font-caption1-letter-spacing);
+  font-weight: var(--ios27-font-caption1-weight);
+}
+.ios27-caption1--emphasized {
+  font-weight: var(--ios27-font-caption1-weight-emphasized);
+}
+
+.ios27-caption2 {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-caption2-size);
+  line-height: var(--ios27-font-caption2-line-height);
+  letter-spacing: var(--ios27-font-caption2-letter-spacing);
+  font-weight: var(--ios27-font-caption2-weight);
+}
+.ios27-caption2--emphasized {
+  font-weight: var(--ios27-font-caption2-weight-emphasized);
+}
+
+
+/* ===== spacing.css ===== */
+/* iOS 27 Design Tokens — Spacing, Radius, Component Metrics */
+/* Auto-generated from tokens/spacing.json — do not edit */
+
+:root {
+  --ios27-space-0: 0px;
+  --ios27-space-1: 4px;
+  --ios27-space-2: 8px;
+  --ios27-space-3: 12px;
+  --ios27-space-4: 16px;
+  --ios27-space-5: 20px;
+  --ios27-space-6: 24px;
+  --ios27-space-8: 32px;
+  --ios27-space-10: 40px;
+  --ios27-space-12: 48px;
+  --ios27-space-16: 64px;
+  --ios27-space-20: 80px;
+  --ios27-space-24: 96px;
+
+  --ios27-inset-xs: 8px;
+  --ios27-inset-sm: 12px;
+  --ios27-inset-md: 16px;
+  --ios27-inset-lg: 20px;
+  --ios27-inset-xl: 24px;
+  --ios27-inset-xxl: 32px;
+
+  --ios27-radius-none: 0px;
+  --ios27-radius-xs: 4px;
+  --ios27-radius-sm: 8px;
+  --ios27-radius-md: 10px;
+  --ios27-radius-lg: 12px;
+  --ios27-radius-xl: 16px;
+  --ios27-radius-xxl: 20px;
+  --ios27-radius-xxxl: 26px;
+  --ios27-radius-glass: 34px;
+  --ios27-radius-full: 9999px;
+  --ios27-radius-card: 12px;
+  --ios27-radius-button: 9999px;
+  --ios27-radius-button-borderless-large: 12px;
+  --ios27-radius-alert: 34px;
+  --ios27-radius-menu: 34px;
+  --ios27-radius-popover: 38px;
+  --ios27-radius-context-menu: 34px;
+  --ios27-radius-notification: 24px;
+  --ios27-radius-notification-expanded: 26px;
+
+  --ios27-navigation-bar-height: 54px;
+  --ios27-navigation-bar-large-title-height: 125px;
+  --ios27-navigation-bar-large-title-height-ipad: 131px;
+  --ios27-navigation-bar-padding-horizontal: 16px;
+  --ios27-navigation-bar-padding-horizontal-ipad: 10px;
+  --ios27-navigation-bar-padding-bottom: 10px;
+  --ios27-navigation-bar-button-size: 44px;
+  --ios27-tab-bar-height: 54px;
+  --ios27-tab-bar-glass-height: 62px;
+  --ios27-tab-bar-total-height: 95px;
+  --ios27-tab-bar-padding-top: 16px;
+  --ios27-tab-bar-padding-bottom: 25px;
+  --ios27-tab-bar-minimized-height: 40px;
+  --ios27-tab-bar-minimized-glass-height: 48px;
+  --ios27-tab-bar-minimized-total-height: 88px;
+  --ios27-tab-bar-minimized-padding-bottom: 32px;
+  --ios27-tab-bar-item-min-width: 72px;
+  --ios27-tab-bar-search-item-width: 54px;
+  --ios27-tab-bar-ipad-height: 44px;
+  --ios27-tab-bar-ipad-item-height: 36px;
+  --ios27-tab-bar-ipad-padding: 4px;
+  --ios27-tab-bar-corner-radius: 9999px;
+  --ios27-tab-bar-height-with-indicator: 95px;
+  --ios27-toolbar-height: 54px;
+  --ios27-toolbar-top-height: 54px;
+  --ios27-toolbar-bottom-height: 84px;
+  --ios27-toolbar-bottom-content-height: 48px;
+  --ios27-toolbar-bottom-padding-horizontal: 28px;
+  --ios27-toolbar-bottom-padding-top: 4px;
+  --ios27-toolbar-bottom-padding-bottom: 32px;
+  --ios27-toolbar-ipad-bottom-height: 58px;
+  --ios27-toolbar-ipad-bottom-content-height: 44px;
+  --ios27-toolbar-padding-horizontal: 16px;
+  --ios27-toolbar-button-min-width: 44px;
+  --ios27-toolbar-bottom-button-min-width: 48px;
+  --ios27-status-bar-height-regular: 54px;
+  --ios27-status-bar-height-ipad: 24px;
+  --ios27-status-bar-padding-horizontal: 9px;
+  --ios27-status-bar-ipad-padding-horizontal: 16px;
+  --ios27-status-bar-height-landscape: 0px;
+  --ios27-list-row-height-regular: 52px;
+  --ios27-list-row-height-tall: 68px;
+  --ios27-list-row-height-button-row: 52px;
+  --ios27-list-row-height-small: 36px;
+  --ios27-list-row-height-large: 68px;
+  --ios27-list-row-padding-horizontal: 16px;
+  --ios27-list-row-separator-inset: 16px;
+  --ios27-list-row-separator-height: 1px;
+  --ios27-list-row-section-header-nested: 42px;
+  --ios27-list-row-section-header-prominent: 45px;
+  --ios27-list-row-section-header-extra-prominent: 48px;
+  --ios27-list-row-section-header-padding-horizontal: 16px;
+  --ios27-list-row-section-header-padding-vertical: 10px;
+  --ios27-list-row-footer-height: 32px;
+  --ios27-list-row-padding-vertical: 11px;
+  --ios27-alert-width: 300px;
+  --ios27-alert-padding: 14px;
+  --ios27-alert-padding-horizontal: 14px;
+  --ios27-alert-padding-vertical: 14px;
+  --ios27-alert-button-height: 48px;
+  --ios27-alert-button-corner-radius: 9999px;
+  --ios27-alert-button-gap-side-by-side: 8px;
+  --ios27-alert-button-gap-stacked: 8px;
+  --ios27-alert-button-padding-horizontal: 16px;
+  --ios27-alert-button-padding-vertical: 13px;
+  --ios27-alert-title-message-gap: 10px;
+  --ios27-alert-title-message-padding-horizontal: 8px;
+  --ios27-alert-title-message-padding-top: 8px;
+  --ios27-alert-title-message-padding-bottom: 24px;
+  --ios27-alert-text-field-corner-radius: 26px;
+  --ios27-alert-text-field-row-height: 52px;
+  --ios27-alert-corner-radius: 34px;
+  --ios27-sheet-grabber-width: 58px;
+  --ios27-sheet-grabber-height: 4px;
+  --ios27-sheet-grabber-top: 5px;
+  --ios27-sheet-grabber-corner-radius: 9999px;
+  --ios27-sheet-toolbar-height: 54px;
+  --ios27-sheet-content-padding-top: 16px;
+  --ios27-sheet-medium-height: 459px;
+  --ios27-sheet-medium-width: 390px;
+  --ios27-sheet-medium-side-inset: 6px;
+  --ios27-sheet-large-top-inset: 62px;
+  --ios27-sheet-large-height: 812px;
+  --ios27-sheet-stacked-top-inset: 72px;
+  --ios27-sheet-stacked-height: 802px;
+  --ios27-sheet-stacked-background-page-width: 370px;
+  --ios27-sheet-ipad-toolbar-height: 70px;
+  --ios27-sheet-min-detent: 0.25px;
+  --ios27-sheet-medium-detent: 0.5px;
+  --ios27-sheet-large-detent: 1px;
+  --ios27-button-height-small: 28px;
+  --ios27-button-height-medium: 34px;
+  --ios27-button-height-large: 50px;
+  --ios27-button-padding-horizontal-small: 10px;
+  --ios27-button-padding-horizontal-medium: 14px;
+  --ios27-button-padding-horizontal-large: 20px;
+  --ios27-button-padding-vertical-small: 4px;
+  --ios27-button-padding-vertical-medium: 7px;
+  --ios27-button-padding-vertical-large: 14px;
+  --ios27-button-glass-padding-horizontal-small: 10px;
+  --ios27-button-glass-padding-horizontal-medium: 12px;
+  --ios27-button-glass-padding-horizontal-large: 20px;
+  --ios27-button-glass-padding-vertical-small: 5px;
+  --ios27-button-glass-padding-vertical-medium: 8px;
+  --ios27-button-glass-padding-vertical-large: 16px;
+  --ios27-button-icon-only-small: 28px;
+  --ios27-button-icon-only-medium: 34px;
+  --ios27-button-icon-only-large: 50px;
+  --ios27-button-label-icon-gap-small: 3px;
+  --ios27-button-label-icon-gap-medium-large: 4px;
+  --ios27-progress-indicator-determinate-track-height: 4px;
+  --ios27-progress-indicator-determinate-track-corner-radius: 9999px;
+  --ios27-progress-indicator-determinate-label-gap: 3px;
+  --ios27-progress-indicator-determinate-padding-horizontal: 16px;
+  --ios27-progress-indicator-spinner-small: 14px;
+  --ios27-progress-indicator-spinner-regular: 20px;
+  --ios27-progress-indicator-spinner-large: 35px;
+  --ios27-progress-indicator-spinner-label-gap-small: 4px;
+  --ios27-progress-indicator-spinner-label-gap-regular-large: 8px;
+  --ios27-date-picker-collapsed-height: 34px;
+  --ios27-date-picker-collapsed-corner-radius: 6px;
+  --ios27-date-picker-collapsed-date-width: 106px;
+  --ios27-date-picker-collapsed-time-width: 86px;
+  --ios27-date-picker-collapsed-date-time-width: 198px;
+  --ios27-date-picker-collapsed-gap: 6px;
+  --ios27-date-picker-expanded-corner-radius: 13px;
+  --ios27-date-picker-expanded-padding-horizontal: 12px;
+  --ios27-date-picker-calendar-day-size: 38px;
+  --ios27-date-picker-calendar-day-corner-radius: 9999px;
+  --ios27-touch-target-minimum: 44px;
+}
+
+/* ===== materials.css ===== */
+/* iOS 27 Design Tokens — Materials (Liquid Glass) */
+/* Generated from tokens/materials.json — measured from Apple's iOS 27 UI Kit 27.0.2 */
+
+/* iOS 27 transparency slider — 0 = fully tinted, 1 = ultra clear */
+:root {
+  --ios27-glass-transparency: 0.5;
+}
+
+.ios27-glass-fully-tinted { --ios27-glass-transparency: 0; }
+.ios27-glass-tinted { --ios27-glass-transparency: 0.25; }
+.ios27-glass-default { --ios27-glass-transparency: 0.5; }
+.ios27-glass-clear { --ios27-glass-transparency: 0.75; }
+.ios27-glass-ultra-clear { --ios27-glass-transparency: 1; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .ios27-glass-fully-tinted,
+  .ios27-glass-tinted,
+  .ios27-glass-default,
+  .ios27-glass-clear,
+  .ios27-glass-ultra-clear {
+    --ios27-glass-transparency: 0;
+  }
+}
+
+:root {
+  --ios27-glass-rim: rgba(219, 219, 219, 1);
+  --ios27-glass-rim-sm: rgba(235, 235, 235, 1);
+  --ios27-glass-rim-spread: 0.5px;
+  --ios27-glass-inner: rgba(40, 40, 40, 1);
+  --ios27-glass-la-rgb: 255, 255, 255;
+  --ios27-glass-la-alpha: 0.7;
+  --ios27-glass-la-overlay: rgba(191, 191, 191, 0.1);
+  --ios27-glass-la-shadow: 0 8px 48px rgba(0, 0, 0, 0.25);
+  --ios27-glass-me-rgb: 255, 255, 255;
+  --ios27-glass-me-alpha: 0.7;
+  --ios27-glass-me-overlay: rgba(191, 191, 191, 0.1);
+  --ios27-glass-me-shadow: 0 8px 48px rgba(0, 0, 0, 0.25);
+  --ios27-glass-sm-rgb: 116, 116, 128;
+  --ios27-glass-sm-alpha: 0.08;
+  --ios27-glass-sm-overlay: transparent;
+  --ios27-glass-sm-shadow: 0 8px 15px rgba(0, 0, 0, 0.02);
+  --ios27-glass-clear-base: rgba(16, 16, 16, 1);
+  --ios27-glass-clear-overlay: rgba(255, 255, 255, 0.04);
+  --ios27-toolbar-rgb: 255, 255, 255;
+  --ios27-toolbar-alpha: 0.85;
+  --ios27-toolbar-edge: rgba(0, 0, 0, 0.05);
+  --ios27-sidebar-rgb: 247, 247, 247;
+  --ios27-sidebar-alpha: 0.8;
+  --ios27-material-chrome-rgb: 255, 255, 255;
+  --ios27-material-chrome-alpha: 0.75;
+  --ios27-material-thick-rgb: 255, 255, 255;
+  --ios27-material-thick-alpha: 0.84;
+  --ios27-material-thick-overlay: rgba(255, 255, 255, 0.34);
+  --ios27-material-regular-rgb: 255, 255, 255;
+  --ios27-material-regular-alpha: 0.6;
+  --ios27-material-regular-overlay: rgba(255, 255, 255, 0.25);
+  --ios27-material-thin-rgb: 255, 255, 255;
+  --ios27-material-thin-alpha: 0.4;
+  --ios27-material-thin-overlay: rgba(255, 255, 255, 0.05);
+  --ios27-material-ultrathin-rgb: 255, 255, 255;
+  --ios27-material-ultrathin-alpha: 0.07;
+  --ios27-material-ultrathin-overlay: rgba(255, 255, 255, 0.03);
+  --ios27-scroll-hard-rgb: 255, 255, 255;
+  --ios27-scroll-hard-alpha: 0.85;
+  --ios27-scroll-hard-border: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="dark"] {
+  --ios27-glass-rim: rgba(166, 166, 166, 1);
+  --ios27-glass-rim-sm: rgba(230, 230, 230, 1);
+  --ios27-glass-inner: rgba(26, 26, 26, 1);
+  --ios27-glass-la-rgb: 26, 26, 26;
+  --ios27-glass-la-alpha: 0.7;
+  --ios27-glass-la-overlay: transparent;
+  --ios27-glass-la-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+  --ios27-glass-me-rgb: 26, 26, 26;
+  --ios27-glass-me-alpha: 0.7;
+  --ios27-glass-me-overlay: transparent;
+  --ios27-glass-me-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+  --ios27-glass-sm-rgb: 118, 118, 128;
+  --ios27-glass-sm-alpha: 0.12;
+  --ios27-glass-sm-overlay: transparent;
+  --ios27-glass-sm-shadow: 0 8px 15px rgba(0, 0, 0, 0.04);
+  --ios27-toolbar-rgb: 0, 0, 0;
+  --ios27-toolbar-alpha: 0.55;
+  --ios27-toolbar-edge: rgba(0, 0, 0, 0.1);
+  --ios27-sidebar-rgb: 0, 0, 0;
+  --ios27-sidebar-alpha: 0.8;
+  --ios27-material-chrome-rgb: 28, 28, 28;
+  --ios27-material-chrome-alpha: 0.9;
+  --ios27-material-thick-rgb: 0, 0, 0;
+  --ios27-material-thick-alpha: 0.6;
+  --ios27-material-thick-overlay: transparent;
+  --ios27-material-regular-rgb: 0, 0, 0;
+  --ios27-material-regular-alpha: 0.41;
+  --ios27-material-regular-overlay: transparent;
+  --ios27-material-thin-rgb: 0, 0, 0;
+  --ios27-material-thin-alpha: 0.26;
+  --ios27-material-thin-overlay: transparent;
+  --ios27-material-ultrathin-rgb: 0, 0, 0;
+  --ios27-material-ultrathin-alpha: 0.02;
+  --ios27-material-ultrathin-overlay: transparent;
+  --ios27-scroll-hard-rgb: 0, 0, 0;
+  --ios27-scroll-hard-alpha: 0.55;
+  --ios27-scroll-hard-border: rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ios27-glass-rim: rgba(166, 166, 166, 1);
+    --ios27-glass-rim-sm: rgba(230, 230, 230, 1);
+    --ios27-glass-inner: rgba(26, 26, 26, 1);
+    --ios27-glass-la-rgb: 26, 26, 26;
+    --ios27-glass-la-alpha: 0.7;
+    --ios27-glass-la-overlay: transparent;
+    --ios27-glass-la-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+    --ios27-glass-me-rgb: 26, 26, 26;
+    --ios27-glass-me-alpha: 0.7;
+    --ios27-glass-me-overlay: transparent;
+    --ios27-glass-me-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+    --ios27-glass-sm-rgb: 118, 118, 128;
+    --ios27-glass-sm-alpha: 0.12;
+    --ios27-glass-sm-overlay: transparent;
+    --ios27-glass-sm-shadow: 0 8px 15px rgba(0, 0, 0, 0.04);
+    --ios27-toolbar-rgb: 0, 0, 0;
+    --ios27-toolbar-alpha: 0.55;
+    --ios27-toolbar-edge: rgba(0, 0, 0, 0.1);
+    --ios27-sidebar-rgb: 0, 0, 0;
+    --ios27-sidebar-alpha: 0.8;
+    --ios27-material-chrome-rgb: 28, 28, 28;
+    --ios27-material-chrome-alpha: 0.9;
+    --ios27-material-thick-rgb: 0, 0, 0;
+    --ios27-material-thick-alpha: 0.6;
+    --ios27-material-thick-overlay: transparent;
+    --ios27-material-regular-rgb: 0, 0, 0;
+    --ios27-material-regular-alpha: 0.41;
+    --ios27-material-regular-overlay: transparent;
+    --ios27-material-thin-rgb: 0, 0, 0;
+    --ios27-material-thin-alpha: 0.26;
+    --ios27-material-thin-overlay: transparent;
+    --ios27-material-ultrathin-rgb: 0, 0, 0;
+    --ios27-material-ultrathin-alpha: 0.02;
+    --ios27-material-ultrathin-overlay: transparent;
+    --ios27-scroll-hard-rgb: 0, 0, 0;
+    --ios27-scroll-hard-alpha: 0.55;
+    --ios27-scroll-hard-border: rgba(0, 0, 0, 0.1);
+  }
+}
+
+.ios27-liquid-glass-la {
+  backdrop-filter: blur(calc(18px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(18px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-glass-la-rgb), calc(var(--ios27-glass-la-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-glass-la-overlay), var(--ios27-glass-la-overlay));
+  border-radius: 34px;
+  box-shadow:
+    var(--ios27-glass-la-shadow),
+    0 0 0 var(--ios27-glass-rim-spread, 0.5px) var(--ios27-glass-rim),
+    inset 0 40px 10px -40px var(--ios27-glass-inner),
+    inset 0 -40px 10px -40px var(--ios27-glass-inner);
+}
+
+.ios27-liquid-glass-me {
+  backdrop-filter: blur(calc(15px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(15px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-glass-me-rgb), calc(var(--ios27-glass-me-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-glass-me-overlay), var(--ios27-glass-me-overlay));
+  border-radius: 34px;
+  box-shadow:
+    var(--ios27-glass-me-shadow),
+    0 0 0 var(--ios27-glass-rim-spread, 0.5px) var(--ios27-glass-rim),
+    inset 0 40px 10px -40px var(--ios27-glass-inner),
+    inset 0 -40px 10px -40px var(--ios27-glass-inner);
+}
+
+.ios27-liquid-glass-sm {
+  backdrop-filter: blur(calc(9px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(9px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-glass-sm-rgb), calc(var(--ios27-glass-sm-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-glass-sm-overlay), var(--ios27-glass-sm-overlay));
+  border-radius: 100px;
+  box-shadow:
+    var(--ios27-glass-sm-shadow),
+    0 0 0 var(--ios27-glass-rim-spread, 0.5px) var(--ios27-glass-rim-sm),
+    inset 0 40px 10px -40px var(--ios27-glass-inner),
+    inset 0 -40px 10px -40px var(--ios27-glass-inner);
+}
+
+/* Active + Prominent small glass — white backing plus a LINEAR_BURN tint */
+.ios27-liquid-glass-sm.ios27-glass-prominent {
+  border-radius: 1000px;
+  background-color: rgba(255, 255, 255, 0.94);
+  background-image: linear-gradient(rgba(0, 136, 255, 1), rgba(0, 136, 255, 1));
+  background-blend-mode: color-burn;
+  --_kitBlendMode: LINEAR_BURN;
+}
+
+.ios27-liquid-glass-clear {
+  backdrop-filter: blur(calc(7px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(7px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: var(--ios27-glass-clear-overlay);
+  border-radius: 23px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.02);
+}
+
+.ios27-material-chrome {
+  backdrop-filter: blur(calc(50px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(50px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-chrome-rgb), calc(var(--ios27-material-chrome-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+}
+
+.ios27-material-thick {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-thick-rgb), calc(var(--ios27-material-thick-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-thick-overlay), var(--ios27-material-thick-overlay));
+}
+
+.ios27-material-regular {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-regular-rgb), calc(var(--ios27-material-regular-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-regular-overlay), var(--ios27-material-regular-overlay));
+}
+
+.ios27-material-thin {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-thin-rgb), calc(var(--ios27-material-thin-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-thin-overlay), var(--ios27-material-thin-overlay));
+}
+
+.ios27-material-ultrathin {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-ultrathin-rgb), calc(var(--ios27-material-ultrathin-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-ultrathin-overlay), var(--ios27-material-ultrathin-overlay));
+}
+
+/* Scroll edge effects — measured from the kit */
+.ios27-scroll-edge-soft {
+  backdrop-filter: blur(calc(10px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(10px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+}
+
+.ios27-scroll-edge-soft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
+.ios27-scroll-edge-hard {
+  backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background: rgba(var(--ios27-scroll-hard-rgb), calc(var(--ios27-scroll-hard-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  border-bottom: 1px solid var(--ios27-scroll-hard-border);
+}
+
+/* iOS 27 uniform toolbar — applied once content scrolls under the top bar */
+.ios27-toolbar-uniform {
+  backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background: rgba(var(--ios27-toolbar-rgb), calc(var(--ios27-toolbar-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  border-bottom: 1px solid var(--ios27-toolbar-edge);
+  transition: background 0.25s cubic-bezier(0.4, 0.0, 0.2, 1.0),
+              backdrop-filter 0.25s cubic-bezier(0.4, 0.0, 0.2, 1.0);
+}
+
+/* iOS 27 sidebar — edge to edge, tinted symbols */
+.ios27-sidebar {
+  backdrop-filter: blur(calc(40px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(40px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background: rgba(var(--ios27-sidebar-rgb), calc(var(--ios27-sidebar-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  padding-inline: 0;
+  border-radius: 0;
+}
+
+
+/* ===== animations.css ===== */
+/* iOS 27 Design Tokens — Animations */
+
+:root {
+  --ios27-duration-instant: 0s;
+  --ios27-duration-micro: 0.1s;
+  --ios27-duration-fast: 0.2s;
+  --ios27-duration-normal: 0.3s;
+  --ios27-duration-slow: 0.4s;
+  --ios27-duration-xslow: 0.5s;
+
+  --ios27-duration-tab-transition: 0.3s;
+  --ios27-duration-sheet-present: 0.5s;
+  --ios27-duration-sheet-dismiss: 0.3s;
+  --ios27-duration-alert-present: 0.2s;
+  --ios27-duration-alert-dismiss: 0.15s;
+  --ios27-duration-context-menu-open: 0.25s;
+  --ios27-duration-context-menu-close: 0.15s;
+  --ios27-duration-notification-slide: 0.4s;
+  --ios27-duration-liquid-glass-morph: 0.35s;
+  --ios27-duration-liquid-glass-tab-indicator: 0.45s;
+  --ios27-duration-page-transition: 0.35s;
+  --ios27-duration-list-row-swipe: 0.2s;
+  --ios27-duration-keyboard-slide: 0.25s;
+
+  --ios27-easing-linear: linear;
+  --ios27-easing-ease-in: cubic-bezier(0.42, 0, 1.0, 1.0);
+  --ios27-easing-ease-out: cubic-bezier(0.0, 0, 0.58, 1.0);
+  --ios27-easing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1.0);
+  --ios27-easing-apple-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ios27-easing-apple-ease-in: cubic-bezier(0.42, 0, 1.0, 1.0);
+  --ios27-easing-apple-ease-out: cubic-bezier(0.0, 0, 0.6, 1.0);
+  --ios27-easing-spring-note: CSS spring approximation. Native: UISpringTimingParameters;
+  --ios27-easing-spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1.0);
+  --ios27-easing-spring-bouncy: cubic-bezier(0.34, 1.4, 0.64, 1.0);
+  --ios27-easing-spring-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ios27-easing-spring-stiff: cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+
+/* ===== page chrome (deliberately minimal — the tokens do the work) ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--ios27-font-family);
+  font-size: var(--ios27-font-body-size);
+  line-height: var(--ios27-font-body-line-height);
+  color: var(--ios27-color-label-primary);
+  background: var(--ios27-color-bg-secondary);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: var(--ios27-space-6) var(--ios27-space-4) 96px; }
+header { padding: var(--ios27-space-8) 0 var(--ios27-space-6); }
+h1 { font-size: 34px; letter-spacing: -0.4px; margin-bottom: var(--ios27-space-2); }
+.sub { color: var(--ios27-color-label-secondary); }
+.pill {
+  display: inline-block; margin-top: var(--ios27-space-4);
+  padding: 4px 12px; border-radius: var(--ios27-radius-full);
+  background: var(--ios27-color-fill-secondary);
+  font-size: var(--ios27-font-caption1-size);
+}
+section { margin-top: var(--ios27-space-8); }
+h2 {
+  font-size: var(--ios27-font-title3-size); margin-bottom: var(--ios27-space-1);
+}
+.hint { color: var(--ios27-color-label-secondary); font-size: var(--ios27-font-footnote-size); margin-bottom: var(--ios27-space-4); }
+.card {
+  background: var(--ios27-color-bg-primary);
+  border-radius: var(--ios27-radius-card);
+  padding: var(--ios27-space-4);
+}
+
+/* theme switch */
+.themebar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.themebar button {
+  font: inherit; font-size: var(--ios27-font-footnote-size);
+  padding: 6px 14px; border-radius: var(--ios27-radius-full);
+  border: 0; cursor: pointer;
+  background: var(--ios27-color-fill-secondary);
+  color: var(--ios27-color-label-primary);
+}
+.themebar button[aria-pressed="true"] {
+  background: var(--ios27-color-accent-blue); color: #fff;
+}
+.readout {
+  margin-top: var(--ios27-space-3); padding: var(--ios27-space-3);
+  border-radius: var(--ios27-radius-md);
+  background: var(--ios27-color-fill-quaternary);
+  font-size: var(--ios27-font-footnote-size);
+}
+.readout code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* swatches */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--ios27-space-3); }
+.sw { display: flex; align-items: center; gap: 10px; }
+.sw__chip {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border-radius: var(--ios27-radius-md);
+  box-shadow: inset 0 0 0 0.5px var(--ios27-color-separator-opaque);
+}
+.sw__meta { min-width: 0; }
+.sw__meta b { display: block; font-size: var(--ios27-font-subheadline-size); }
+.sw__meta code {
+  display: block; font-size: 11px; color: var(--ios27-color-label-tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* type list */
+.type-row { padding: var(--ios27-space-3) 0; border-bottom: 0.5px solid var(--ios27-color-separator-opaque); }
+.type-row:last-child { border-bottom: 0; }
+.type-row .name {
+  font-size: 11px; color: var(--ios27-color-label-tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 2px;
+}
+
+/* spacing */
+.sp { display: flex; align-items: center; gap: var(--ios27-space-3); margin-bottom: 6px; }
+.sp__bar { height: 14px; border-radius: 3px; background: var(--ios27-color-accent-blue); }
+.sp__lab { font-size: 11px; color: var(--ios27-color-label-tertiary); font-family: ui-monospace, Menlo, monospace; }
+
+/* radius */
+.rad { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--ios27-space-3); }
+.rad div {
+  aspect-ratio: 1; display: grid; place-items: end center; padding-bottom: 6px;
+  background: var(--ios27-color-fill-tertiary); font-size: 10px;
+  color: var(--ios27-color-label-secondary);
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+/* glass — needs something behind it to actually read as glass */
+.glass-stage {
+  position: relative; border-radius: var(--ios27-radius-lg); overflow: hidden;
+  padding: var(--ios27-space-5) var(--ios27-space-4);
+  background:
+    radial-gradient(at 18% 22%, var(--ios27-color-accent-blue) 0, transparent 45%),
+    radial-gradient(at 82% 18%, var(--ios27-color-accent-pink) 0, transparent 45%),
+    radial-gradient(at 50% 88%, var(--ios27-color-accent-orange) 0, transparent 50%);
+}
+.glass-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--ios27-space-3); }
+.glass-row > div {
+  padding: var(--ios27-space-4) var(--ios27-space-3); text-align: center;
+  font-size: var(--ios27-font-footnote-size); color: #fff;
+  border-radius: var(--ios27-radius-glass);
+}
+
+/* install */
+pre {
+  background: var(--ios27-color-fill-quaternary);
+  padding: var(--ios27-space-3); border-radius: var(--ios27-radius-md);
+  overflow-x: auto; font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+footer { margin-top: var(--ios27-space-8); color: var(--ios27-color-label-tertiary); font-size: var(--ios27-font-caption1-size); }
+a { color: var(--ios27-color-accent-blue); }
+</style>
+<div class="wrap">
+
+  <header>
+    <h1>iOS 27 Design System</h1>
+    <p class="sub">
+      Every value on this page is read live from
+      <code>@ios27_design_system/tokens</code> — no copied colors,
+      no bridging layer.
+    </p>
+    <span class="pill">tokens v1.0.0</span>
+  </header>
+
+  <section>
+    <h2>Dark mode</h2>
+    <p class="hint">
+      The token layer ships both paths: the system preference and a manual
+      override. Switch below — “System” follows your OS.
+    </p>
+    <div class="card">
+      <div class="themebar">
+        <button data-t="" aria-pressed="true">System</button>
+        <button data-t="light" aria-pressed="false">Light</button>
+        <button data-t="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="readout" id="readout"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Accent colors</h2>
+    <p class="hint">Unchanged between iOS 26 and 27 — the kit ships identical values.</p>
+    <div class="card"><div class="grid">
+
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-red)"></div>
+        <div class="sw__meta"><b>Red</b><code>--ios27-color-accent-red</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-orange)"></div>
+        <div class="sw__meta"><b>Orange</b><code>--ios27-color-accent-orange</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-yellow)"></div>
+        <div class="sw__meta"><b>Yellow</b><code>--ios27-color-accent-yellow</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-green)"></div>
+        <div class="sw__meta"><b>Green</b><code>--ios27-color-accent-green</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-mint)"></div>
+        <div class="sw__meta"><b>Mint</b><code>--ios27-color-accent-mint</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-teal)"></div>
+        <div class="sw__meta"><b>Teal</b><code>--ios27-color-accent-teal</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-cyan)"></div>
+        <div class="sw__meta"><b>Cyan</b><code>--ios27-color-accent-cyan</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-blue)"></div>
+        <div class="sw__meta"><b>Blue</b><code>--ios27-color-accent-blue</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-indigo)"></div>
+        <div class="sw__meta"><b>Indigo</b><code>--ios27-color-accent-indigo</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-purple)"></div>
+        <div class="sw__meta"><b>Purple</b><code>--ios27-color-accent-purple</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-pink)"></div>
+        <div class="sw__meta"><b>Pink</b><code>--ios27-color-accent-pink</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-accent-brown)"></div>
+        <div class="sw__meta"><b>Brown</b><code>--ios27-color-accent-brown</code></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Semantic colors</h2>
+    <p class="hint">These are the ones that move when the theme changes.</p>
+    <div class="card"><div class="grid">
+
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-bg-primary)"></div>
+        <div class="sw__meta"><b>Background</b><code>--ios27-color-bg-primary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-bg-secondary)"></div>
+        <div class="sw__meta"><b>Background 2</b><code>--ios27-color-bg-secondary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-bg-tertiary)"></div>
+        <div class="sw__meta"><b>Background 3</b><code>--ios27-color-bg-tertiary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-label-primary)"></div>
+        <div class="sw__meta"><b>Label</b><code>--ios27-color-label-primary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-label-secondary)"></div>
+        <div class="sw__meta"><b>Label 2</b><code>--ios27-color-label-secondary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-label-tertiary)"></div>
+        <div class="sw__meta"><b>Label 3</b><code>--ios27-color-label-tertiary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-fill-primary)"></div>
+        <div class="sw__meta"><b>Fill</b><code>--ios27-color-fill-primary</code></div>
+      </div>
+      <div class="sw">
+        <div class="sw__chip" style="background: var(--ios27-color-fill-secondary)"></div>
+        <div class="sw__meta"><b>Fill 2</b><code>--ios27-color-fill-secondary</code></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Typography</h2>
+    <p class="hint">Preset classes from <code>tokens/css/typography</code>.</p>
+    <div class="card">
+      <div class="type-row">
+        <div class="name">.ios27-large-title</div>
+        <div class="ios27-large-title">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-title1</div>
+        <div class="ios27-title1">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-title2</div>
+        <div class="ios27-title2">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-title3</div>
+        <div class="ios27-title3">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-headline</div>
+        <div class="ios27-headline">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-subheadline</div>
+        <div class="ios27-subheadline">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-body</div>
+        <div class="ios27-body">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-callout</div>
+        <div class="ios27-callout">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-footnote</div>
+        <div class="ios27-footnote">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-caption1</div>
+        <div class="ios27-caption1">Sphinx of black quartz, judge my vow</div>
+      </div>
+      <div class="type-row">
+        <div class="name">.ios27-caption2</div>
+        <div class="ios27-caption2">Sphinx of black quartz, judge my vow</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Spacing</h2>
+    <p class="hint">8pt grid.</p>
+    <div class="card">
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-0</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-0) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-1</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-1) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-2</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-2) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-3</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-3) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-4</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-4) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-5</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-5) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-6</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-6) * 4)"></span>
+      </div>
+      <div class="sp">
+        <span class="sp__lab">--ios27-space-8</span>
+        <span class="sp__bar" style="width: calc(var(--ios27-space-8) * 4)"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Corner radius</h2>
+    <div class="card"><div class="rad">
+      <div style="border-radius: var(--ios27-radius-sm)">sm</div>
+      <div style="border-radius: var(--ios27-radius-md)">md</div>
+      <div style="border-radius: var(--ios27-radius-lg)">lg</div>
+      <div style="border-radius: var(--ios27-radius-xl)">xl</div>
+      <div style="border-radius: var(--ios27-radius-card)">card</div>
+      <div style="border-radius: var(--ios27-radius-button)">button</div>
+      <div style="border-radius: var(--ios27-radius-glass)">glass</div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Liquid Glass</h2>
+    <p class="hint">Utility classes from <code>tokens/css/materials</code>, over a busy backdrop so the blur is visible.</p>
+    <div class="glass-stage"><div class="glass-row">
+      <div class="ios27-liquid-glass-sm">Small</div>
+      <div class="ios27-liquid-glass-me">Medium</div>
+      <div class="ios27-liquid-glass-la">Large</div>
+      <div class="ios27-liquid-glass-clear">Clear</div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <div class="card">
+<pre>npm install @ios27_design_system/tokens</pre>
+<pre>import '@ios27_design_system/tokens/css';
+import '@ios27_design_system/tokens/css/typography';
+import '@ios27_design_system/tokens/css/spacing';
+import '@ios27_design_system/tokens/css/materials';</pre>
+<pre>.card {
+  background: var(--ios27-color-bg-secondary);
+  color: var(--ios27-color-label-primary);
+  border-radius: var(--ios27-radius-card);
+  padding: var(--ios27-space-4);
+}</pre>
+      <p class="hint" style="margin: 0">
+        Per-stack recipes — Rails + Inertia, Hotwire, React, Flutter — are in
+        <code>docs/getting-started.md</code>.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    Values measured off Apple's official iOS 27 Figma Community UI Kit (27.0.2)
+    and the iOS simulator runtime. Specifications only — no Apple design files
+    are redistributed.
+  </footer>
+
+</div>
+
+<script>
+const root = document.documentElement;
+const readout = document.getElementById('readout');
+const buttons = [...document.querySelectorAll('.themebar button')];
+
+function render() {
+  const attr = root.getAttribute('data-theme') || '';
+  const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const bg = getComputedStyle(root).getPropertyValue('--ios27-color-bg-primary').trim();
+  const effective = attr || (sysDark ? 'dark (from OS)' : 'light (from OS)');
+  readout.innerHTML =
+    'data-theme = <code>' + (attr || '(unset)') + '</code>' +
+    ' · effective: <b>' + effective + '</b>' +
+    ' · --ios27-color-bg-primary = <code>' + bg + '</code>';
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === attr)));
+}
+
+buttons.forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.t;
+  if (t) root.setAttribute('data-theme', t);
+  else root.removeAttribute('data-theme');
+  render();
+}));
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+
+// Do not clear data-theme on load — a host page may have set it, and the token
+// layer treats it as the explicit override. Reflect what is there instead.
+render();
+</script>

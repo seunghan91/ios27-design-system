@@ -124,8 +124,14 @@ function generateTypographyCSS(typo) {
     css += `  letter-spacing: var(--ios27-font-${k}-letter-spacing);\n`;
     css += `  font-weight: var(--ios27-font-${k}-weight);\n`;
     css += '}\n';
+    // The emphasized custom property only exists when the style declares an
+    // emphasized weight — Headline does not, since its regular weight is already
+    // Semibold. Fall back to the regular weight so the class renders that
+    // instead of resolving to nothing and dropping font-weight entirely.
     css += `.ios27-${k}--emphasized {\n`;
-    css += `  font-weight: var(--ios27-font-${k}-weight-emphasized);\n`;
+    css += style.emphasized
+      ? `  font-weight: var(--ios27-font-${k}-weight-emphasized);\n`
+      : `  font-weight: var(--ios27-font-${k}-weight-emphasized, var(--ios27-font-${k}-weight));\n`;
     css += '}\n\n';
   }
 
