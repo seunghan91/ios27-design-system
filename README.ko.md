@@ -1,8 +1,18 @@
 <h1 align="center">iOS 27 Design System</h1>
 
 <p align="center">
-  <strong>오픈소스 iOS 27 / iPadOS 27 디자인 토큰 · 컴포넌트 명세</strong><br/>
-  WWDC 2026에서 다시 손본 Liquid Glass — 투명도 슬라이더, 어두운 엣지, 다층 앱 아이콘
+  <strong>iOS 27의 Liquid Glass를 복사해 바로 쓰는 코드로 옮겨뒀다.</strong>
+</p>
+
+<p align="center">
+  디자인 토큰과 컴포넌트 명세 36종, 페이지 레시피 48개가 CSS·JS로 나와 있다.<br/>
+  WWDC 2026에서 애플이 다시 손본 그대로 — 투명도 슬라이더, 어두운 엣지, 다층 앱 아이콘.<br/>
+  <strong>React·Svelte·Rails·Flutter</strong>에 붙여 넣으면 된다.
+</p>
+
+<p align="center">
+  <sub><strong>웹 구현체다.</strong> SwiftUI 패키지는 없다 — 저장소에 <code>.swift</code> 파일이 없다.<br/>
+  SwiftUI에서는 색상·치수 스펙 참조용으로 쓴다.</sub>
 </p>
 
 <p align="center">

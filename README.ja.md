@@ -1,12 +1,18 @@
-<p align="center">
-  <img src="https://developer.apple.com/assets/elements/icons/swiftui/swiftui-96x96_2x.png" width="80" alt="iOS 27 icon" />
-</p>
-
 <h1 align="center">iOS 27 Design System</h1>
 
 <p align="center">
-  <strong>最も包括的なオープンソース iOS 27 / iPadOS 27 デザインシステム</strong><br/>
-  トークン、コンポーネント、テンプレート、セクション、ページ — WWDC 2026 の iOS 27 対応
+  <strong>iOS 27のLiquid Glassを、コピーしてすぐ使えるコードにしました。</strong>
+</p>
+
+<p align="center">
+  デザイントークン、36種のコンポーネント仕様、48ページのレシピをCSSとJSで提供。<br/>
+  WWDC 2026でAppleが調整したとおり — 透明度スライダー、暗いエッジ、多層アプリアイコン。<br/>
+  <strong>React・Svelte・Rails・Flutter</strong> に貼り付けるだけです。
+</p>
+
+<p align="center">
+  <sub><strong>ウェブ実装です。</strong> SwiftUIパッケージはありません — リポジトリに <code>.swift</code> ファイルは含まれていません。<br/>
+  SwiftUIでは色とサイズの仕様リファレンスとしてご利用ください。</sub>
 </p>
 
 <p align="center">

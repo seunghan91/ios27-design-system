@@ -1,8 +1,18 @@
 <h1 align="center">iOS 27 Design System</h1>
 
 <p align="center">
-  <strong>Open-source iOS 27 / iPadOS 27 design tokens and component specs</strong><br/>
-  Liquid Glass as Apple retuned it at WWDC 2026 — transparency slider, darkened edges, layered app icons
+  <strong>iOS 27's Liquid Glass, turned into copy-paste code for the web.</strong>
+</p>
+
+<p align="center">
+  Design tokens, 36 component specs, and 48 page recipes ship as CSS and JS —<br/>
+  retuned as Apple did at WWDC 2026 (transparency slider, darkened edges, layered app icons).<br/>
+  Drop them into <strong>React, Svelte, Rails, or Flutter</strong>.
+</p>
+
+<p align="center">
+  <sub><strong>This is a web implementation.</strong> There is no SwiftUI package — the repo contains no <code>.swift</code> files.<br/>
+  For SwiftUI, use it as a color and dimension spec reference.</sub>
 </p>
 
 <p align="center">
