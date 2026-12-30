@@ -324,7 +324,6 @@ cp skills/ios27-design/SKILL.md .cursorrules
 - [x] GitHub Actions CI/CD
 - [ ] pub.dev Dartパッケージ
 - [x] [ダークモードトグル付きライブデモ](https://seunghan91.github.io/ios27-design-system/demo/)
-- [ ] Storybook / Histoireコンポーネントギャラリー
 - [ ] インタラクティブLiquid Glassプレイグラウンド
 - [ ] React Native実装
 - [ ] SwiftUIラッパーコンポーネント

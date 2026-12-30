@@ -15,9 +15,8 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "noEmit": true,
-    "types": ["vite/client"]
+    "noEmit": true
   },
-  "include": ["src", ".storybook"],
-  "exclude": ["dist", "node_modules", "storybook-static"]
+  "include": ["src"],
+  "exclude": ["dist", "node_modules"]
 }

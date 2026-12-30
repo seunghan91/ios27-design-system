@@ -111,7 +111,7 @@ ios27-design-system/                 # pnpm 모노레포 + Turborepo
 │   │   │                            #   · spacing · animations · legacy-aliases
 │   │   └── build.js                 # 토큰 파이프라인 (순수 Node, 의존성 없음)
 │   │
-│   ├── react/                       # 컴포넌트 14종 + Storybook
+│   ├── react/                       # 컴포넌트 14종
 │   ├── svelte/                      # CSS 전용
 │   ├── rails/                       # CSS + Stimulus + ERB 파셜
 │   ├── svelte-inertia/              # CSS 전용 + Rails 레이아웃
@@ -318,7 +318,6 @@ Apple의 에셋·심볼·템플릿·킷 파일을 재배포하지 않는다.
 - [ ] 라이브 데모 iOS 27 기준 재작성
 - [ ] iOS 27 토큰으로 스크린샷 재생성
 - [ ] pub.dev Dart 패키지
-- [ ] Storybook 컴포넌트 갤러리
 - [ ] SwiftUI 래퍼 컴포넌트
 - [ ] 디자인 시스템 질의용 MCP 서버
 

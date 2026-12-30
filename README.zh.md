@@ -324,7 +324,6 @@ cp skills/ios27-design/SKILL.md .cursorrules
 - [x] GitHub Actions CI/CD
 - [ ] pub.dev Dart 包
 - [x] [带暗色模式切换的在线演示](https://seunghan91.github.io/ios27-design-system/demo/)
-- [ ] Storybook / Histoire 组件展示
 - [ ] 交互式 Liquid Glass 演练场
 - [ ] React Native 实现
 - [ ] SwiftUI 封装组件
