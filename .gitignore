@@ -1,6 +1,5 @@
 node_modules/
 dist/
-storybook-static/
 .turbo/
 *.tgz
 .DS_Store

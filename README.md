@@ -114,7 +114,7 @@ ios27-design-system/                 # pnpm monorepo + Turborepo
 │   │   │                            #   · spacing · animations · legacy-aliases
 │   │   └── build.js                 # Token pipeline (plain Node, no deps)
 │   │
-│   ├── react/                       # 14 components + Storybook
+│   ├── react/                       # 14 components
 │   ├── svelte/                      # CSS-only
 │   ├── rails/                       # CSS + Stimulus + ERB partials
 │   ├── svelte-inertia/              # CSS-only + Rails layouts
@@ -336,7 +336,6 @@ symbols, templates, or kit files.
 - [ ] Live demo rebuilt for iOS 27
 - [ ] Screenshots regenerated from iOS 27 tokens
 - [ ] Dart package on pub.dev
-- [ ] Storybook component gallery
 - [ ] SwiftUI wrapper components
 - [ ] MCP server for design system queries
 

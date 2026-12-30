@@ -5,8 +5,8 @@ iOS & iPadOS 27 design language — as a real React component library (React 18 
 
 - **14 components**, accessibility-first (ARIA, keyboard, focus management, `prefers-reduced-motion`)
 - **CSS design tokens** — light + dark automatically via the token layer (no JS theme provider)
-- Ships **ESM + CJS + `.d.ts`**, tree-shakeable, with a **Storybook**
-- Built for the [Claude Design](https://claude.ai/design) `design-sync` workflow (Storybook + dist)
+- Ships **ESM + CJS + `.d.ts`**, tree-shakeable
+- Built for the [Claude Design](https://claude.ai/design) `design-sync` workflow
 
 ---
 
@@ -75,8 +75,6 @@ uncontrolled usage.
 
 ```bash
 pnpm --filter @ios27_design_system/react build          # tsup → dist (ESM+CJS+dts+styles.css)
-pnpm --filter @ios27_design_system/react storybook      # local Storybook
-pnpm --filter @ios27_design_system/react build-storybook # static Storybook
 pnpm --filter @ios27_design_system/react typecheck       # tsc --noEmit
 ```
 
