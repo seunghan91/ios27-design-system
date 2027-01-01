@@ -18,25 +18,31 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.details_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      # live.html inlines the generated token CSS, and dist/ is gitignored, so
-      # rebuild here rather than serving whatever was committed last.
       - name: Rebuild the live demo from the token pipeline
         run: |
           node packages/tokens/build.js
           node packages/demo/build-live.mjs
-
+      - name: Stage Pages artifact
+        run: |
+          rm -rf _site && mkdir -p _site
+          if [ -f "packages/demo/dist/live.html" ]; then
+            cp packages/demo/dist/live.html _site/index.html
+            cp -r packages/demo/dist/* _site/ 2>/dev/null || true
+          elif [ -f "packages/demo/live.html" ]; then
+            cp packages/demo/live.html _site/index.html
+          elif [ -d "packages/demo/dist" ]; then
+            cp -r packages/demo/dist/* _site/
+          fi
       - uses: actions/configure-pages@v4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: packages
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
